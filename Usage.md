@@ -15,6 +15,7 @@ If the error is not shown in the logs, you already have the correct group id spe
 
 Alternatively, you can run `stat -c %g /var/run/docker.sock` on the docker host to get the group id.
 
+### `docker-compose.yml`
 ```yaml
 services:
   app:
@@ -39,6 +40,7 @@ Deploy the application with the root user by specifying the `user` option in the
 > [!TIP]
 > The `user` option is used to specify the user inside the container and can be either a username (e.g. _root_) or a user id (e.g. _1000_).
 
+### `docker-compose.yml`
 ```yaml
 services:
   app:
@@ -54,3 +56,14 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
 ```
+
+## Running the application
+
+After you have set up the `docker-compose.yml` file, you can run the application with the following command:
+
+```sh
+docker compose up -d
+```
+
+To be able to reach the application via Github or Gitlab, you need to expose the application to the internet.
+You can use a reverse proxy like [Traefik](https://traefik.io) or [Caddy](https://caddyserver.com) for this purpose.
