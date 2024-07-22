@@ -1,6 +1,6 @@
 There are two ways to run this application:
 
-## With non-root user (recommended):
+## With non-root user (recommended)
 
 Deploy the application with the default non-root user by specifying the `group_add` option in the `docker-compose.yml` file.  
 
@@ -31,7 +31,7 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
 ```
 
-## With root user:
+## With root user
 
 Deploy the application with the root user by specifying the `user` option in the `docker-compose.yml` file.
 The root user is the 
