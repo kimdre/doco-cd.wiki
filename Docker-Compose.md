@@ -37,7 +37,7 @@ services:
 Deploy the application with the root user by specifying the `user` option in the `docker-compose.yml` file.
 
 > [!TIP]
-> The `user` option is used to specify the user inside the container.
+> The `user` option is used to specify the user inside the container and can be either a username (e.g. _root_) or a user id (e.g. _1000_).
 
 ```yaml
 services:
