@@ -4,6 +4,7 @@ There are two ways to run this application:
 
 Deploy the application with the default non-root user by specifying the `group_add` option in the `docker-compose.yml` file.  
 
+> [!TIP]
 > The `group_add` option is used to add groups to the user inside the container.
 
 The non-root user usually does not have the required group to access the Docker socket and the group id may vary, 
@@ -34,7 +35,9 @@ services:
 ## With root user
 
 Deploy the application with the root user by specifying the `user` option in the `docker-compose.yml` file.
-The root user is the 
+
+> [!TIP]
+> The `user` option is used to specify the user inside the container.
 
 ```yaml
 services:
