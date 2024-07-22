@@ -4,7 +4,7 @@ The docker compose deployment can be configured using the following settings:
 
 The configuration file is by default `.compose-deploy.yaml` (The file can end with either `.yaml` or `.yml`).
 You can change the name and path of the configuration file 
-by setting the `DEPLOYMENT_CONFIG_FILE_NAME` environment variable in the application settings.
+by setting the `DEPLOYMENT_CONFIG_FILE_NAME` environment variable in the [application settings](https://github.com/kimdre/docker-compose-webhook/wiki/App-Settings#application-settings).
 
 > [!NOTE]
 > Settings without a default value are required.
