@@ -7,6 +7,10 @@ Welcome to the Docker Compose Webhook Wiki!
 The application listens for incoming HTTP requests (Webhooks) sent from a Git repository
 and runs an automatic Docker Compose deployment for that repository when triggered.
 
+> [!Important]
+> This project currently is still in early development.  
+> Feel free to share your ideas and opinions with me. :)
+
 ## Features
 
 - **Simple setup**: Docker Compose Webhook is easy to set up and use.
