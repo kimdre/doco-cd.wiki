@@ -39,6 +39,7 @@ name: some-project
 ```yaml
 name: some-project
 reference: refs/heads/other-branch
-compose_path: dev.compose.yml
+compose_files: 
+  - dev.compose.yml
 skip_tls_verify: false
 ```
