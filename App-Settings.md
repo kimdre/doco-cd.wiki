@@ -11,7 +11,6 @@ To configure a deployment, see the [deployment settings](https://github.com/kimd
 |-------------------------------|--------|-----------------------------------------------------------------------------------------------------------------------------------|---------------------------|
 | `GIT_ACCESS_TOKEN`            | string | Access token with `repo` scope (required for private repositories)                                                                |                           |
 | `WEBHOOK_SECRET`              | string | Secret for authentication to the webhook                                                                                          |                           |
-| `DEPLOYMENT_CONFIG_FILE_NAME` | string | Path to the deployment configuration file in a repository. <br/>[Go regex syntax](https://pkg.go.dev/regexp/syntax) is supported. | `.compose-deploy.y(a)?ml` |
 | `LOG_LEVEL`                   | string | Log level of the app. <br/>Possible values: `debug`, `info`, `warning`, `error`                                                   | `INFO`                    |
 | `HTTP_PORT`                   | number | Port on which the application will listen for incoming webhooks                                                                   | `80`                      |
 

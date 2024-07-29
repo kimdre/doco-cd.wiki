@@ -1,23 +1,28 @@
 ## Available Settings
 
-The docker compose deployment can be configured using the following settings:
+The docker compose deployment can be configured inside the [deployment configuration file](#deployment-configuration-file) using the following settings:
 
 > [!NOTE]
 > Settings without a default value are required.
 
-| Key               | Type    | Description                                                                                                                     | Default value            |
-|-------------------|---------|---------------------------------------------------------------------------------------------------------------------------------|--------------------------|
-| `name`            | string  | Name of the deployed project / application.                                                                                     |                          |
-| `reference`       | string  | Git reference to the deployment, e.g. branch `refs/heads/main` or tag `refs/tags/v1.0.0`                                        | `refs/heads/main`        |
-| `compose_path`    | string  | Path to the `docker-compose.yml` file in the repository. <br/>[Go regex syntax](https://pkg.go.dev/regexp/syntax) is supported. | `docker-compose.y(a)?ml` |
-| `skip_tls_verify` | boolean | Skip TLS verification when cloning the repository.                                                                              | `false`                  |
+| Key                | Type    | Description                                                                                               | Default value                                                          |
+|--------------------|---------|-----------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------|
+| `name`             | string  | Name of the deployed project / application.                                                               |                                                                        |
+| `reference`        | string  | Git reference to the deployment, e.g. branch `refs/heads/main` or tag `refs/tags/v1.0.0`                  | `refs/heads/main`                                                      |
+| `working_dir`      | string  | The working directory for the deployment.                                                                 | `.`                                                                    |
+| `compose_files`    | array   | List of docker-compose and overwrite files to use (in descending order, first file gets processed first). | `[compose.yaml, compose.yml, docker-compose.yml, docker-compose.yaml]` |
+| `skip_tls_verify`  | boolean | Skip TLS verification when cloning the repository.                                                        | `false`                                                                |
+| `remove_orphans`   | boolean | Remove containers for services that are not (or no longer) defined in the Compose file.                   | `true`                                                                 |
+| `force_recreate`   | boolean | Forces the recreation/redeployment of containers even if the configuration has not changed.               | `false`                                                                |
+| `force_image_pull` | boolean | Always pulls the latest version of the image tags you've specified if a newer version is available.       | `false`                                                                |
+| `timeout`          | number  | The time in seconds to wait for the deployment to finish in seconds before timing out.                    | `300`                                                                  |
 
-### Deploy configuration file
+### Deployment configuration file
 
-The configuration file path is by default `.compose-deploy.yaml` (The file can end with either `.yaml` or `.yml`).
+The deployment configuration file must be placed in the root of your repository and named one of the following:
 
-You can change the name and path of the configuration file
-by setting the `DEPLOYMENT_CONFIG_FILE_NAME` environment variable in the [application settings](https://github.com/kimdre/docker-compose-webhook/wiki/App-Settings#application-settings).
+- `.compose-deploy.yaml`
+- `.compose-deploy.yml`
 
 ## Example settings usage 
 
