@@ -40,6 +40,7 @@ name: some-project
 name: some-project
 reference: refs/heads/other-branch
 compose_files: 
-  - dev.compose.yml
+  - prod.compose.yml
+  - service-overwrite.yml
 skip_tls_verify: false
 ```
