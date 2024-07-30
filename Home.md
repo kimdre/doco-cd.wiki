@@ -21,7 +21,7 @@ and runs an automatic Docker Compose deployment for that repository when trigger
 
 ## Getting Started
 
-1. [Usage](https://github.com/kimdre/docker-compose-webhook/wiki/Usage) - Learn how to run the application.
+1. [Quickstart](https://github.com/kimdre/docker-compose-webhook/wiki/Quickstart) - Learn how to run the application.
 2. [App Settings](https://github.com/kimdre/docker-compose-webhook/wiki/App-Settings) - Configure the application settings.
 3. [Deploy Settings](https://github.com/kimdre/docker-compose-webhook/wiki/Deploy-Settings) - Configure the Docker Compose deployment in your repositories.
 
