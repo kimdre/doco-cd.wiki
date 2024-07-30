@@ -7,13 +7,13 @@ To configure a deployment, see the [deployment settings](https://github.com/kimd
 > [!NOTE]
 > Settings without a default value are required.
 
-| Key                           | Type   | Description                                                                                                                       | Default value             |
-|-------------------------------|--------|-----------------------------------------------------------------------------------------------------------------------------------|---------------------------|
-| `GIT_ACCESS_TOKEN`            | string | Access token with `repo` scope (required for private repositories)                                                                |                           |
-| `WEBHOOK_SECRET`              | string | Secret for authentication to the webhook                                                                                          |                           |
-| `LOG_LEVEL`                   | string | Log level of the app. <br/>Possible values: `debug`, `info`, `warning`, `error`                                                   | `INFO`                    |
-| `HTTP_PORT`                   | number | Port on which the application will listen for incoming webhooks                                                                   | `80`                      |
-
+| Key                     | Type    | Description                                                                     | Default value |
+|-------------------------|---------|---------------------------------------------------------------------------------|---------------|
+| `GIT_ACCESS_TOKEN`      | string  | Access token with `repo` scope (required for private repositories)              |               |
+| `WEBHOOK_SECRET`        | string  | Secret for authentication to the webhook                                        |               |
+| `LOG_LEVEL`             | string  | Log level of the app. <br/>Possible values: `debug`, `info`, `warning`, `error` | `INFO`        |
+| `HTTP_PORT`             | number  | Port on which the application will listen for incoming webhooks                 | `80`          |
+| `SKIP_TLS_VERIFICATION` | boolean | Skip TLS verification when cloning repositories.                                | `false`       |
 
 ## Specifying the settings
 
