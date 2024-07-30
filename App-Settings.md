@@ -4,6 +4,8 @@ The application can be configured using the following environment variables:
 
 To configure a deployment, see the [deployment settings](https://github.com/kimdre/docker-compose-webhook/wiki/Deploy-Settings).
 
+See [Usage](https://github.com/kimdre/docker-compose-webhook/wiki/Usage) to learn how to run the application.
+
 > [!NOTE]
 > Settings without a default value are required.
 
