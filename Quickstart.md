@@ -28,7 +28,7 @@ services:
       GIT_ACCESS_TOKEN: xxx
       WEBHOOK_SECRET: xxx
     group_add:
-      - 971  # change to the docker group id shown in the app error logs or in the output of `ls -l /var/run/docker.sock`
+      - "971"  # change to the docker group id shown in the app error logs or in the output of `ls -l /var/run/docker.sock`
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
 ```
