@@ -24,13 +24,14 @@ and runs an automatic Docker Compose deployment for that repository when trigger
 1. [Quickstart](https://github.com/kimdre/docker-compose-webhook/wiki/Quickstart) - Learn how to run the application.
 2. [App Settings](https://github.com/kimdre/docker-compose-webhook/wiki/App-Settings) - Configure the application settings.
 3. [Deploy Settings](https://github.com/kimdre/docker-compose-webhook/wiki/Deploy-Settings) - Configure the Docker Compose deployment in your repositories.
+4. [Access Token Setup](https://github.com/kimdre/docker-compose-webhook/wiki/Access-Token-Setup) - Create an access token for the application.
+5. [Webhook Setup](https://github.com/kimdre/docker-compose-webhook/wiki/Webhook-Setup) - Set up a webhook for your deployments.
 
 ## Supported Git Providers
 
 - GitHub
-- GitLab (planned)
-- Gitea (planned)
-- Bitbucket (planned)
+- GitLab
+- Gitea
 
 ## Releases and Changelog
 

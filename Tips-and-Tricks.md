@@ -1,0 +1,18 @@
+Some Tips and Tricks for using application.
+
+## Removing a container service
+
+You can add the `scale: 0` option to remove a service (container) in the `docker-compose.yml` file. 
+The `scale` option sets the number of containers to run for the service. Setting it to `0` will scale the service down to zero containers.
+
+### Example
+
+In this example, we add the `scale: 0` option to the `webserver` service and push the change to the repository.
+The webhook will then trigger the deployment, which will stop and remove the container for the `webserver` service and.
+
+```yaml
+services:
+  webserver:
+    scale: 0  # Add this line to remove the service remotely
+    image: nginx
+```
