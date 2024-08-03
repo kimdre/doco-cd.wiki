@@ -64,7 +64,7 @@ name: some-project
 build_opts:
   force_image_pull: true
   args:
-    - BUILD_DATE: 2021-01-01
-    - VCS_REF: 123456
+    BUILD_DATE: 2021-01-01
+    VCS_REF: 123456
   no_cache: true
 ```
