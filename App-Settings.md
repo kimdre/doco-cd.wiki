@@ -11,7 +11,7 @@ See [Quickstart](https://github.com/kimdre/docker-compose-webhook/wiki/Quickstar
 
 | Key                     | Type    | Description                                                                                                                                                                   | Default value |
 |-------------------------|---------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|
-| `GIT_ACCESS_TOKEN`      | string  | Access token for cloning repositories (required for private repositories), see [Access Token Setup](https://github.com/kimdre/docker-compose-webhook/wiki/Access-Token-Setup) |               |
+| `GIT_ACCESS_TOKEN`      | string  | Access token for cloning repositories (required for private repositories), see [Access Token Setup](https://github.com/kimdre/docker-compose-webhook/wiki/Setup-Access-Token) |               |
 | `WEBHOOK_SECRET`        | string  | Secret for authentication to the webhook                                                                                                                                      |               |
 | `AUTH_TYPE`             | string  | AuthType is the type of authentication to use when cloning repositories and is added to the clone url before the access token                                                 | `oauth2`      |
 | `TZ`                    | string  | The timezone used in the container and for timestamps in logs                                                                                                                 | `UTC`         |
