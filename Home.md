@@ -13,7 +13,7 @@ and runs an automatic Docker Compose deployment for that repository when trigger
 - **Secure**: The application runs in with minimal (distroless) image with minimal permissions and supports webhook authentication.
 - **Flexible**: The deployments can be configured using a [deployment configuration](https://github.com/kimdre/docker-compose-webhook/wiki/Deploy-Settings) file.
 - **Customizable**: The application can be configured using [environment variables](https://github.com/kimdre/docker-compose-webhook/wiki/App-Settings).
-- **Lightweight**: The application is built with Go and has a small footprint.
+- **Lightweight**: The application is built in Go and has very small memory and CPU requirements.
 
 ## Getting Started
 
