@@ -8,7 +8,7 @@ The `scale` option sets the number of containers to run for the service. Setting
 ### Example
 
 In this example, we add the `scale: 0` option to the `webserver` service and push the change to the repository.
-The webhook will then trigger the deployment, which will stop and remove the container for the `webserver` service and.
+The webhook will then trigger the deployment, which will stop and remove the container for the `webserver` service.
 
 ```yaml
 services:
