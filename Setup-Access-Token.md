@@ -10,7 +10,13 @@ This page shows how to set up an access token for your deployments.
 
 ## GitHub
 
-You can either use a personal access token, a group access token or a project access token for Gitlab.
+You can either use a personal access token or a GitHub App.
+
+### How to create an access token
+
+See the GitHub docs for
+- [Personal access tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens).
+- [GitHub Apps](https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/registering-a-github-app).
 
 ### Permissions
 
@@ -26,12 +32,6 @@ You can either use a personal access token, a group access token or a project ac
 - The minimum required permissions are:
   - `Contents` -> `Read-only`
   - `Metadata` -> `Read-only`
-
-### How to create an access token
-
-See the GitHub docs for
-- [Personal access tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens).
-- [GitHub Apps](https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/registering-a-github-app).
 
 ## Gitea
 
