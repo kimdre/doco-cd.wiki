@@ -1,6 +1,6 @@
 This page shows how to set up a webhook for your deployments.
 
-> A webhook is a way for your deployment to notify another service that a deployment has occurred.
+> A webhook is a http request that is sent to a URL when a specific event occurs.
 
 ## Table of Contents
 
