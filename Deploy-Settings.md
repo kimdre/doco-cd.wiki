@@ -27,7 +27,6 @@ Specify all build settings in a [nested `build_opts` json object](#with-build-se
 | `force_image_pull` | boolean        | Always attempt to pull a newer version of the image                                       | `false`       |
 | `quiet`            | boolean        | Quiet suppresses the build output                                                         | `false`       |
 | `args`             | map of strings | A map of build-time arguments to pass to the build process                                | `null`        |
-| `memory_limit`     | number         | The maximum amount of memory the build process may consume, set to 0 to disable the limit | `0`           |
 | `no_cache`         | boolean        | Disables the use of the cache when building images                                        | `false`       |
 
 ### Deployment configuration file
