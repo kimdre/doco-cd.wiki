@@ -1,4 +1,4 @@
-## Available Settings
+## Deployment Settings
 
 The docker compose deployment can be configured inside the [deployment configuration file](#deployment-configuration-file) using the following settings:
 
@@ -15,6 +15,20 @@ The docker compose deployment can be configured inside the [deployment configura
 | `force_recreate`   | boolean          | Forces the recreation/redeployment of containers even if the configuration has not changed.                                                                                    | `false`                                                                |
 | `force_image_pull` | boolean          | Always pulls the latest version of the image tags you've specified if a newer version is available.                                                                            | `false`                                                                |
 | `timeout`          | number           | The time in seconds to wait for the deployment to finish in seconds before timing out.                                                                                         | `300`                                                                  |
+
+### Build settings
+
+The following settings can be used to build docker images before deployment:
+
+Specify all build settings in a nested `build_opts` json object in the deployment configuration file.
+
+| Key                | Type           | Description                                                | Default value |
+|--------------------|----------------|------------------------------------------------------------|---------------|
+| `force_image_pull` | boolean        | Always attempt to pull a newer version of the image        | `false`       |
+| `quiet`            | boolean        | Quiet suppresses the build output                          | `false`       |
+| `args`             | map of strings | A map of build-time arguments to pass to the build process | `null`        |
+| `memory_limit`     | number         | The maximum amount of memory the build process may consume | `0`           |
+| `no_cache`         | boolean        | Disables the use of the cache when building images         | `false`       |
 
 ### Deployment configuration file
 
@@ -42,4 +56,16 @@ working_dir: ./myapp/deployment
 compose_files: 
   - prod.compose.yml
   - service-overwrite.yml
+```
+
+### With build settings
+
+```yaml
+name: some-project
+build_opts:
+  force_image_pull: true
+  args:
+    - BUILD_DATE: 2021-01-01
+    - VCS_REF: 123456
+  no_cache: true
 ```
