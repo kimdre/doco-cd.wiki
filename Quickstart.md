@@ -8,7 +8,7 @@ Choose the method that best suits your needs.
 You also need to create an access token that the application will use to authenticate with your Git provider.
 See [Setup Access Token](https://github.com/kimdre/docker-compose-webhook/wiki/Setup-Access-Token) to create the access token.
 
-After that, you check out the [Next steps](#next-steps) section to continue with the setup.
+After that, check out the [Next steps](#next-steps) section to continue with the setup.
 
 ## With non-root user (recommended)
 
