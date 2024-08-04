@@ -18,6 +18,7 @@ See [Quickstart](https://github.com/kimdre/docker-compose-webhook/wiki/Quickstar
 | `LOG_LEVEL`             | string  | Log level of the app. <br/>Possible values: `debug`, `info`, `warning`, `error`                                                                                               | `INFO`        |
 | `HTTP_PORT`             | number  | Port on which the application will listen for incoming webhooks                                                                                                               | `80`          |
 | `SKIP_TLS_VERIFICATION` | boolean | Skip TLS verification when cloning repositories.                                                                                                                              | `false`       |
+| `DOCKER_API_VERSION`    | string  | The version of the Docker API to use                                                                                                                                          | `v1.40`       |
 
 ## Specifying the settings
 
