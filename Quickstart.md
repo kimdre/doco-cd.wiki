@@ -1,5 +1,15 @@
 There are two ways to run this application:
 
+- With the [non-root user](#with-non-root-user-recommended) (recommended)
+- With the [root user](#with-root-user)
+
+Choose the method that best suits your needs.
+
+You also need to create an access token that the application will use to authenticate with your Git provider.
+See [Setup Access Token](https://github.com/kimdre/docker-compose-webhook/wiki/Setup-Access-Token) to create the access token.
+
+After that, you check out the [Next steps](#next-steps) section to continue with the setup.
+
 ## With non-root user (recommended)
 
 Deploy the application with the default non-root user by specifying the `group_add` option in the `docker-compose.yml` file.  
@@ -67,3 +77,11 @@ docker compose up -d
 
 To be able to reach the application via SaaS products like Github or Gitlab, you need to expose the application to the internet.
 You can use a reverse proxy like [NGINX](https://www.nginx.com/), [Traefik](https://traefik.io) or [Caddy](https://caddyserver.com) for this purpose.
+
+## Next steps
+
+After you have set up the application, you can proceed with the following steps:
+
+1. [App Settings](https://github.com/kimdre/docker-compose-webhook/wiki/App-Settings) - Configure the application settings.
+2. [Deploy Settings](https://github.com/kimdre/docker-compose-webhook/wiki/Deploy-Settings) - Configure the Docker Compose deployment in your repositories.
+3. [Webhook Setup](https://github.com/kimdre/docker-compose-webhook/wiki/Setup-Webhook) - Set up a webhook for your deployments.
