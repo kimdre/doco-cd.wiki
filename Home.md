@@ -10,7 +10,7 @@ and runs an automatic Docker Compose deployment for that repository when trigger
 ## Features
 
 - **Simple setup**: Docker Compose Webhook is easy to set up and use.
-- **Secure**: The application runs in with minimal (distroless) image with minimal permissions and supports webhook authentication.
+- **Secure**: The application runs with a minimal (distroless) image with minimal permissions and supports webhook authentication.
 - **Flexible**: The deployments can be configured using a [deployment configuration](https://github.com/kimdre/docker-compose-webhook/wiki/Deploy-Settings) file.
 - **Customizable**: The application can be configured using [environment variables](https://github.com/kimdre/docker-compose-webhook/wiki/App-Settings).
 - **Lightweight**: The application is built in Go and has very small memory and CPU requirements.
