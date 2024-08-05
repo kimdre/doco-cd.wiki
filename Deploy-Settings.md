@@ -1,3 +1,10 @@
+## Deployment configuration file
+
+The deployment configuration file must be placed in the root/base directory of your repository and named one of the following:
+
+- `.compose-deploy.yaml`
+- `.compose-deploy.yml`
+
 ## Deployment Settings
 
 The docker compose deployment can be configured inside the [deployment configuration file](#deployment-configuration-file) using the following settings:
@@ -28,13 +35,6 @@ Specify all build settings in a [nested `build_opts` json object](#with-build-se
 | `quiet`            | boolean        | Quiet suppresses the build output                                                         | `false`       |
 | `args`             | map of strings | A map of build-time arguments to pass to the build process                                | `null`        |
 | `no_cache`         | boolean        | Disables the use of the cache when building images                                        | `false`       |
-
-### Deployment configuration file
-
-The deployment configuration file must be placed in the root of your repository and named one of the following:
-
-- `.compose-deploy.yaml`
-- `.compose-deploy.yml`
 
 ## Example settings usage 
 
