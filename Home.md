@@ -3,7 +3,7 @@
 **Doco CD** stands for ***Do**cker **Co**mpose **C**ontinuous **D**eployment* and is a lightweight GitOps tool 
 that automatically deploys and updates Docker Compose projects via webhooks when a change is pushed to a Git repository.
 
-You can think of it as a Portainer or ArgoCD alternative for Docker.
+You can think of it as a simple Portainer or ArgoCD alternative for Docker.
 
 ## Features
 
