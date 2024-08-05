@@ -27,7 +27,7 @@ The docker compose deployment can be configured inside the [deployment configura
 
 The following settings can be used to build docker images before deployment:
 
-Specify all build settings in a [nested `build_opts` json object](#with-build-settings) in the deployment configuration file.
+Specify all build settings in a nested `build_opts` json object (See [example](#with-build-settings)) in the deployment configuration file.
 
 | Key                | Type           | Description                                                                               | Default value |
 |--------------------|----------------|-------------------------------------------------------------------------------------------|---------------|
