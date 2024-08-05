@@ -39,6 +39,8 @@ You can find the Docker image on [GitHub Container Registry](https://github.com/
 docker pull ghcr.io/kimdre/doco-cd:latest
 ```
 
-## Contributing
+## Community
 
-If you have any suggestions, feature requests, or want to contribute, feel free to open an issue or a pull request.
+- Ask questions on [GitHub Discussions](https://github.com/kimdre/doco-cd/discussions)
+- Report bugs or suggest features by [opening an issue](https://github.com/kimdre/doco-cd/issues/new)
+- Contribute by [opening a pull request](https://github.com/kimdre/doco-cd/pulls)
