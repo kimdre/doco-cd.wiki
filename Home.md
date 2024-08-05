@@ -1,5 +1,3 @@
-Welcome to the Doco CD Wiki!
-
 ## What is Doco CD?
 
 **Doco CD** stands for ***Do**cker **Co**mpose **C**ontinuous **D**eployment* and is a lightweight GitOps tool 
