@@ -2,16 +2,16 @@
 
 The application can be configured using the following environment variables:
 
-To configure a deployment, see the [deployment settings](https://github.com/kimdre/docker-compose-webhook/wiki/Deploy-Settings).
+To configure a deployment, see the [deployment settings](https://github.com/kimdre/doco-cd/wiki/Deploy-Settings).
 
-See [Quickstart](https://github.com/kimdre/docker-compose-webhook/wiki/Quickstart) to learn how to run the application.
+See [Quickstart](https://github.com/kimdre/doco-cd/wiki/Quickstart) to learn how to run the application.
 
 > [!NOTE]
 > Settings without a default value are required.
 
 | Key                     | Type    | Description                                                                                                                                                                   | Default value |
 |-------------------------|---------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|
-| `GIT_ACCESS_TOKEN`      | string  | Access token for cloning repositories (required for private repositories), see [Access Token Setup](https://github.com/kimdre/docker-compose-webhook/wiki/Setup-Access-Token) |               |
+| `GIT_ACCESS_TOKEN`      | string  | Access token for cloning repositories (required for private repositories), see [Access Token Setup](https://github.com/kimdre/doco-cd/wiki/Setup-Access-Token) |               |
 | `WEBHOOK_SECRET`        | string  | Secret for authentication to the webhook                                                                                                                                      |               |
 | `AUTH_TYPE`             | string  | AuthType is the type of authentication to use when cloning repositories and is added to the clone url before the access token                                                 | `oauth2`      |
 | `TZ`                    | string  | The timezone used in the container and for timestamps in logs                                                                                                                 | `UTC`         |
