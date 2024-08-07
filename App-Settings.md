@@ -9,16 +9,16 @@ See [Quickstart](https://github.com/kimdre/doco-cd/wiki/Quickstart) to learn how
 > [!NOTE]
 > Settings without a default value are required.
 
-| Key                     | Type    | Description                                                                                                                                                                   | Default value |
-|-------------------------|---------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|
+| Key                     | Type    | Description                                                                                                                                                    | Default value |
+|-------------------------|---------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|
 | `GIT_ACCESS_TOKEN`      | string  | Access token for cloning repositories (required for private repositories), see [Access Token Setup](https://github.com/kimdre/doco-cd/wiki/Setup-Access-Token) |               |
-| `WEBHOOK_SECRET`        | string  | Secret for authentication to the webhook                                                                                                                                      |               |
-| `AUTH_TYPE`             | string  | AuthType is the type of authentication to use when cloning repositories and is added to the clone url before the access token                                                 | `oauth2`      |
-| `TZ`                    | string  | The timezone used in the container and for timestamps in logs                                                                                                                 | `UTC`         |
-| `LOG_LEVEL`             | string  | Log level of the app. <br/>Possible values: `debug`, `info`, `warn`, `error`                                                                                                  | `INFO`        |
-| `HTTP_PORT`             | number  | Port on which the application will listen for incoming webhooks                                                                                                               | `80`          |
-| `SKIP_TLS_VERIFICATION` | boolean | Skip TLS verification when cloning repositories.                                                                                                                              | `false`       |
-| `DOCKER_API_VERSION`    | string  | The version of the Docker API to use                                                                                                                                          | `v1.40`       |
+| `WEBHOOK_SECRET`        | string  | Secret for authentication to the webhook                                                                                                                       |               |
+| `AUTH_TYPE`             | string  | AuthType is the type of authentication to use when cloning repositories and is added to the clone url before the access token                                  | `oauth2`      |
+| `TZ`                    | string  | The timezone used in the container and for timestamps in logs                                                                                                  | `UTC`         |
+| `LOG_LEVEL`             | string  | Log level of the app. <br/>Possible values: `debug`, `info`, `warn`, `error`                                                                                   | `INFO`        |
+| `HTTP_PORT`             | number  | Port on which the application will listen for incoming webhooks                                                                                                | `80`          |
+| `SKIP_TLS_VERIFICATION` | boolean | Skip TLS verification when cloning repositories.                                                                                                               | `false`       |
+| `DOCKER_API_VERSION`    | string  | The version of the Docker API to use                                                                                                                           | `v1.40`       |
 
 ## Specifying the settings
 
