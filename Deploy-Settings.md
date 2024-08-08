@@ -21,7 +21,7 @@ The docker compose deployment can be configured inside the [deployment configura
 | `remove_orphans`   | boolean          | Remove containers for services that are not (or no longer) defined in the Compose file.                                                                                        | `true`                                                                 |
 | `force_recreate`   | boolean          | Forces the recreation/redeployment of containers even if the configuration has not changed.                                                                                    | `false`                                                                |
 | `force_image_pull` | boolean          | Always pulls the latest version of the image tags you've specified if a newer version is available.                                                                            | `false`                                                                |
-| `timeout`          | number           | The time in seconds to wait for the deployment to finish in seconds before timing out.                                                                                         | `300`                                                                  |
+| `timeout`          | number           | The time in seconds to wait for the deployment to finish in seconds before timing out.                                                                                         | `180`                                                                  |
 
 ### Build settings
 
