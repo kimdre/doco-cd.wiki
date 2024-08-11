@@ -14,5 +14,5 @@ You will need to manually remove these resources using the Docker CLI, for examp
 docker compose -p <project_name> down
 docker image prune -a
 docker network prune
-docker volume prune
+docker volume prune -a
 ```
