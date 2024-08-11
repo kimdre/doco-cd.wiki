@@ -20,6 +20,8 @@ You can think of it as a simple Portainer or ArgoCD alternative for Docker.
 3. [Deploy Settings](https://github.com/kimdre/doco-cd/wiki/Deploy-Settings) - Configure the Docker Compose deployment in your repositories.
 4. [Setup Access Token](https://github.com/kimdre/doco-cd/wiki/Setup-Access-Token) - Create an access token for the application.
 5. [Setup Webhook](https://github.com/kimdre/doco-cd/wiki/Setup-Webhook) - Set up a webhook for your deployments.
+6. [Tips and Tricks](https://github.com/kimdre/doco-cd/wiki/Tips-and-Tricks) - Some tips and tricks for using the application.
+7. [Known Limitations](https://github.com/kimdre/doco-cd/wiki/Known-Limitations) - Learn about the limitations of the application.
 
 ## Supported Git Providers
 
