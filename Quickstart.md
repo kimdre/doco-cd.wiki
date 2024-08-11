@@ -6,7 +6,7 @@ There are two ways to run this application:
 Choose the method that best suits your needs.
 
 You also need to create an access token that the application will use to authenticate with your Git provider.
-See [Setup Access Token](https://github.com/kimdre/doco-cd/wiki/Setup-Access-Token) to create the access token.
+See [Setup Access Token](Setup-Access-Token) to create the access token.
 
 After that, check out the [Next steps](#next-steps) section to continue with the setup.
 
@@ -82,6 +82,6 @@ You can use a reverse proxy like [NGINX](https://www.nginx.com/), [Traefik](http
 
 After you have set up the application, you can proceed with the following steps:
 
-1. [App Settings](https://github.com/kimdre/doco-cd/wiki/App-Settings) - Configure the application settings.
-2. [Deploy Settings](https://github.com/kimdre/doco-cd/wiki/Deploy-Settings) - Configure the Docker Compose deployment in your repositories.
-3. [Webhook Setup](https://github.com/kimdre/doco-cd/wiki/Setup-Webhook) - Set up a webhook for your deployments.
+1. [App Settings](App-Settings) - Configure the application settings.
+2. [Deploy Settings](Deploy-Settings) - Configure the Docker Compose deployment in your repositories.
+3. [Webhook Setup](Setup-Webhook) - Set up a webhook for your deployments.

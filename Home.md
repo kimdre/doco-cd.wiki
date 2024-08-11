@@ -9,19 +9,19 @@ You can think of it as a simple Portainer or ArgoCD alternative for Docker.
 
 - **Simple setup**: Doco CD is easy to set up and use.
 - **Secure**: The application runs with a minimal (distroless) image with minimal permissions and supports webhook authentication.
-- **Flexible**: The deployments can be configured using a [deployment configuration](https://github.com/kimdre/doco-cd/wiki/Deploy-Settings) file.
-- **Customizable**: The application can be configured using [environment variables](https://github.com/kimdre/doco-cd/wiki/App-Settings).
+- **Flexible**: The deployments can be configured using a [deployment configuration](Deploy-Settings) file.
+- **Customizable**: The application can be configured using [environment variables](App-Settings).
 - **Lightweight**: The application is built in Go and has very small memory and CPU requirements.
 
 ## Getting Started
 
-1. [Quickstart](https://github.com/kimdre/doco-cd/wiki/Quickstart) - Learn how to run the application.
-2. [App Settings](https://github.com/kimdre/doco-cd/wiki/App-Settings) - Configure the application settings.
-3. [Deploy Settings](https://github.com/kimdre/doco-cd/wiki/Deploy-Settings) - Configure the Docker Compose deployment in your repositories.
-4. [Setup Access Token](https://github.com/kimdre/doco-cd/wiki/Setup-Access-Token) - Create an access token for the application.
-5. [Setup Webhook](https://github.com/kimdre/doco-cd/wiki/Setup-Webhook) - Set up a webhook for your deployments.
-6. [Tips and Tricks](https://github.com/kimdre/doco-cd/wiki/Tips-and-Tricks) - Some tips and tricks for using the application.
-7. [Known Limitations](https://github.com/kimdre/doco-cd/wiki/Known-Limitations) - Learn about the limitations of the application.
+1. [Quickstart](Quickstart) - Learn how to run the application.
+2. [App Settings](App-Settings) - Configure the application settings.
+3. [Deploy Settings](Deploy-Settings) - Configure the Docker Compose deployment in your repositories.
+4. [Setup Access Token](Setup-Access-Token) - Create an access token for the application.
+5. [Setup Webhook](Setup-Webhook) - Set up a webhook for your deployments.
+6. [Tips and Tricks](Tips-and-Tricks) - Some tips and tricks for using the application.
+7. [Known Limitations](Known-Limitations) - Learn about the limitations of the application.
 
 ## Supported Git Providers
 
