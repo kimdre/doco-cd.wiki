@@ -6,7 +6,7 @@ You can add the `scale: 0` option in the `docker-compose.yml` file to remove a s
 The `scale` option sets the number of containers to run for the service. Setting it to `0` will scale the service down to zero containers.
 
 > [!TIP]
-> If you set the `scale: 0` option to all services in the `docker-compose.yml` file, the entire project will be stopped 
+> If you set the `scale: 0` option to all services in the docker compose file, the entire project will be stopped 
 > and removed, excluding any volumes, networks, and images 
 > (See [Known Limitations](Known-Limitations#removing-volumes-networks-and-images)).
 
