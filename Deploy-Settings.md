@@ -2,8 +2,13 @@
 
 The deployment configuration file must be placed in the root/base directory of your repository and named one of the following:
 
-- `.compose-deploy.yaml`
-- `.compose-deploy.yml`
+- `.doco-cd.yaml`
+- `.doco-cd.yml`
+
+> ![WARNING]
+> DEPRECATED: These file names are deprecated and will be removed in a future release. Please use the new file names above instead.
+> - `.compose-deploy.yaml`
+> - `.compose-deploy.yml`
 
 ## Deployment Settings
 
