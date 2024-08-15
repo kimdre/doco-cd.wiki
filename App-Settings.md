@@ -56,3 +56,23 @@ services:
       GIT_ACCESS_TOKEN: xxx
       WEBHOOK_SECRET: xxx
 ```
+
+## Healthcheck endpoint
+
+The application exposes a health check endpoint at `/v1/health` that, if the application is healthy, returns a 200 status code and the following JSON response:
+
+```json
+{
+  "details": "healthy"
+}
+```
+
+If the application is not healthy, the endpoint returns a 503 status code and the following JSON response:
+
+```json
+{
+  "details": "unhealthy",
+  "error": "some error message"
+}
+```
+
