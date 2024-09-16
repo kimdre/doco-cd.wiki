@@ -41,6 +41,28 @@ Specify all build settings in a nested `build_opts` object (See [example](#with-
 | `args`             | map of strings | A map of build-time arguments to pass to the build process                                | `null`        |
 | `no_cache`         | boolean        | Disables the use of the cache when building images                                        | `false`       |
 
+## Multiple deployments
+
+(since v0.11.0) 
+
+Multiple deployments can be configured in a single deploy config file by specifying multiple yaml documents (separated by `---`).
+
+```yaml
+name: app1
+working_dir: app1/
+---
+name: app2
+working_dir: app2/
+timeout: 600
+---
+name: app3
+working_dir: app3/
+compose_files:
+  - custom.yml
+```
+
+Further examples can be found in the examples section below.
+
 ## Example settings usage 
 
 ### With default values
@@ -72,4 +94,31 @@ build_opts:
     BUILD_DATE: 2021-01-01
     VCS_REF: 123456
   no_cache: true
+```
+
+### Multiple deployments in same directory
+
+```yaml
+name: gitea
+compose_files: 
+  - gitea.yml
+---
+name: paperless-ngx
+compose_files:
+  - paperless.yml
+  - paperless-overwrite.yml
+```
+
+
+### Multiple deployments in sub-directories
+
+```yaml
+name: gitea
+working_dir: gitea/
+---
+name: paperless-ngx
+working_dir: paperless-ngx/
+compose_files:
+  - docker-compose.yml
+  - docker-compose.overwrite.yml
 ```
