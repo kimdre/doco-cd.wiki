@@ -49,14 +49,14 @@ Multiple deployments can be configured in a single deploy config file by specify
 
 ```yaml
 name: app1
-working_dir: app1/
+working_dir: app1
 ---
 name: app2
-working_dir: app2/
+working_dir: app2
 timeout: 600
 ---
 name: app3
-working_dir: app3/
+working_dir: app3
 compose_files:
   - custom.yml
 ```
@@ -78,7 +78,7 @@ name: some-project
 ```yaml
 name: some-project
 reference: refs/heads/other-branch
-working_dir: ./myapp/deployment
+working_dir: myapp/deployment
 compose_files: 
   - prod.compose.yml
   - service-overwrite.yml
@@ -114,10 +114,10 @@ compose_files:
 
 ```yaml
 name: gitea
-working_dir: gitea/
+working_dir: gitea
 ---
 name: paperless-ngx
-working_dir: paperless-ngx/
+working_dir: paperless-ngx
 compose_files:
   - docker-compose.yml
   - docker-compose.overwrite.yml
