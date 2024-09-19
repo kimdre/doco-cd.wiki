@@ -23,7 +23,7 @@ so you will need to add the group to the user yourself.
 You can find the required group id in the logs by running the application without this option or when a wrong group id is specified.
 If the error is not shown in the logs, you already have the correct group id specified.
 
-Alternatively, you can run `stat -c %g /var/run/docker.sock` on the docker host to get the group id.
+Alternatively, you can run `stat -c %g /var/run/docker.sock` or `ls -ln /var/run/docker.sock` on the docker host to get the group id.
 
 ### `docker-compose.yml`
 ```yaml
@@ -38,7 +38,7 @@ services:
       GIT_ACCESS_TOKEN: xxx
       WEBHOOK_SECRET: xxx
     group_add:
-      - "971"  # change to the docker group id shown in the app error logs or in the output of `ls -l /var/run/docker.sock`
+      - "971"  # change to the docker group id shown in the app error logs or in the output of `ls -ln /var/run/docker.sock`
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
 ```
