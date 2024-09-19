@@ -75,7 +75,7 @@ After you have set up the `docker-compose.yml` file, you can run the application
 docker compose up -d
 ```
 
-To be able to reach the application via SaaS products like Github or Gitlab, you need to expose the application to the internet.
+To be able to reach the application via SaaS products like Github or Gitlab, you need to expose the http endpoint of the application to the internet.
 You can use a reverse proxy like [NGINX](https://www.nginx.com/), [Traefik](https://traefik.io) or [Caddy](https://caddyserver.com) for this purpose.
 
 ## Next steps
