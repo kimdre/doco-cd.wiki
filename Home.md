@@ -31,8 +31,8 @@ You can think of it as a simple Portainer or ArgoCD alternative for Docker.
 
 ## Releases and Changelog
 
-[![GitHub Release](https://img.shields.io/github/v/release/kimdre/doco-cd?include_prereleases&sort=semver&display_name=release&style=flat-square&label=Latest%20Version)](https://github.com/kimdre/doco-cd/releases)
-![GitHub Release Date](https://img.shields.io/github/release-date/kimdre/doco-cd?style=flat-square&label=Release%20Date)
+[![GitHub Release](https://img.shields.io/github/v/release/kimdre/doco-cd?include_prereleases&sort=semver&display_name=release&style=flat-square&label=Latest%20Version&color=%234CBB17)](https://github.com/kimdre/doco-cd/releases)
+![GitHub Release Date](https://img.shields.io/github/release-date/kimdre/doco-cd?style=flat-square&label=Release%20Date&color=%234CBB17)
 
 See the [releases page](https://github.com/kimdre/doco-cd/releases) for release notes and changelogs.
 
