@@ -43,7 +43,8 @@ Specify all build settings in a nested `build_opts` object (See [example](#with-
 
 ## Multiple deployments
 
-(since v0.11.0) 
+> [!NOTE]
+> since v0.11.0
 
 Multiple deployments can be configured in a single deploy config file by specifying multiple yaml documents (separated by `---`).
 
@@ -62,6 +63,17 @@ compose_files:
 ```
 
 Further examples can be found in the examples section below.
+
+# Multiple deployment targets
+
+> [!NOTE]
+> since v0.12.0
+
+You can specify multiple deployment target configurations in a mono-repo style setup using the application's dynamic webhook path. 
+This allows you to deploy to different targets/locations from a single repository.
+
+If a webhook payload gets sent to a custom path suffix `/v1/webhook/<custom_name>`, the application will look for 
+a deployment configuration file with the same pattern in its name `.doco-cd.<custom_name>.yaml`.
 
 ## Example settings usage 
 
