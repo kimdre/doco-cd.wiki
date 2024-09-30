@@ -44,7 +44,7 @@ Specify all build settings in a nested `build_opts` object (See [example](#with-
 ## Multiple service deployments
 
 > [!NOTE]
-> since v0.11.0
+> Since v0.11.0
 
 Multiple service deployments can be configured in a single deploy config file by specifying multiple yaml documents (separated by `---`).
 
@@ -67,7 +67,7 @@ Further examples can be found in the examples section below.
 ## Multiple deployment targets
 
 > [!NOTE]
-> since v0.12.0
+> Since v0.12.0
 
 You can specify multiple deployment target configurations in a mono-repo style setup using the application's dynamic webhook path. 
 This allows you to deploy to different targets/locations from a single repository.
