@@ -75,6 +75,20 @@ This allows you to deploy to different targets/locations from a single repositor
 If a webhook payload gets sent to a custom path suffix `/v1/webhook/<custom_name>`, the application will look for 
 a deployment configuration file with the same pattern in its name `.doco-cd.<custom_name>.yaml`.
 
+
+Examples:
+
+```
+webhook target: /v1/webhook/gitea
+deployment config file: .doco-cd.gitea.yaml
+
+webhook target: /v1/webhook/paperless-ngx
+deployment config file: .doco-cd.paperless-ngx.yaml
+
+webhook target: /v1/webhook/my.server.com
+deployment config file: .doco-cd.my.server.com.yaml
+```
+
 ## Example settings usage 
 
 ### With default values
