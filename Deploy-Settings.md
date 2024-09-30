@@ -41,12 +41,12 @@ Specify all build settings in a nested `build_opts` object (See [example](#with-
 | `args`             | map of strings | A map of build-time arguments to pass to the build process                                | `null`        |
 | `no_cache`         | boolean        | Disables the use of the cache when building images                                        | `false`       |
 
-## Multiple deployments
+## Multiple service deployments
 
 > [!NOTE]
 > since v0.11.0
 
-Multiple deployments can be configured in a single deploy config file by specifying multiple yaml documents (separated by `---`).
+Multiple service deployments can be configured in a single deploy config file by specifying multiple yaml documents (separated by `---`).
 
 ```yaml
 name: app1
