@@ -64,7 +64,7 @@ compose_files:
 
 Further examples can be found in the examples section below.
 
-# Multiple deployment targets
+## Multiple deployment targets
 
 > [!NOTE]
 > since v0.12.0
