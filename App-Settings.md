@@ -19,7 +19,6 @@ See [Quickstart](Quickstart) to learn how to run the application.
 | `HTTP_PORT`             | number  | Port on which the application will listen for incoming webhooks                                                                                                | `80`          |
 | `SKIP_TLS_VERIFICATION` | boolean | Skip TLS verification when cloning repositories.                                                                                                               | `false`       |
 | `DOCKER_QUIET_DEPLOY`   | boolean | Disable the status output of Docker Compose deployments (e.g. pull, create, start, healthy) in the application logs                                            | `true`        |
-| `DOCKER_API_VERSION`    | string  | The version of the Docker API to use                                                                                                                           | `v1.40`       |
 
 ## Specifying the settings
 
