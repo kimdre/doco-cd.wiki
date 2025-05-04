@@ -22,7 +22,7 @@ See [Quickstart](Quickstart) to learn how to run the application.
 
 ## Docker-specific Settings
 
-Settings are used to configure the Docker client used by the application to interact with the Docker daemon.
+Settings to configure the Docker client used by doco-cd to interact with the Docker daemon.
 
 > [!NOTE]
 > All of these settings are optional.
