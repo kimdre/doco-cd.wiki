@@ -9,16 +9,30 @@ See [Quickstart](Quickstart) to learn how to run the application.
 > [!NOTE]
 > Settings without a default value are required.
 
-| Key                     | Type    | Description                                                                                                                                                    | Default value |
-|-------------------------|---------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|
-| `GIT_ACCESS_TOKEN`      | string  | Access token for cloning repositories (required for private repositories), see [Access Token Setup](Setup-Access-Token) |               |
-| `WEBHOOK_SECRET`        | string  | Secret that is used by webhooks for authentication to the application                                                                                          |               |
-| `AUTH_TYPE`             | string  | AuthType is the type of authentication to use when cloning repositories and is added to the clone url before the access token                                  | `oauth2`      |
-| `TZ`                    | string  | The timezone used in the container and for timestamps in logs                                                                                                  | `UTC`         |
-| `LOG_LEVEL`             | string  | Log level of the app. <br/>Possible values: `debug`, `info`, `warn`, `error`                                                                                   | `INFO`        |
-| `HTTP_PORT`             | number  | Port on which the application will listen for incoming webhooks                                                                                                | `80`          |
-| `SKIP_TLS_VERIFICATION` | boolean | Skip TLS verification when cloning repositories.                                                                                                               | `false`       |
-| `DOCKER_QUIET_DEPLOY`   | boolean | Disable the status output of Docker Compose deployments (e.g. pull, create, start, healthy) in the application logs                                            | `true`        |
+| Key                     | Type    | Description                                                                                                                   | Default value |
+|-------------------------|---------|-------------------------------------------------------------------------------------------------------------------------------|---------------|
+| `GIT_ACCESS_TOKEN`      | string  | Access token for cloning repositories (required for private repositories), see [Access Token Setup](Setup-Access-Token)       |               |
+| `WEBHOOK_SECRET`        | string  | Secret that is used by webhooks for authentication to the application                                                         |               |
+| `AUTH_TYPE`             | string  | AuthType is the type of authentication to use when cloning repositories and is added to the clone url before the access token | `oauth2`      |
+| `TZ`                    | string  | The timezone used in the container and for timestamps in logs                                                                 | `UTC`         |
+| `LOG_LEVEL`             | string  | Log level of the app. <br/>Possible values: `debug`, `info`, `warn`, `error`                                                  | `INFO`        |
+| `HTTP_PORT`             | number  | Port on which the application will listen for incoming webhooks                                                               | `80`          |
+| `SKIP_TLS_VERIFICATION` | boolean | Skip TLS verification when cloning repositories.                                                                              | `false`       |
+| `DOCKER_QUIET_DEPLOY`   | boolean | Disable the status output of Docker Compose deployments (e.g. pull, create, start, healthy) in the application logs           | `true`        |
+
+### Docker Client Settings
+
+Settings are used to configure the Docker client used by the application to interact with the Docker daemon.
+
+> [!NOTE]
+> All of these settings are optional.
+
+| Key                  | Type    | Description                                                                                      |
+|----------------------|---------|--------------------------------------------------------------------------------------------------|
+| `DOCKER_API_VERSION` | string  | Overwrites the API version that doco-cd will use to connect to the Docker Daemon (e.g. `"1.49"`) |
+| `DOCKER_HOST`        | string  | The url that doco-cd will use to connect to the Docker Daemon (e.g. `tcp://192.168.0.10:2375`)   |
+| `DOCKER_TLS_VERIFY`  | boolean | Enable or disable TLS verification                                                               |
+| `DOCKER_CERT_PATH`   | string  | The directory from which to load the TLS certificates ("ca.pem", "cert.pem", "key.pem')          |
 
 ## Specifying the settings
 
@@ -55,23 +69,3 @@ services:
       GIT_ACCESS_TOKEN: xxx
       WEBHOOK_SECRET: xxx
 ```
-
-## Healthcheck endpoint
-
-The application exposes a health check endpoint at `/v1/health` that, if the application is healthy, returns a 200 status code and the following JSON response:
-
-```json
-{
-  "details": "healthy"
-}
-```
-
-If the application is not healthy, the endpoint returns a 503 status code and the following JSON response:
-
-```json
-{
-  "details": "unhealthy",
-  "error": "some error message"
-}
-```
-
