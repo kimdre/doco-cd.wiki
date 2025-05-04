@@ -27,12 +27,12 @@ Settings to configure the Docker client used by doco-cd to interact with the Doc
 > [!NOTE]
 > All of these settings are optional.
 
-| Key                  | Type    | Description                                                                                      |
-|----------------------|---------|--------------------------------------------------------------------------------------------------|
-| `DOCKER_API_VERSION` | string  | Overwrites the API version that doco-cd will use to connect to the Docker Daemon (e.g. `"1.49"`) |
-| `DOCKER_HOST`        | string  | The url that doco-cd will use to connect to the Docker Daemon (e.g. `tcp://192.168.0.10:2375`)   |
-| `DOCKER_TLS_VERIFY`  | boolean | Enable or disable TLS verification                                                               |
-| `DOCKER_CERT_PATH`   | string  | The directory from which to load the TLS certificates ("ca.pem", "cert.pem", "key.pem')          |
+| Key                  | Type    | Description                                                                                                                                                                       |
+|----------------------|---------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `DOCKER_API_VERSION` | string  | Overwrites the API version that doco-cd will use to connect to the Docker Daemon (e.g. `"1.49"`)                                                                                  |
+| `DOCKER_HOST`        | string  | The url that doco-cd will use to connect to the Docker Daemon (e.g. `tcp://192.168.0.10:2375`)                                                                                    |
+| `DOCKER_TLS_VERIFY`  | boolean | Enable or disable TLS verification                                                                                                                                                |
+| `DOCKER_CERT_PATH`   | string  | The directory from which to load the TLS certificates ("ca.pem", "cert.pem", "key.pem'). The directory has to be accessible from inside the container, e.g. by using a bind mount |
 
 ## Specifying the settings
 
