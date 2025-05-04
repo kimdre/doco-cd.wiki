@@ -5,7 +5,7 @@ The webhook payload is expected to be in JSON format and must contain the payloa
 
 ## Health Check
 
-The application exposes a health check endpoint at `/v1/health` that, if the application is healthy, returns a 200 status code and the following JSON response:
+The application exposes a health check endpoint at `/v1/health` that, if the application is healthy, returns a `200` status code and the following JSON response:
 
 ```json
 {
@@ -13,7 +13,7 @@ The application exposes a health check endpoint at `/v1/health` that, if the app
 }
 ```
 
-If the application is not healthy, the endpoint returns a 503 status code and the following JSON response:
+If the application is not healthy, the endpoint returns a `503` status code and the following JSON response:
 
 ```json
 {
