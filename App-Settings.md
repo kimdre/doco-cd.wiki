@@ -20,7 +20,7 @@ See [Quickstart](Quickstart) to learn how to run the application.
 | `SKIP_TLS_VERIFICATION` | boolean | Skip TLS verification when cloning repositories.                                                                              | `false`       |
 | `DOCKER_QUIET_DEPLOY`   | boolean | Disable the status output of Docker Compose deployments (e.g. pull, create, start, healthy) in the application logs           | `true`        |
 
-### Docker Client Settings
+## Docker-specific Settings
 
 Settings are used to configure the Docker client used by the application to interact with the Docker daemon.
 
