@@ -17,16 +17,16 @@ The docker compose deployment can be configured inside the [deployment configura
 > [!NOTE]
 > Settings without a default value are required.
 
-| Key                | Type             | Description                                                                                                                                                                    | Default value                                                          |
-|--------------------|------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------|
-| `name`             | string           | Name of the deployed stack / project / application.                                                                                                                                    |                                                                        |
-| `reference`        | string           | Git reference to the deployment, e.g. branch `refs/heads/main` or tag `refs/tags/v1.0.0`                                                                                       | `refs/heads/main`                                                      |
-| `working_dir`      | string           | The working directory for the deployment.                                                                                                                                      | `.`                                                                    |
+| Key                | Type             | Description                                                                                                                                                                                 | Default value                                                          |
+|--------------------|------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------|
+| `name`             | string           | Name of the deployed stack / project / application.                                                                                                                                         |                                                                        |
+| `reference`        | string           | Git reference to the deployment, e.g. branch `refs/heads/main` or tag `refs/tags/v1.0.0`                                                                                                    | `refs/heads/main`                                                      |
+| `working_dir`      | string           | The working directory for the deployment.                                                                                                                                                   | `.`                                                                    |
 | `compose_files`    | array of strings | List of docker-compose and overwrite files to use (in descending order, first file gets read first and following files overwrite previous configs). Unknown/Non-existing files get skipped. | `[compose.yaml, compose.yml, docker-compose.yml, docker-compose.yaml]` |
-| `remove_orphans`   | boolean          | Remove containers for services that are not (or no longer) defined in the Compose file.                                                                                        | `true`                                                                 |
-| `force_recreate`   | boolean          | Forces the recreation/redeployment of containers even if the configuration has not changed.                                                                                    | `false`                                                                |
-| `force_image_pull` | boolean          | Always pulls the latest version of the image tags you've specified if a newer version is available.                                                                            | `false`                                                                |
-| `timeout`          | number           | The time in seconds to wait for the deployment to finish before timing out.                                                                                         | `180`                                                                  |
+| `remove_orphans`   | boolean          | Remove containers for services that are not (or no longer) defined in the Compose file.                                                                                                     | `true`                                                                 |
+| `force_recreate`   | boolean          | Forces the recreation/redeployment of containers even if the configuration has not changed.                                                                                                 | `false`                                                                |
+| `force_image_pull` | boolean          | Always pulls the latest version of the image tags you've specified if a newer version is available.                                                                                         | `false`                                                                |
+| `timeout`          | number           | The time in seconds to wait for the deployment to finish before timing out.                                                                                                                 | `180`                                                                  |
 
 ### Build settings
 
@@ -42,9 +42,6 @@ Specify all build settings in a nested `build_opts` object (See [example](#with-
 | `no_cache`         | boolean        | Disables the use of the cache when building images                                        | `false`       |
 
 ## Multiple service deployments
-
-> [!NOTE]
-> Since v0.11.0
 
 Multiple service deployments can be configured in a single deploy config file by specifying multiple yaml documents (separated by `---`).
 
@@ -65,9 +62,6 @@ compose_files:
 Further examples can be found in the examples section below.
 
 ## Multiple deployment targets
-
-> [!NOTE]
-> Since v0.12.0
 
 You can specify multiple deployment target configurations in a mono-repo style setup using the application's dynamic webhook path. 
 This allows you to deploy to different targets/locations from a single repository.
