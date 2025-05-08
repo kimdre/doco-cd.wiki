@@ -9,7 +9,7 @@ See [Setup Access Token](Setup-Access-Token) to create this access token.
 
 ### Adjust the app settings
 
-In the `environment` section of the ``docker-compose.yml:
+In the `environment` section of the `docker-compose.yml`:
 - Set the `GIT_ACCESS_TOKEN` to the access token you just created.
 - Set the `WEBHOOK_SECRET` to a random password, that will be used to authenticate webhooks.
   You can use tools like [pwgen](https://linux.die.net/man/1/pwgen) or [openssl](https://www.openssl.org/) to generate a random password.
