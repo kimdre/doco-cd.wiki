@@ -40,11 +40,11 @@ services:
 ...
 ```
 
-Write the [app settings](App-Settings) in the `.env` file in the format `KEY=VALUE` or `KEY: VALUE` and separate them by a newline:
+Write the [app settings](App-Settings) in the `.env` file in the format `KEY=VALUE`:
 
 ```yaml
-GIT_ACCESS_TOKEN: xxx
-WEBHOOK_SECRET: xxx
+GIT_ACCESS_TOKEN=xxx
+WEBHOOK_SECRET=xxx
 ```
 
 ## Running the application
