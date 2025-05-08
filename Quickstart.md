@@ -28,6 +28,18 @@ You can find all available settings on the [app settings](App-Settings) page.
 
 Alternatively, you can create a `.env` file with the settings and use the `env_file` option instead of `environment` in the `docker-compose.yml` file.
 
+```diff
+services:
+  app:
+    ...
+-    environment:
+-      GIT_ACCESS_TOKEN: ${GIT_ACCESS_TOKEN}
+-      WEBHOOK_SECRET: ${WEBHOOK_SECRET}
++    env_file:
++      - .env
+...
+```
+
 Write the [app settings](App-Settings) in the `.env` file in the format `KEY=VALUE` or `KEY: VALUE` and separate them by a newline:
 
 ```yaml
