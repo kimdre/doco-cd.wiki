@@ -1,55 +1,39 @@
+### Prepare and deploy the application
+
+Use this example [docker-compose.yml](https://github.com/kimdre/doco-cd/blob/main/docker-compose.yml) as your starting point.
+
+####  Create a Git Access Token
+
 You need to create an access token that doco-cd will use to authenticate with your Git provider (`GIT_ACCESS_TOKEN`).
 See [Setup Access Token](Setup-Access-Token) to create this access token.
 
-Create a docker compose file (usually with the name `docker-compose.yml`) with the following content:
+#### Adjust the app settings
 
-### `docker-compose.yml` with environment variables
-```yaml
-services:
-  app:
-    container_name: doco-cd
-    image: ghcr.io/kimdre/doco-cd:latest
-    restart: unless-stopped
-    ports:
-      - "80:80"
-    environment:
-      GIT_ACCESS_TOKEN: xxx
-      WEBHOOK_SECRET: xxx
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-      - data:/data
+In the `environment` section of the ``docker-compose.yml:
+- Set the `GIT_ACCESS_TOKEN` to the access token you just created.
+- Set the `WEBHOOK_SECRET` to a random password, that will be used to authenticate webhooks.
+  You can use tools like [pwgen](https://linux.die.net/man/1/pwgen) or [openssl](https://www.openssl.org/) to generate a random password.
+  ```sh
+  # Generate a random password with pwgen
+  pwgen -s 40 1
+  ```
+  ```sh
+  # Generate a random password with openssl
+  openssl rand -base64 40
+  ```
 
-volumes:
-  data:
-```
+You can find all available settings on the [app settings](App-Settings) page.
+
+#### Usage with a `.env` file
 
 Alternatively, you can create a `.env` file with the settings and use the `env_file` option instead of `environment` in the `docker-compose.yml` file.
 
-### Example with a `.env` file
+Write the [app settings](App-Settings) in the `.env` file in the format `KEY=VALUE` or `KEY: VALUE` and separate them by a newline:
+
 ```yaml
 GIT_ACCESS_TOKEN: xxx
 WEBHOOK_SECRET: xxx
 ```
-
-#### `docker-compose.yml` file with `.env` file
-```yaml
-services:
-  app:
-    container_name: doco-cd
-    image: ghcr.io/kimdre/doco-cd:latest
-    restart: unless-stopped
-    ports:
-      - "80:80"
-    env_file:
-      - .env
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-      - data:/data
-
-volumes:
-  data:
-```
-
 
 ## Running the application
 
@@ -72,6 +56,5 @@ You can use a reverse proxy like [NGINX](https://www.nginx.com/), [Traefik](http
 
 After you have set up the application, you can proceed with the following steps:
 
-1. [App Settings](App-Settings) - Configure the application settings.
-2. [Deploy Settings](Deploy-Settings) - Configure the Docker Compose deployment in your repositories.
-3. [Webhook Setup](Setup-Webhook) - Set up a webhook for your deployments.
+1. [Deploy Settings](Deploy-Settings) - Configure the Docker Compose deployment in your repositories.
+2. [Webhook Setup](Setup-Webhook) - Set up a webhook for your deployments.
