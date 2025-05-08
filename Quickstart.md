@@ -1,13 +1,13 @@
-### Prepare and deploy the application
+## Prepare and deploy the application
 
 Use this example [docker-compose.yml](https://github.com/kimdre/doco-cd/blob/main/docker-compose.yml) as your starting point.
 
-####  Create a Git Access Token
+###  Create a Git Access Token
 
 You need to create an access token that doco-cd will use to authenticate with your Git provider (`GIT_ACCESS_TOKEN`).
 See [Setup Access Token](Setup-Access-Token) to create this access token.
 
-#### Adjust the app settings
+### Adjust the app settings
 
 In the `environment` section of the ``docker-compose.yml:
 - Set the `GIT_ACCESS_TOKEN` to the access token you just created.
