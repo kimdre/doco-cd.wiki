@@ -73,7 +73,7 @@ services:
       WEBHOOK_SECRET: xxx
 ```
 
-## Usage Example with Docker Secrets
+## Usage with Docker Secrets
 
 The application can also be configured to use [Docker secrets](https://docs.docker.com/engine/swarm/secrets/) for sensitive information like the Git access token and the webhook secret.
 
@@ -121,4 +121,25 @@ secrets:
     external: true
   webhook_secret:
     external: true
+```
+
+### Deploy in Docker Swarm mode
+To run the application in Docker Swarm mode, you need to use the `docker stack deploy` command instead of `docker compose up`.
+
+```sh
+docker stack deploy -c docker-compose.yml doco-cd
+```
+
+### Check the logs
+To check the logs of the application, you can use the following command:
+
+```sh
+docker service logs doco-cd_app
+```
+
+### Check the status of the service
+To check the status of the service, you can use the following command:
+
+```sh
+docker service ps doco-cd_app
 ```
