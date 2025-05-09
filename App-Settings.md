@@ -72,3 +72,53 @@ services:
       GIT_ACCESS_TOKEN: xxx
       WEBHOOK_SECRET: xxx
 ```
+
+## Usage Example with Docker Secrets
+
+The application can also be configured to use [Docker secrets](https://docs.docker.com/engine/swarm/secrets/) for sensitive information like the Git access token and the webhook secret.
+
+>[!NOTE]
+> Docker secrets are only fully supported in Docker Swarm mode.
+> You can still use [Docker secrets in the normal (standalone) mode](https://docs.docker.com/compose/how-tos/use-secrets/), but it is less secure.
+
+To use Docker secrets, you need to create the secrets in Docker and then reference them in the `docker-compose.yml` file.
+
+### Create Docker Secrets
+Create Docker secrets (only with Docker Swarm)
+
+```sh
+echo "<your Git token>" | docker secret create git_access_token -
+echo "<random secret>" | docker secret create webhook_secret -
+```
+
+### Reference Docker Secrets in `docker-compose.yml`
+```yaml
+services:
+  app:
+    container_name: doco-cd
+    image: ghcr.io/kimdre/doco-cd:latest
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    environment:
+      TZ: Europe/Berlin
+      # The file name after the /run/secrets/ path is the name of the secret
+      GIT_ACCESS_TOKEN_FILE: /run/secrets/git_access_token
+      WEBHOOK_SECRET_FILE: /run/secrets/webhook_secret
+    # The secret names must match with the secrets: section below
+    secrets:
+      - git_access_token
+      - webhook_secret
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - data:/data
+
+volumes:
+  data:
+
+secrets:
+  git_access_token:
+    external: true
+  webhook_secret:
+    external: true
+```
