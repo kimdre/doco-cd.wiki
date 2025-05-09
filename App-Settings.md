@@ -12,7 +12,9 @@ See [Quickstart](Quickstart) to learn how to run the application.
 | Key                     | Type    | Description                                                                                                                   | Default value |
 |-------------------------|---------|-------------------------------------------------------------------------------------------------------------------------------|---------------|
 | `GIT_ACCESS_TOKEN`      | string  | Access token for cloning repositories (required for private repositories), see [Access Token Setup](Setup-Access-Token)       |               |
+| `GIT_ACCESS_TOKEN_FILE` | string  | Path to the file containing the webhook secret (Mutually exclusive with `GIT_ACCESS_TOKEN`).                                  |               |
 | `WEBHOOK_SECRET`        | string  | Secret that is used by webhooks for authentication to the application                                                         |               |
+| `WEBHOOK_SECRET_FILE`   | string  | Path to the file containing the Git access token (Mutually exclusive with `WEBHOOK_SECRET`).                                  |               |
 | `AUTH_TYPE`             | string  | AuthType is the type of authentication to use when cloning repositories and is added to the clone url before the access token | `oauth2`      |
 | `TZ`                    | string  | The timezone used in the container and for timestamps in logs                                                                 | `UTC`         |
 | `LOG_LEVEL`             | string  | Log level of the app. <br/>Possible values: `debug`, `info`, `warn`, `error`                                                  | `INFO`        |
@@ -22,7 +24,8 @@ See [Quickstart](Quickstart) to learn how to run the application.
 
 ## Docker-specific Settings
 
-Settings to configure the Docker client used by doco-cd to interact with the Docker daemon.
+Settings to configure the Docker client used by doco-cd to interact with the Docker daemon. 
+By default, the Docker client will use the settings from the host system.
 
 > [!NOTE]
 > All of these settings are optional.
