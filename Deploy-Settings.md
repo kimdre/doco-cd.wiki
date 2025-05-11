@@ -78,7 +78,7 @@ build_opts:
 
 ### Destroy settings
 
-The following settings can be used to configure further how the deployment will be removed (if `destroy` is set to `true`):
+The following settings can be used to configure further how the deployed compose stack/project will be removed (if `destroy` is set to `true`):
 
 Specify all destroy-settings in a nested `destroy_opts` object (See [example](#with-destroy-settings)) in the deployment configuration file.
 
