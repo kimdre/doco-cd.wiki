@@ -33,7 +33,7 @@ The docker compose deployment can be configured inside the [deployment configura
 
 The following settings can be used to build docker images before deployment
 
-Specify all build settings in a nested `build_opts` object (See [example](#with-build-settings)) in the deployment configuration file.
+Specify all build-settings in a nested `build_opts` object (See [example](#with-build-settings)) in the deployment configuration file.
 
 | Key                | Type           | Description                                                                               | Default value |
 |--------------------|----------------|-------------------------------------------------------------------------------------------|---------------|
@@ -46,7 +46,7 @@ Specify all build settings in a nested `build_opts` object (See [example](#with-
 
 The following settings can be used to configure further how the deployment will be removed (if `destroy` is set to `true`):
 
-Specify all build settings in a nested `destroy_opts` object (See [example](#with-destroy-settings)) in the deployment configuration file.
+Specify all destroy-settings in a nested `destroy_opts` object (See [example](#with-destroy-settings)) in the deployment configuration file.
 
 | Key              | Type    | Description                                                                                                                                                                    | Default value |
 |------------------|---------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|
