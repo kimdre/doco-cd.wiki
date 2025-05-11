@@ -53,7 +53,7 @@ compose_files:
 
 ### Build settings
 
-The following settings can be used to build docker images before deployment
+The following settings can be used to build docker images during a deployment (Like `docker compose build` or `docker compose up --build`).
 
 Specify all build-settings in a nested `build_opts` object (See [example](#with-build-settings)) in the deployment configuration file.
 
