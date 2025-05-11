@@ -27,7 +27,7 @@ The docker compose deployment can be configured inside the [deployment configura
 | `force_recreate`   | boolean          | Forces the recreation/redeployment of containers even if the configuration has not changed.                                                                                                 | `false`                                                                |
 | `force_image_pull` | boolean          | Always pulls the latest version of the image tags you've specified if a newer version is available.                                                                                         | `false`                                                                |
 | `timeout`          | number           | The time in seconds to wait for the deployment to finish before timing out.                                                                                                                 | `180`                                                                  |
-| `destroy`          | boolean          | (⚠️ Destructive) Remove the deployment and its resources from the Docker host (can be further configured using the [destroy_opts](#destroy-settings) setting                                | `false`                                                                |
+| `destroy`          | boolean          | (⚠️ Destructive) Remove the deployed compose stack/project and its resources from the Docker host (can be further configured using the [destroy_opts](#destroy-settings) setting            | `false`                                                                |
 
 
 ### Example
