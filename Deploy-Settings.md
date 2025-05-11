@@ -27,10 +27,11 @@ The docker compose deployment can be configured inside the [deployment configura
 | `force_recreate`   | boolean          | Forces the recreation/redeployment of containers even if the configuration has not changed.                                                                                                 | `false`                                                                |
 | `force_image_pull` | boolean          | Always pulls the latest version of the image tags you've specified if a newer version is available.                                                                                         | `false`                                                                |
 | `timeout`          | number           | The time in seconds to wait for the deployment to finish before timing out.                                                                                                                 | `180`                                                                  |
+| `destroy`          | boolean          | (⚠️ Destructive) Remove the deployment and its resources from the Docker host (can be further configured using the [destroy_opts](#destroy-settings) setting                                | `false`                                                                |
 
 ### Build settings
 
-The following settings can be used to build docker images before deployment:
+The following settings can be used to build docker images before deployment
 
 Specify all build settings in a nested `build_opts` object (See [example](#with-build-settings)) in the deployment configuration file.
 
@@ -41,9 +42,21 @@ Specify all build settings in a nested `build_opts` object (See [example](#with-
 | `args`             | map of strings | A map of build-time arguments to pass to the build process                                | `null`        |
 | `no_cache`         | boolean        | Disables the use of the cache when building images                                        | `false`       |
 
+### Destroy settings
+
+The following settings can be used to configure further how the deployment will be removed (if `destroy` is set to `true`):
+
+Specify all build settings in a nested `destroy_opts` object (See [example](#with-destroy-settings)) in the deployment configuration file.
+
+| Key              | Type    | Description                                                                                                                                                                    | Default value |
+|------------------|---------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|
+| `remove_volumes` | boolean | Remove all volumes used by the deployment                                                                                                                                      | `true`        |
+| `remove_images`  | boolean | Remove all images used by the deployment                                                                                                                                       | `true`        |
+| `remove_dir`     | boolean | Remove the cloned repository in the data directory after the deployment is removed (Setting this to `false` is useful e.g. when you use bind mounts and want to keep the data) | `true`        |
+
 ## Multiple service deployments
 
-Multiple service deployments can be configured in a single deploy config file by specifying multiple yaml documents (separated by `---`).
+Multiple service deployments can be configured in a single deployment config file by specifying multiple YAML documents (separated by `---`).
 
 ```yaml
 name: app1
@@ -114,6 +127,17 @@ build_opts:
     BUILD_DATE: 2021-01-01
     VCS_REF: 123456
   no_cache: true
+```
+
+### With destroy settings
+
+```yaml
+name: some-project
+destroy: true
+destroy_opts:
+  remove_volumes: true
+  remove_images: false
+  remove_dir: false
 ```
 
 ### Multiple deployments in same directory
