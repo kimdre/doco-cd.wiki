@@ -29,6 +29,28 @@ The docker compose deployment can be configured inside the [deployment configura
 | `timeout`          | number           | The time in seconds to wait for the deployment to finish before timing out.                                                                                                                 | `180`                                                                  |
 | `destroy`          | boolean          | (⚠️ Destructive) Remove the deployment and its resources from the Docker host (can be further configured using the [destroy_opts](#destroy-settings) setting                                | `false`                                                                |
 
+
+### Example
+
+#### With default values
+
+When using the default values, most settings can be omitted.
+
+```yaml
+name: some-project
+```
+
+#### With custom values
+
+```yaml
+name: some-project
+reference: refs/heads/other-branch
+working_dir: myapp/deployment
+compose_files: 
+  - prod.compose.yml
+  - service-overwrite.yml
+```
+
 ### Build settings
 
 The following settings can be used to build docker images before deployment
@@ -42,6 +64,18 @@ Specify all build-settings in a nested `build_opts` object (See [example](#with-
 | `args`             | map of strings | A map of build-time arguments to pass to the build process                                | `null`        |
 | `no_cache`         | boolean        | Disables the use of the cache when building images                                        | `false`       |
 
+#### Example
+
+```yaml
+name: some-project
+build_opts:
+  force_image_pull: true
+  args:
+    BUILD_DATE: 2021-01-01
+    VCS_REF: 123456
+  no_cache: true
+```
+
 ### Destroy settings
 
 The following settings can be used to configure further how the deployment will be removed (if `destroy` is set to `true`):
@@ -53,6 +87,17 @@ Specify all destroy-settings in a nested `destroy_opts` object (See [example](#w
 | `remove_volumes` | boolean | Remove all volumes used by the deployment                                                                                                                                      | `true`        |
 | `remove_images`  | boolean | Remove all images used by the deployment                                                                                                                                       | `true`        |
 | `remove_dir`     | boolean | Remove the cloned repository in the data directory after the deployment is removed (Setting this to `false` is useful e.g. when you use bind mounts and want to keep the data) | `true`        |
+
+#### Example
+
+```yaml
+name: some-project
+destroy: true
+destroy_opts:
+  remove_volumes: true
+  remove_images: false
+  remove_dir: false
+```
 
 ## Multiple service deployments
 
@@ -70,6 +115,38 @@ name: app3
 working_dir: app3
 compose_files:
   - custom.yml
+```
+
+### Example
+
+#### Same directory
+
+All docker compose files are located in the same base directory.
+
+```yaml
+name: gitea
+compose_files: 
+  - gitea.yml
+---
+name: paperless-ngx
+compose_files:
+  - paperless.yml
+  - paperless-overwrite.yml
+```
+
+#### Sub-directories
+
+When docker compose files are located in sub-directories.
+
+```yaml
+name: gitea
+working_dir: gitea
+---
+name: paperless-ngx
+working_dir: paperless-ngx
+compose_files:
+  - docker-compose.yml
+  - docker-compose.overwrite.yml
 ```
 
 Further examples can be found in the examples section below.
@@ -94,75 +171,4 @@ deployment config file: .doco-cd.paperless-ngx.yaml
 
 webhook target: /v1/webhook/my.server.com
 deployment config file: .doco-cd.my.server.com.yaml
-```
-
-## Example settings usage 
-
-### With default values
-
-When using the default values, most settings can be omitted.
-
-```yaml
-name: some-project
-```
-
-### With custom values
-
-```yaml
-name: some-project
-reference: refs/heads/other-branch
-working_dir: myapp/deployment
-compose_files: 
-  - prod.compose.yml
-  - service-overwrite.yml
-```
-
-### With build settings
-
-```yaml
-name: some-project
-build_opts:
-  force_image_pull: true
-  args:
-    BUILD_DATE: 2021-01-01
-    VCS_REF: 123456
-  no_cache: true
-```
-
-### With destroy settings
-
-```yaml
-name: some-project
-destroy: true
-destroy_opts:
-  remove_volumes: true
-  remove_images: false
-  remove_dir: false
-```
-
-### Multiple deployments in same directory
-
-```yaml
-name: gitea
-compose_files: 
-  - gitea.yml
----
-name: paperless-ngx
-compose_files:
-  - paperless.yml
-  - paperless-overwrite.yml
-```
-
-
-### Multiple deployments in sub-directories
-
-```yaml
-name: gitea
-working_dir: gitea
----
-name: paperless-ngx
-working_dir: paperless-ngx
-compose_files:
-  - docker-compose.yml
-  - docker-compose.overwrite.yml
 ```
