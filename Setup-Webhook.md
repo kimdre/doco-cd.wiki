@@ -21,6 +21,11 @@ This page shows how to set up a webhook for your deployments.
    - **Which events would you like to trigger this webhook?**: Set this to `Just the push event` or `Let me select individual events` and then `Pushes` and/or `Branch or tag creation`.
    - **Active**: Enable this to activate the webhook.
 
+> [!NOTE]
+> GitHub webhooks are [limited to 10 seconds](https://docs.github.com/en/webhooks/testing-and-troubleshooting-webhooks/troubleshooting-webhooks#timed-out) for the delivery timeout. 
+> If your deployment takes longer than this (e.g., when pulling big images), the webhook will appear as failed in the GitHub UI, but the deployment will still continue.
+> You can check the status of the deployment in the doco-cd logs.
+
 ## Gitea
 
 1. Go to your repository settings.
@@ -35,6 +40,10 @@ This page shows how to set up a webhook for your deployments.
    - **Branch filter**: Set this to the branch you want to trigger the webhook or `*` for all branches.
    - **Active**: Enable this to activate the webhook.
 
+> [!NOTE]
+> You may need to extend the webhook delivery timeout in the Gitea config file `app.ini` to allow for longer running deployments (e.g., when pulling big images) 
+> This can be done by setting the `DELIVER_TIMEOUT` variable in the `[webhook]` section of the config file. You may want to increase this to 30 seconds or more depending on your deployment time.
+
 ## Gitlab
 
 1. Go to your repository settings.
@@ -46,3 +55,7 @@ This page shows how to set up a webhook for your deployments.
    - **Trigger**: Set this to `Push events` and/or `Tag push events`.
    - **SSL verification**: Enable this if you have a valid SSL certificate for the app endpoint.
 5. Click on the `Test` button and then `Push events` to test the webhook.
+
+> [!NOTE]
+> You may need to extend the webhook delivery timeout in the Gitlab config file `gitlab.rb` to allow for longer running deployments (e.g., when pulling big images)
+> This can be done by setting the `webhook_timeout` variable in the `gitlab.rb` file. You may want to increase this to 30 seconds or more depending on your deployment time.
