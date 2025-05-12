@@ -43,6 +43,8 @@ This page shows how to set up a webhook for your deployments.
 > [!NOTE]
 > You may need to extend the webhook delivery timeout in the Gitea config file `app.ini` to allow for longer running deployments (e.g., when pulling big images) 
 > This can be done by setting the `DELIVER_TIMEOUT` variable in the `[webhook]` section of the config file. You may want to increase this to 30 seconds or more depending on your deployment time.
+> 
+> In addition, you may need to set the `ALLOWED_HOST_LIST` variable in the `[webhook]` section of the config file to allow the webhook to be delivered to the app endpoint.
 
 ## Gitlab
 
