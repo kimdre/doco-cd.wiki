@@ -38,18 +38,30 @@ The docker compose deployment can be configured inside the [deployment configura
 When using the default values, most settings can be omitted.
 
 ```yaml
-name: some-project
+name: some-project # name of the deployed stack/project
 ```
 
 #### With custom values
 
 ```yaml
-name: some-project
-reference: refs/heads/other-branch
-working_dir: myapp/deployment
-compose_files: 
+name: some-project # name of the deployed stack/project
+reference: other-branch # use this branch for deployment
+working_dir: myapp/deployment # move to this sub-directory for deployment
+compose_files: # List of docker compose files to use in descending order
   - prod.compose.yml
   - service-overwrite.yml
+```
+
+### From remote repository
+
+When deploying your docker compose stack from a different repository, the `repository_url` setting must be specified. 
+The `reference` and `working_dir` are used in this case to specify the branch/tag and sub-directory of the other repository that contains the docker compose files.
+
+```yaml
+name: some-project # name of the deployed stack/project
+repository_url: https://github.com/my-org/myapp.git # use this repository for deployment
+reference: other-branch # use this branch in the my-org/myapp repository for deployment
+working_dir: myapp/docker # move to this sub-directory in the my-org/myapp repository for deployment
 ```
 
 ### Build settings
