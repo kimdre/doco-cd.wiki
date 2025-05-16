@@ -52,7 +52,7 @@ compose_files: # List of docker compose files to use in descending order
   - service-overwrite.yml
 ```
 
-### From remote repository
+#### From remote repository
 
 When deploying your docker compose stack from a different repository, the `repository_url` setting must be specified. 
 The `reference` and `working_dir` are used in this case to specify the branch/tag and sub-directory of the other repository that contains the docker compose files.
