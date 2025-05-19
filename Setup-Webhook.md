@@ -2,11 +2,20 @@ This page shows how to set up a webhook for your deployments.
 
 > A webhook is a http request that is sent to a URL when a specific event occurs.
 
+## Webhook Path
+
 ## Table of Contents
 
+- [Webhook Endpoint](#webhook-endpoint)
 - [GitHub](#github)
 - [Gitea](#gitea)
 - [Gitlab](#gitlab)
+
+## Webhook Endpoint
+
+Doco-CD listens on the URL path `/v1/webhook` for incoming webhooks (http requests).
+The full url would look like this for example: `https://your-server.com/v1/webhook`
+I recommend that you use HTTPS so that your secret key is transmitted in encrypted form.
 
 ## GitHub
 
