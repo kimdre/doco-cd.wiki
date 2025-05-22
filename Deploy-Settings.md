@@ -70,12 +70,12 @@ The following settings can be used to build docker images during a deployment (L
 
 Specify all build-settings in a nested `build_opts` object (See [example](#example-1)) in the deployment configuration file.
 
-| Key                | Type           | Description                                                                               | Default value |
-|--------------------|----------------|-------------------------------------------------------------------------------------------|---------------|
-| `force_image_pull` | boolean        | Always attempt to pull a newer version of the image                                       | `false`       |
-| `quiet`            | boolean        | Quiet suppresses the build output                                                         | `false`       |
-| `args`             | map of strings | A map of build-time arguments to pass to the build process                                | `null`        |
-| `no_cache`         | boolean        | Disables the use of the cache when building images                                        | `false`       |
+| Key                | Type           | Description                                                | Default value |
+|--------------------|----------------|------------------------------------------------------------|---------------|
+| `force_image_pull` | boolean        | Always attempt to pull the latest version of the image     | `false`       |
+| `quiet`            | boolean        | Suppress the build output in the logs                      | `false`       |
+| `args`             | map of strings | A map of build-time arguments to pass to the build process | `null`        |
+| `no_cache`         | boolean        | Disables the use of the cache when building images         | `false`       |
 
 #### Example
 
