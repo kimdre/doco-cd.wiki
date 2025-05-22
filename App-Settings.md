@@ -2,10 +2,6 @@
 
 The application can be configured using the following environment variables:
 
-To configure a deployment, see the [deployment settings](Deploy-Settings).
-
-See [Quickstart](Quickstart) to learn how to run the application.
-
 > [!NOTE]
 > Settings without a default value are required.
 
