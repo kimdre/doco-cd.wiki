@@ -1,0 +1,119 @@
+## Polling configuration file
+
+The application can be configured to poll for changes in the repository and trigger deployments automatically recurrently.
+
+Poll configurations can be set using the `POLL_CONFIG` environment variable or by providing a file with the `POLL_CONFIG_FILE` environment variable.
+
+They must be in the format of a YAML list/array (also called YAML Sequence) and can contain the following settings:
+
+> [!NOTE]
+> Settings without a default value are required.
+
+| Key         | Type    | Description                                                                                                                                                      | Default value                    |
+|-------------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------|
+| `url`       | string  | The HTTP clone URL of the repository to poll for changes (e.g. `https://github.com/kimdre/doco-cd.git`                                                           |                                  |
+| `reference` | string  | The Git branch or tag to use for the deployment (e.g. `main` or `refs/heads/main`) or tag (e.g. `v1.0.0.` or `refs/tags/v1.0.0`)                                 | `main`                           |
+| `interval`  | integer | The interval in seconds at which the repository will be polled for changes                                                                                       | `180`                            |
+| `target`    | string  | Similar to the *custom target* [webhook endpoint](Endpoints#with-custom-target), used to target a specific deployment config, e.g., "test" -> .doco-cd.test.yaml | ` ` (Ignored when not specified) |
+| `private`   | boolean | Set to true if the repository is private and requires authentication using the `GIT_ACCESS_TOKEN` (see [App Settings](App-Settings#available-settings))          | `false`                          |
+
+### Example
+
+#### With `POLL_CONFIG`
+
+##### Using a YAML anchor
+
+With a YAML anchor, you can define the poll configuration outside the service definition.
+
+```yaml
+# docker-compose.yaml 
+x-poll-config: &poll-config
+  POLL_CONFIG: |
+    - url: https://github.com/example/some-repo.git
+      private: true
+    - url: https://github.com/example/public-repo.git
+      reference: dev
+      interval: 300
+
+services:
+  app:
+    container_name: doco-cd
+    image: ghcr.io/kimdre/doco-cd:latest
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    environment:
+      TZ: Europe/Berlin
+      GIT_ACCESS_TOKEN: xxx
+      WEBHOOK_SECRET: xxx
+      <<: *poll-config
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - data:/data
+
+volumes:
+  data:
+```
+
+##### Inline configuration
+
+```yaml
+# docker-compose.yaml 
+services:
+  app:
+    container_name: doco-cd
+    image: ghcr.io/kimdre/doco-cd:latest
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    environment:
+      TZ: Europe/Berlin
+      GIT_ACCESS_TOKEN: xxx
+      WEBHOOK_SECRET: xxx
+      POLL_CONFIG: |
+        - url: https://github.com/example/some-repo.git
+          private: true
+        - url: https://github.com/example/public-repo.git
+          reference: dev
+          interval: 300
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - data:/data
+
+volumes:
+  data:
+```
+
+#### With `POLL_CONFIG_FILE`
+
+```yaml
+# poll-config.yaml
+- url: https://github.com/example/some-repo.git
+  private: true
+- url: https://github.com/example/public-repo.git
+  reference: dev
+  interval: 300
+```
+
+```yaml
+# docker-compose.yaml 
+services:
+  app:
+    container_name: doco-cd
+    image: ghcr.io/kimdre/doco-cd:latest
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    environment:
+      TZ: Europe/Berlin
+      GIT_ACCESS_TOKEN: xxx
+      WEBHOOK_SECRET: xxx
+      POLL_CONFIG_FILE: /poll-config.yaml
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - data:/data
+      - ./poll-config.yaml:/poll-config.yaml:ro
+
+volumes:
+  data:
+```

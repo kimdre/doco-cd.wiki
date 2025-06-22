@@ -5,18 +5,20 @@ The application can be configured using the following environment variables:
 > [!NOTE]
 > Settings without a default value are required.
 
-| Key                     | Type    | Description                                                                                                                   | Default value |
-|-------------------------|---------|-------------------------------------------------------------------------------------------------------------------------------|---------------|
-| `GIT_ACCESS_TOKEN`      | string  | Access token for cloning repositories (required for private repositories), see [Access Token Setup](Setup-Access-Token)       |               |
-| `GIT_ACCESS_TOKEN_FILE` | string  | Path to the file containing the webhook secret (Mutually exclusive with `GIT_ACCESS_TOKEN`).                                  |               |
-| `WEBHOOK_SECRET`        | string  | Secret that is used by webhooks for authentication to the application                                                         |               |
-| `WEBHOOK_SECRET_FILE`   | string  | Path to the file containing the Git access token (Mutually exclusive with `WEBHOOK_SECRET`).                                  |               |
-| `AUTH_TYPE`             | string  | AuthType is the type of authentication to use when cloning repositories and is added to the clone url before the access token | `oauth2`      |
-| `TZ`                    | string  | The timezone used in the container and for timestamps in logs                                                                 | `UTC`         |
-| `LOG_LEVEL`             | string  | Log level of the app. <br/>Possible values: `debug`, `info`, `warn`, `error`                                                  | `INFO`        |
-| `HTTP_PORT`             | number  | Port on which the application will listen for incoming webhooks                                                               | `80`          |
-| `SKIP_TLS_VERIFICATION` | boolean | Skip TLS verification when cloning repositories.                                                                              | `false`       |
-| `DOCKER_QUIET_DEPLOY`   | boolean | Disable the status output of Docker Compose deployments (e.g. pull, create, start, healthy) in the application logs           | `true`        |
+| Key                     | Type    | Description                                                                                                                   | Default value                    |
+|-------------------------|---------|-------------------------------------------------------------------------------------------------------------------------------|----------------------------------|
+| `GIT_ACCESS_TOKEN`      | string  | Access token for cloning repositories (required for private repositories), see [Access Token Setup](Setup-Access-Token)       |                                  |
+| `GIT_ACCESS_TOKEN_FILE` | string  | Path to the file containing the webhook secret (Mutually exclusive with `GIT_ACCESS_TOKEN`).                                  |                                  |
+| `WEBHOOK_SECRET`        | string  | Secret that is used by webhooks for authentication to the application                                                         |                                  |
+| `WEBHOOK_SECRET_FILE`   | string  | Path to the file containing the Git access token (Mutually exclusive with `WEBHOOK_SECRET`).                                  |                                  |
+| `AUTH_TYPE`             | string  | AuthType is the type of authentication to use when cloning repositories and is added to the clone url before the access token | `oauth2`                         |
+| `TZ`                    | string  | The timezone used in the container and for timestamps in logs                                                                 | `UTC`                            |
+| `LOG_LEVEL`             | string  | Log level of the app. <br/>Possible values: `debug`, `info`, `warn`, `error`                                                  | `INFO`                           |
+| `HTTP_PORT`             | number  | Port on which the application will listen for incoming webhooks                                                               | `80`                             |
+| `SKIP_TLS_VERIFICATION` | boolean | Skip TLS verification when cloning repositories.                                                                              | `false`                          |
+| `DOCKER_QUIET_DEPLOY`   | boolean | Disable the status output of Docker Compose deployments (e.g. pull, create, start, healthy) in the application logs           | `true`                           |
+| `POLL_CONFIG`           | list    | A list/array of poll configurations provided in YAML format (see [Poll Settings](Poll-Settings))                              | ` ` (Ignored when not specified) |
+| `POLL_CONFIG_FILE`      | string  | Path to the file inside the container containing the poll configurations in YAML format (see [Poll Settings](Poll-Settings))  | ` ` (Ignored when not specified) |
 
 ## Docker-specific Settings
 
