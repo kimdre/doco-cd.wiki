@@ -15,6 +15,7 @@ The application can be configured using the following environment variables:
 | `TZ`                    | string  | The timezone used in the container and for timestamps in logs                                                                 | `UTC`                            |
 | `LOG_LEVEL`             | string  | Log level of the app. <br/>Possible values: `debug`, `info`, `warn`, `error`                                                  | `INFO`                           |
 | `HTTP_PORT`             | number  | Port on which the application will listen for incoming webhooks                                                               | `80`                             |
+| `HTTP_PROXY`            | string  | HTTP proxy to use for outgoing requests (e.g. `http://username:password@proxy.com:8080`)                                      | ` ` (Ignored when not specified) |
 | `SKIP_TLS_VERIFICATION` | boolean | Skip TLS verification when cloning repositories.                                                                              | `false`                          |
 | `DOCKER_QUIET_DEPLOY`   | boolean | Disable the status output of Docker Compose deployments (e.g. pull, create, start, healthy) in the application logs           | `true`                           |
 | `POLL_CONFIG`           | list    | A list/array of poll configurations provided in YAML format (see [Poll Settings](Poll-Settings))                              | ` ` (Ignored when not specified) |
