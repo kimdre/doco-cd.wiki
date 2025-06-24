@@ -8,7 +8,7 @@ The `scale` option sets the number of containers to run for the service. Setting
 > [!TIP]
 > If you set the `scale: 0` option to all services in the docker compose file, the entire project will be stopped 
 > and removed, excluding any volumes, networks, and images 
-> (To delete volumes, networks, and images, you can use the `destroy` option in the deployment configuration file (See [Destroy settings](Deploy-Settings.md#destroy-settings))).
+> (To delete volumes, networks, and images, you can use the `destroy` option in the deployment configuration file (See [Destroy settings](Deploy-Settings#destroy-settings))).
 
 ### Example
 
