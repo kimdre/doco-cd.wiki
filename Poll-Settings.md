@@ -117,3 +117,39 @@ services:
 volumes:
   data:
 ```
+
+##### Using a docker compose config
+```yaml
+# docker-compose.yaml
+services:
+  app:
+    container_name: doco-cd
+    image: ghcr.io/kimdre/doco-cd:latest
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    environment:
+      TZ: Europe/Berlin
+      GIT_ACCESS_TOKEN: xxx
+      WEBHOOK_SECRET: xxx
+      POLL_CONFIG_FILE: /poll-config.yml
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - data:/data
+    configs: # Use with POLL_CONFIG_FILE
+      - source: poll-config.yml
+        target: /poll-config.yml
+
+volumes:
+  data:
+  
+configs:
+  poll-config.yml:
+    content: |
+      - url: https://example.com
+        branch: main
+      - url: https://other-example.com
+        interval: 120
+      - url: https://yet-another-example.com
+        branch: dev
+```
