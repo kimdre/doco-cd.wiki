@@ -64,6 +64,20 @@ docker compose logs -f
 To be able to reach the application via SaaS products like Github or Gitlab, you need to expose the http endpoint of the application to the internet.
 You can use a reverse proxy like [NGINX](https://www.nginx.com/), [Traefik](https://traefik.io) or [Caddy](https://caddyserver.com) for this purpose.
 
+### Notes for Podman users
+
+If you are using Podman instead of Docker, you may need to adjust the `docker-compose.yml` file to use the Podman socket instead of the Docker socket:
+
+```diff
+services:
+  app:
+    ...
+    volumes:
+-      - /var/run/docker.sock:/var/run/docker.sock
++      - /var/run/podman/podman.sock:/var/run/docker.sock
+    ...
+```
+
 ## Next steps
 
 After you have set up the application, you can proceed with the following steps:
