@@ -56,6 +56,11 @@ secrets:
     file: ./sops_age_key.txt
 ```
 
+> [!NOTE]
+> You can also encrypt only parts of a file and keep the rest in plaintext.
+> See [Encrypting only parts of a file](https://getsops.io/docs/#encrypting-only-parts-of-a-file) in the SOPS docs for more information.
+
+
 ### Example deployment with a SOPS-encrypted file
 
 First, I use my age public key from the previously generated key pair to encrypt my `secrets.env` file:
