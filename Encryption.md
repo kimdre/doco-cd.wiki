@@ -27,7 +27,7 @@ For this, you need to
   
     | Key                 | Type   | Description                                                                                            |
     |---------------------|--------|--------------------------------------------------------------------------------------------------------|
-    | `SOPS_AGE_KEY`      | string | The age **secret** key [See the [SOPS docs](https://getsops.io/docs/#encrypting-using-age)             |
+    | `SOPS_AGE_KEY`      | string | The age **secret** key (See the [SOPS docs](https://getsops.io/docs/#encrypting-using-age))            |
     | `SOPS_AGE_KEY_FILE` | string | The path inside the container to the file containing the age **secret** key (e.g. `/sops_age_key.txt`) |
 
    > More different options like using SOPS with PGP/GPG can be found in the [SOPS documentation](https://getsops.io/docs/).
