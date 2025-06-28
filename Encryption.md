@@ -35,6 +35,10 @@ For this, you need to
 5. When triggering a deployment, doco-cd will automatically detect the SOPS-encrypted files and decrypt them using the provided age key.  
    It is important that you give your files the correct file extension, so that the correct file format is used during the decryption process.
 
+> [!NOTE]
+> You can also encrypt only parts of a file and keep the rest in plaintext.
+> See [Encrypting only parts of a file](https://getsops.io/docs/#encrypting-only-parts-of-a-file) in the SOPS docs for more information.
+
 ## Example doco-cd setup with SOPS and age
 
 Example of a `docker-compose.yml` file using SOPS with age:
@@ -55,11 +59,6 @@ secrets:
   sops_age_key:
     file: ./sops_age_key.txt
 ```
-
-> [!NOTE]
-> You can also encrypt only parts of a file and keep the rest in plaintext.
-> See [Encrypting only parts of a file](https://getsops.io/docs/#encrypting-only-parts-of-a-file) in the SOPS docs for more information.
-
 
 ### Example deployment with a SOPS-encrypted file
 
