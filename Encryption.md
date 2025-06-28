@@ -39,11 +39,11 @@ For this, you need to
 > You can also encrypt only parts of a file and keep the rest in plaintext.
 > See [Encrypting only parts of a file](https://getsops.io/docs/#encrypting-only-parts-of-a-file) in the SOPS docs for more information.
 
-## Example doco-cd setup with SOPS and age
+## Example setup with SOPS and age
+
+### doco-cd setup
 
 Example of a `docker-compose.yml` file using SOPS with age:
-
-Then, I can use the encrypted file in my `docker-compose.yml` file.
 
 Use the [docker-compose.yml](https://github.com/kimdre/doco-cd/blob/main/docker-compose.yml) as the base reference and add the following lines to it:
 
