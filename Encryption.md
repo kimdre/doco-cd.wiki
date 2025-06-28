@@ -48,6 +48,7 @@ Example of a `docker-compose.yml` file using SOPS with age:
 Use the [docker-compose.yml](https://github.com/kimdre/doco-cd/blob/main/docker-compose.yml) as the base reference and add the following lines to it:
 
 ```yaml
+# docker-compose.yml
 services:
   app:
     environment:
@@ -78,6 +79,7 @@ sops encrypt --age age1g3lcl... secrets.env > secrets.enc.env
 Then, I set the encrypted file in my `docker-compose.yml` file:
 
 ```yaml
+# docker-compose.yml
 services:
   app:
     env_file:
