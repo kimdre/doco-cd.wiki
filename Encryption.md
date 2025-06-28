@@ -41,7 +41,7 @@ For this, you need to
 
 ## Example setup with SOPS and age
 
-### doco-cd setup
+### Doco-CD configuration
 
 Example of a `docker-compose.yml` file using SOPS with age:
 
@@ -60,7 +60,7 @@ secrets:
     file: ./sops_age_key.txt
 ```
 
-### Example deployment with a SOPS-encrypted file
+### Deployment with a SOPS-encrypted file
 
 First, I use my age public key from the previously generated key pair to encrypt my `secrets.env` file:
 
