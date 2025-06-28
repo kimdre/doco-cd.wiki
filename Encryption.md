@@ -70,6 +70,8 @@ First, I use my age public key from the previously generated key pair to encrypt
 DB_PASSWORD=some-secret-password
 ```
 
+Generate the encrypted file with SOPS:
+
 ```sh
 sops encrypt --age age1g3lcl... secrets.env > secrets.enc.env
 ```
