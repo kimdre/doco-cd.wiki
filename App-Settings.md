@@ -36,6 +36,12 @@ By default, the Docker client will use the settings from the host system.
 | `DOCKER_TLS_VERIFY`  | boolean | Enable or disable TLS verification                                                                                                                                                |
 | `DOCKER_CERT_PATH`   | string  | The directory from which to load the TLS certificates ("ca.pem", "cert.pem", "key.pem'). The directory has to be accessible from inside the container, e.g. by using a bind mount |
 
+## Encrypting sensitive data
+
+Doco-CD supports the encryption of sensitive data in your deployment files with [SOPS](https://getsops.io/).
+
+See the [Encryption](Encryption.md) wiki page for more information on how to use SOPS with Doco-CD.
+
 ## Specifying the settings
 
 You can set the settings directly in the `docker-compose.yml` file with the `environment` option
