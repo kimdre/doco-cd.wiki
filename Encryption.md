@@ -1,8 +1,6 @@
-## Encryption with SOPS
-
 Doco-CD supports the encryption of sensitive data in your deployment files with [SOPS](https://getsops.io/).
 
-### Usage with SOPS and age
+## Usage with SOPS and age
 
 > [!NOTE]
 > I recommend to use [SOPS with age](https://getsops.io/docs/#encrypting-using-age) for encrypting your deployment files.
@@ -22,7 +20,7 @@ For this, you need to
   | `SOPS_AGE_KEY`      | string | The age **secret** key [See the [SOPS docs](https://getsops.io/docs/#encrypting-using-age)             |
   | `SOPS_AGE_KEY_FILE` | string | The path inside the container to the file containing the age **secret** key (e.g. `/sops_age_key.txt`) |
 
-### Example
+## Example
 
 Example of a `docker-compose.yml` file using SOPS with age:
 
