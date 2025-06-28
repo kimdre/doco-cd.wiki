@@ -1,5 +1,15 @@
 Doco-CD supports the encryption of sensitive data in your deployment files with [SOPS](https://getsops.io/).
 
+## Supported file formats
+
+SOPS supports files in the following formats:
+
+- YAML files with the `.yaml` or `.yml` extension
+- JSON files with the `.json` extension
+- Dotenv files with the `.env` extension
+- Ini files with the `.ini` extension
+- Binary/text files (default format)
+
 ## Usage with SOPS and age
 
 > [!NOTE]
@@ -14,15 +24,22 @@ For this, you need to
    ```
 3. Encrypt your files with SOPS using the age **public** key, see [SOPS: Encrypting using age](https://getsops.io/docs/#encrypting-using-age).
 4. Set one of the following environment variables below for doco-cd to use the age key with SOPS:
+  
+    | Key                 | Type   | Description                                                                                            |
+    |---------------------|--------|--------------------------------------------------------------------------------------------------------|
+    | `SOPS_AGE_KEY`      | string | The age **secret** key [See the [SOPS docs](https://getsops.io/docs/#encrypting-using-age)             |
+    | `SOPS_AGE_KEY_FILE` | string | The path inside the container to the file containing the age **secret** key (e.g. `/sops_age_key.txt`) |
 
-  | Key                 | Type   | Description                                                                                            |
-  |---------------------|--------|--------------------------------------------------------------------------------------------------------|
-  | `SOPS_AGE_KEY`      | string | The age **secret** key [See the [SOPS docs](https://getsops.io/docs/#encrypting-using-age)             |
-  | `SOPS_AGE_KEY_FILE` | string | The path inside the container to the file containing the age **secret** key (e.g. `/sops_age_key.txt`) |
+   > More different options like using SOPS with PGP/GPG can be found in the [SOPS documentation](https://getsops.io/docs/).
 
-## Example
+5. When triggering a deployment, doco-cd will automatically detect the SOPS-encrypted files and decrypt them using the provided age key.  
+   It is important that you give your files the correct file extension, so that the correct file format is used during the decryption process.
+
+## Example doco-cd setup with SOPS and age
 
 Example of a `docker-compose.yml` file using SOPS with age:
+
+Then, I can use the encrypted file in my `docker-compose.yml` file.
 
 Use the [docker-compose.yml](https://github.com/kimdre/doco-cd/blob/main/docker-compose.yml) as the base reference and add the following lines to it:
 
@@ -39,4 +56,29 @@ secrets:
     file: ./sops_age_key.txt
 ```
 
-More different usage examples like using SOPS with PGP/GPG can be found in the [SOPS documentation](https://getsops.io/docs/).
+### Example deployment with a SOPS-encrypted file
+
+First, I use my age public key from the previously generated key pair to encrypt my `secrets.env` file:
+
+```dotenv
+# secrets.env
+DB_PASSWORD=some-secret-password
+```
+
+```sh
+sops encrypt --age age1g3lcl... secrets.env > secrets.enc.env
+```
+
+> You can later edit the encrypted file with `sops edit secrets.enc.env`
+
+Then, I set the encrypted file in my `docker-compose.yml` file:
+
+```yaml
+services:
+  app:
+    env_file:
+      - secrets.enc.env
+```
+
+When I now trigger a deployment, doco-cd will automatically decrypt the `secrets.enc.env` file using the provided age key 
+and deploy the container with the environment variables in it.
