@@ -1,1 +1,0 @@
-UML Sequence Diagrams are made with https://sequencediagram.org/
