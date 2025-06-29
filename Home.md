@@ -8,10 +8,10 @@ You can think of it as a simple Portainer or ArgoCD alternative for Docker.
 ## Features
 
 - **Simple setup**: Doco CD is easy to set up and use.
-- **Secure**: The application runs with a minimal (distroless) image with minimal permissions and supports webhook authentication.
-- **Flexible**: The deployments can be configured using a [deployment configuration](Deploy-Settings) file.
+- **Secure**: The application runs with a minimal (distroless) image and supports webhook authentication and data encryption with [SOPS](https://getsops.io/).
 - **Customizable**: The application can be configured using [environment variables](App-Settings).
-- **Lightweight**: The application is built in Go and has very small memory and CPU requirements.
+- **Flexible**: The deployments can be configured using a [deployment configuration](Deploy-Settings) file.
+- **Lightweight**: The application is built in Go and has tiny memory and CPU requirements.
 
 ## Getting Started
 
