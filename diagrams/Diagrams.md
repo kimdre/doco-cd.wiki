@@ -1,4 +1,4 @@
-## Webhook Example Sequence Diagram
+# Webhook Example Sequence Diagram
 
 ![Webhook Example Sequence Diagram](https://raw.githubusercontent.com/wiki/kimdre/doco-cd/diagrams/webhook-example-workflow.svg)
 
