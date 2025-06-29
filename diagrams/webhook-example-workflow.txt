@@ -1,0 +1,36 @@
+title Webhook Example Workflow
+
+actor User
+participant Git Provider
+participant Doco-CD
+
+User->Git Provider: Push commit
+
+Git Provider->Git Provider: Trigger webhook event
+
+Git Provider->Doco-CD:Send webhook payload to target URL
+
+#activate Doco-CD
+
+Git Provider-->Doco-CD: Clone repository from webhook payload\n(Or pull if already exists locally)
+
+loop Iterate over deploy configs in .doco-cd.y(a)ml
+
+Git Provider-->Doco-CD: Clone remote repository if specified in deploy config\n(Or pull if already exists locally)
+
+box over Doco-CD: Check if compose project with commit sha from webhook payload is already deployed
+
+Doco-CD-->Doco-CD: If already exists, skip deployment for this deploy config
+
+box over Doco-CD: Else, continue deployment
+
+box over Doco-CD: Checkout to tag or commit on branch
+box over Doco-CD: Decrypt files if necessary
+box over Doco-CD: Deploy docker compose project
+
+end
+
+Doco-CD->Git Provider: Return success
+
+Git Provider->User: Notify about succesful webhook event
+
