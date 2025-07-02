@@ -20,7 +20,7 @@ The application can be configured using the following environment variables:
 | `DOCKER_QUIET_DEPLOY`   | boolean | Disable the status output of Docker Compose deployments (e.g. pull, create, start, healthy) in the application logs           | `true`                            |
 | `POLL_CONFIG`           | list    | A list/array of poll configurations provided in YAML format (see [Poll Settings](Poll-Settings))                              | ` ` (Ignored when not specified)  |
 | `POLL_CONFIG_FILE`      | string  | Path to the file inside the container containing the poll configurations in YAML format (see [Poll Settings](Poll-Settings))  | ` ` (Ignored when not specified)  |
-| `MAX_PAYLOAD_SIZE`      | string  | The maximum size of the webhook payload in bytes that the HTTP server will accept                                             | `1048576` (1MB = 1 * 1024 * 1024) |
+| `MAX_PAYLOAD_SIZE`      | number  | The maximum size of the webhook payload in bytes that the HTTP server will accept                                             | `1048576` (1MB = 1 * 1024 * 1024) |
 
 ## Docker-specific Settings
 
