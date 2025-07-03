@@ -1,6 +1,6 @@
 This page shows how to set up a webhook for your deployments.
 
-> A webhook is a http request that is sent to a URL when a specific event occurs.
+> A webhook is an http request that is sent to a URL when a specific event occurs.
 
 ## Webhook Path
 
