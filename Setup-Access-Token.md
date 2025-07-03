@@ -1,6 +1,6 @@
 This page shows how to set up an access token for your deployments.
 
-> The access token is used to authenticate to a Git provider and clone your repository during a deployment.
+> The access token is used to authenticate to the Git provider and clone your repository during a deployment.
 
 ## Table of Contents
 
