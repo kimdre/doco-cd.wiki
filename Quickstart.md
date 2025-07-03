@@ -78,6 +78,12 @@ services:
     ...
 ```
 
+### Notes about encrypted secrets
+
+Doco-CD supports the encryption of sensitive data in your deployment files with [SOPS](https://getsops.io/).
+
+See the [Encryption](Encryption) wiki page for more information on how to use SOPS with Doco-CD.
+
 ## Next steps
 
 After you have set up the application, you can proceed with the following steps:
