@@ -7,20 +7,19 @@ The application can be configured using the following environment variables:
 
 | Key                     | Type    | Description                                                                                                                   | Default value                     |
 |-------------------------|---------|-------------------------------------------------------------------------------------------------------------------------------|-----------------------------------|
+| `AUTH_TYPE`             | string  | AuthType is the type of authentication to use when cloning repositories and is added to the clone url before the access token | `oauth2`                          |
 | `GIT_ACCESS_TOKEN`      | string  | Access token for cloning repositories (required for private repositories), see [Access Token Setup](Setup-Access-Token)       |                                   |
 | `GIT_ACCESS_TOKEN_FILE` | string  | Path to the file containing the webhook secret (Mutually exclusive with `GIT_ACCESS_TOKEN`).                                  |                                   |
-| `WEBHOOK_SECRET`        | string  | Secret that is used by webhooks for authentication to the application                                                         |                                   |
-| `WEBHOOK_SECRET_FILE`   | string  | Path to the file containing the Git access token (Mutually exclusive with `WEBHOOK_SECRET`).                                  |                                   |
-| `AUTH_TYPE`             | string  | AuthType is the type of authentication to use when cloning repositories and is added to the clone url before the access token | `oauth2`                          |
-| `TZ`                    | string  | The timezone used in the container and for timestamps in logs                                                                 | `UTC`                             |
-| `LOG_LEVEL`             | string  | Log level of the app. <br/>Possible values: `debug`, `info`, `warn`, `error`                                                  | `INFO`                            |
 | `HTTP_PORT`             | number  | Port on which the application will listen for incoming webhooks                                                               | `80`                              |
 | `HTTP_PROXY`            | string  | HTTP proxy to use for outgoing requests (e.g. `http://username:password@proxy.com:8080`)                                      | ` ` (Ignored when not specified)  |
-| `SKIP_TLS_VERIFICATION` | boolean | Skip TLS verification when cloning repositories.                                                                              | `false`                           |
-| `DOCKER_QUIET_DEPLOY`   | boolean | Disable the status output of Docker Compose deployments (e.g. pull, create, start, healthy) in the application logs           | `true`                            |
+| `LOG_LEVEL`             | string  | Log level of the app. Possible values: `debug`, `info`, `warn`, `error`                                                       | `INFO`                            |
+| `MAX_PAYLOAD_SIZE`      | number  | The maximum size of the webhook payload in bytes that the HTTP server will accept                                             | `1048576` (1MB = 1 * 1024 * 1024) |
 | `POLL_CONFIG`           | list    | A list/array of poll configurations provided in YAML format (see [Poll Settings](Poll-Settings))                              | ` ` (Ignored when not specified)  |
 | `POLL_CONFIG_FILE`      | string  | Path to the file inside the container containing the poll configurations in YAML format (see [Poll Settings](Poll-Settings))  | ` ` (Ignored when not specified)  |
-| `MAX_PAYLOAD_SIZE`      | number  | The maximum size of the webhook payload in bytes that the HTTP server will accept                                             | `1048576` (1MB = 1 * 1024 * 1024) |
+| `SKIP_TLS_VERIFICATION` | boolean | Skip TLS verification when cloning repositories.                                                                              | `false`                           |
+| `TZ`                    | string  | The timezone used in the container and for timestamps in logs                                                                 | `UTC`                             |
+| `WEBHOOK_SECRET`        | string  | Secret that is used by webhooks for authentication to the application                                                         |                                   |
+| `WEBHOOK_SECRET_FILE`   | string  | Path to the file containing the Git access token (Mutually exclusive with `WEBHOOK_SECRET`).                                  |                                   |
 
 ## Docker-specific Settings
 
@@ -30,12 +29,13 @@ By default, the Docker client will use the settings from the host system.
 > [!NOTE]
 > All of these settings are optional.
 
-| Key                  | Type    | Description                                                                                                                                                                       |
-|----------------------|---------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `DOCKER_API_VERSION` | string  | Overwrites the API version that doco-cd will use to connect to the Docker Daemon (e.g. `"1.49"`)                                                                                  |
-| `DOCKER_HOST`        | string  | The url that doco-cd will use to connect to the Docker Daemon (e.g. `tcp://192.168.0.10:2375`)                                                                                    |
-| `DOCKER_TLS_VERIFY`  | boolean | Enable or disable TLS verification                                                                                                                                                |
-| `DOCKER_CERT_PATH`   | string  | The directory from which to load the TLS certificates ("ca.pem", "cert.pem", "key.pem'). The directory has to be accessible from inside the container, e.g. by using a bind mount |
+| Key                   | Type    | Description                                                                                                                                                                       |        |
+|-----------------------|---------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------|
+| `DOCKER_API_VERSION`  | string  | Overwrites the API version that doco-cd will use to connect to the Docker Daemon (e.g. `"1.49"`)                                                                                  |        |
+| `DOCKER_CERT_PATH`    | string  | The directory from which to load the TLS certificates ("ca.pem", "cert.pem", "key.pem'). The directory has to be accessible from inside the container, e.g. by using a bind mount |        |
+| `DOCKER_HOST`         | string  | The url that doco-cd will use to connect to the Docker Daemon (e.g. `tcp://192.168.0.10:2375`)                                                                                    |        |
+| `DOCKER_QUIET_DEPLOY` | boolean | Disable the status output of Docker Compose deployments (e.g. pull, create, start, healthy) in the application logs                                                               | `true` |
+| `DOCKER_TLS_VERIFY`   | boolean | Enable or disable TLS verification                                                                                                                                                |        |
 
 ## Encrypting sensitive data
 
