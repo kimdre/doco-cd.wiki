@@ -14,7 +14,7 @@ The application can be configured using the following environment variables:
 | `HTTP_PROXY`            | string  | HTTP proxy to use for outgoing requests (e.g. `http://username:password@proxy.com:8080`)                                      | ` ` (Ignored when not specified)  |
 | `LOG_LEVEL`             | string  | Log level of the app. Possible values: `debug`, `info`, `warn`, `error`                                                       | `INFO`                            |
 | `MAX_PAYLOAD_SIZE`      | number  | The maximum size of the webhook payload in bytes that the HTTP server will accept                                             | `1048576` (1MB = 1 * 1024 * 1024) |
-| `METRICS_PORT`          | number  | Port on which the application will expose [Prometheus metrics](Endpoints#prometheus-metrics)                                  | `9090`                            |
+| `METRICS_PORT`          | number  | Port on which the application will expose [Prometheus metrics](Endpoints#prometheus-metrics)                                  | `9120`                            |
 | `POLL_CONFIG`           | list    | A list/array of poll configurations provided in YAML format (see [Poll Settings](Poll-Settings))                              | ` ` (Ignored when not specified)  |
 | `POLL_CONFIG_FILE`      | string  | Path to the file inside the container containing the poll configurations in YAML format (see [Poll Settings](Poll-Settings))  | ` ` (Ignored when not specified)  |
 | `SKIP_TLS_VERIFICATION` | boolean | Skip TLS verification when cloning repositories.                                                                              | `false`                           |
