@@ -1,4 +1,4 @@
-<img src="images/doco-cd_logo.svg" alt="Doco CD Logo" height="48px" />
+<img src="https://github.com/kimdre/doco-cd/wiki/images/doco-cd_logo.svg" alt="Doco CD Logo" height="48px" />
 
 ## What is Doco CD?
 
