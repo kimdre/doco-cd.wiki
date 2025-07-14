@@ -40,7 +40,7 @@ See the [releases page](https://github.com/kimdre/doco-cd/releases) for release 
 
 ## Image
 
-You can find the Docker image on [GitHub Container Registry](https://github.com/kimdre/doco-cd/pkgs/container/doco-cd).
+You can find the Docker image in the [GitHub Container Registry](https://github.com/kimdre/doco-cd/pkgs/container/doco-cd).
 
 ```sh
 docker pull ghcr.io/kimdre/doco-cd:latest
