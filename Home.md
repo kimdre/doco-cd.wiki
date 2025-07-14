@@ -1,3 +1,5 @@
+<img src="images/doco-cd_logo.svg" alt="Doco CD Logo" height="48px" style="margin-top: 10px" />
+
 ## What is Doco CD?
 
 **Doco CD** stands for ***Do**cker **Co**mpose **C**ontinuous **D**eployment* and is a lightweight GitOps tool 
