@@ -7,3 +7,16 @@
 - [Release Notes](https://github.com/kimdre/doco-cd/releases)
 - [Questions & Discussions](https://github.com/kimdre/doco-cd/discussions)
 - [Bug Reports & Feature Requests](https://github.com/kimdre/doco-cd/issues)
+
+<script>
+const tocBoxClass = "js-wiki-sidebar-toggle-display";
+const hiddenClass = "d-none";
+
+// Remove the hidden class from the tocBox
+document.addEventListener("DOMContentLoaded", function() {
+    const tocBox = document.querySelector(`.${tocBoxClass}`);
+    if (tocBox) {
+        tocBox.classList.add(hiddenClass);
+    }
+});
+</script>
