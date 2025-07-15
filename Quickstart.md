@@ -84,6 +84,10 @@ Doco-CD supports the encryption of sensitive data in your deployment files with 
 
 See the [Encryption](Encryption) wiki page for more information on how to use SOPS with Doco-CD.
 
+## Pulling images from a private registry
+
+If you want to pull images from a private registry, see [Accessing private container registries](https://github.com/kimdre/doco-cd/wiki/Tips-and-Tricks#accessing-private-container-registries) in the wiki.
+
 # Next steps
 
 After you have set up the application, you can proceed with the following steps:
