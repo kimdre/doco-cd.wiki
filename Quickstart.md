@@ -1,13 +1,13 @@
-## Prepare and deploy the application
+# Prepare and deploy the application
 
 Use this example [docker-compose.yml](https://github.com/kimdre/doco-cd/blob/main/docker-compose.yml) as your starting point.
 
-###  Create a Git Access Token
+##  Create a Git Access Token
 
 You need to create an access token that doco-cd will use to authenticate with your Git provider (`GIT_ACCESS_TOKEN`).
 See [Setup Access Token](Setup-Access-Token) to create this access token.
 
-### Adjust the app settings
+## Adjust the app settings
 
 In the `environment` section of the `docker-compose.yml`:
 - Set the `GIT_ACCESS_TOKEN` to the access token you just created.
@@ -24,7 +24,7 @@ In the `environment` section of the `docker-compose.yml`:
 
 You can find all available settings on the [app settings](App-Settings) page.
 
-#### Usage with a `.env` file
+### Usage with a `.env` file
 
 Alternatively, you can create a `.env` file with the settings and use the `env_file` option instead of `environment` in the `docker-compose.yml` file.
 
@@ -47,7 +47,7 @@ GIT_ACCESS_TOKEN=xxx
 WEBHOOK_SECRET=xxx
 ```
 
-## Running the application
+# Running the application
 
 After you have created the `docker-compose.yml` file, you can run the application with the following command:
 
@@ -64,7 +64,7 @@ docker compose logs -f
 To be able to reach the application via SaaS products like Github or Gitlab, you need to expose the http endpoint of the application to the internet.
 You can use a reverse proxy like [NGINX](https://www.nginx.com/), [Traefik](https://traefik.io) or [Caddy](https://caddyserver.com) for this purpose.
 
-### Notes for Podman users
+## Notes for Podman users
 
 If you are using Podman instead of Docker, you may need to adjust the `docker-compose.yml` file to use the Podman socket instead of the Docker socket:
 
@@ -78,13 +78,13 @@ services:
     ...
 ```
 
-### Notes about encrypted secrets
+## Notes about encrypted secrets
 
 Doco-CD supports the encryption of sensitive data in your deployment files with [SOPS](https://getsops.io/).
 
 See the [Encryption](Encryption) wiki page for more information on how to use SOPS with Doco-CD.
 
-## Next steps
+# Next steps
 
 After you have set up the application, you can proceed with the following steps:
 

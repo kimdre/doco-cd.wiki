@@ -2,22 +2,20 @@ This page shows how to set up a webhook for your deployments.
 
 > A webhook is an http request that is sent to a URL when a specific event occurs.
 
-## Webhook Path
-
-## Table of Contents
+# Table of Contents
 
 - [Webhook Endpoint](#webhook-endpoint)
 - [GitHub](#github)
 - [Gitea](#gitea)
 - [Gitlab](#gitlab)
 
-## Webhook Endpoint
+# Webhook Endpoint
 
 Doco-CD listens on the URL path `/v1/webhook` for incoming webhooks (http requests).
 The full url would look like this for example: `https://your-server.com/v1/webhook`
 I recommend that you use HTTPS so that your secret key is transmitted in encrypted form.
 
-## GitHub
+# GitHub
 
 1. Go to your repository settings.
 2. Click on `Webhooks`.
@@ -35,7 +33,7 @@ I recommend that you use HTTPS so that your secret key is transmitted in encrypt
 > If your deployment takes longer than this (e.g., when pulling big images), the webhook will appear as failed in the GitHub UI, but the deployment will still continue.
 > You can check the status of the deployment in the doco-cd logs.
 
-## Gitea
+# Gitea
 
 1. Go to your repository settings.
 2. Click on `Webhooks`.
@@ -55,7 +53,7 @@ I recommend that you use HTTPS so that your secret key is transmitted in encrypt
 > 
 > In addition, you may need to set the `ALLOWED_HOST_LIST` variable in the `[webhook]` section of the config file to allow the webhook to be delivered to the app endpoint.
 
-## Gitlab
+# Gitlab
 
 1. Go to your repository settings.
 2. Click on `Webhooks`.

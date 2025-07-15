@@ -2,23 +2,23 @@ This page shows how to set up an access token for your deployments.
 
 > The access token is used to authenticate to the Git provider and clone your repository during a deployment.
 
-## Table of Contents
+# Git Providers
 
 - [GitHub](#github)
 - [Gitea](#gitea)
 - [Gitlab](#gitlab)
 
-## GitHub
+# GitHub
 
 You can either use a personal access token or a GitHub App.
 
-### How to create an access token
+## How to create an access token
 
 See the GitHub docs for
 - [Personal access tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens).
 - [GitHub Apps](https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/registering-a-github-app).
 
-### Permissions
+## Permissions
 
 **Personal access token (Classic)**
 
@@ -33,7 +33,7 @@ See the GitHub docs for
   - `Contents` -> `Read-only`
   - `Metadata` -> `Read-only`
 
-## Gitea
+# Gitea
 
 - Go to your user settings.
 - Click on `Applications`.
@@ -43,7 +43,7 @@ See the GitHub docs for
   - Open `Select Permissions` and set `repository` to `Read`
   - Click on `Generate Token` and save the token that is shown on the top of the page.
 
-### Allow access to the webhook endpoint
+## Allow access to the webhook endpoint
 
 If you have issues reaching the app endpoint from Gitea, you may need to allow the domain or ip address of the app endpoint in the Gitea configuration:
 
@@ -55,18 +55,18 @@ If you have issues reaching the app endpoint from Gitea, you may need to allow t
   Replace `webhook.example.com` with the domain or ip address of the app endpoint. You can also use wildcards like `*.example.com`
 - Restart Gitea to apply the changes to the configuration.
 
-## Gitlab
+# Gitlab
 
 You can either use a personal access token, a group access token or a project access token for Gitlab.
 
 Recommended are personal or group access tokens, as they can be used for multiple projects/repositories.
 
-### Token Permissions
+## Token Permissions
 
 - The role `Reporter` is sufficient (if asked).
 - The minimum required scope is `read_repository`.
 
-### How to create an access token
+## How to create an access token
 
 See the Gitlab docs for
 - [Personal access tokens](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html).
