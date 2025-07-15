@@ -1,4 +1,4 @@
-## Deployment configuration file
+# Deployment configuration file
 
 The deployment configuration file must be placed in the root/base directory of your repository and named one of the following:
 
@@ -10,7 +10,7 @@ The deployment configuration file must be placed in the root/base directory of y
 > - `.compose-deploy.yaml`
 > - `.compose-deploy.yml`
 
-## Deployment Settings
+# Deployment Settings
 
 The docker compose deployment can be configured inside the [deployment configuration file](#deployment-configuration-file) using the following settings:
 
@@ -31,9 +31,9 @@ The docker compose deployment can be configured inside the [deployment configura
 | `destroy`          | boolean          | (⚠️ Destructive) Remove the deployed compose stack/project and its resources from the Docker host. Can be further configured using the [destroy_opts](#destroy-settings) setting.           | `false`                                                                                                                                          |
 
 
-### Example
+## Example
 
-#### With default values
+### With default values
 
 When using the default values, most settings can be omitted.
 
@@ -41,7 +41,7 @@ When using the default values, most settings can be omitted.
 name: some-project # name of the deployed stack/project
 ```
 
-#### With custom values
+### With custom values
 
 ```yaml
 name: some-project # name of the deployed stack/project
@@ -52,7 +52,7 @@ compose_files: # List of docker compose files to use in descending order
   - service-overwrite.yml
 ```
 
-#### From remote repository
+### From remote repository
 
 When deploying your docker compose stack from a different repository, the `repository_url` setting must be specified. 
 The `reference` and `working_dir` are used in this case to specify the branch/tag and sub-directory of the other repository that contains the docker compose files.
@@ -64,7 +64,7 @@ reference: other-branch # use this branch in the my-org/myapp repository for dep
 working_dir: myapp/docker # move to this sub-directory in the my-org/myapp repository for deployment
 ```
 
-### Build settings
+## Build settings
 
 The following settings can be used to build docker images during a deployment (Like `docker compose build` or `docker compose up --build`).
 
@@ -77,7 +77,7 @@ Specify all build-settings in a nested `build_opts` object (See [example](#examp
 | `args`             | map of strings | A map of build-time arguments to pass to the build process | `null`        |
 | `no_cache`         | boolean        | Disables the use of the cache when building images         | `false`       |
 
-#### Example
+### Example
 
 ```yaml
 name: some-project
@@ -89,7 +89,7 @@ build_opts:
   no_cache: true
 ```
 
-### Destroy settings
+## Destroy settings
 
 The following settings can be used to configure further how the deployed compose stack/project will be removed (if `destroy` is set to `true`):
 
@@ -101,7 +101,7 @@ Specify all destroy-settings in a nested `destroy_opts` object (See [example](#e
 | `remove_images`  | boolean | Remove all images used by the deployment                                                                                                                                       | `true`        |
 | `remove_dir`     | boolean | Remove the cloned repository in the data directory after the deployment is removed (Setting this to `false` is useful e.g. when you use bind mounts and want to keep the data) | `true`        |
 
-#### Example
+### Example
 
 ```yaml
 name: some-project
@@ -112,7 +112,7 @@ destroy_opts:
   remove_dir: false
 ```
 
-## Multiple service deployments
+# Multiple service deployments
 
 Multiple service deployments can be configured in a single deployment config file by specifying multiple YAML documents (separated by `---`).
 
@@ -130,9 +130,9 @@ compose_files:
   - custom.yml
 ```
 
-### Example
+## Example
 
-#### Same directory
+### Same directory
 
 All docker compose files are located in the same base directory.
 
@@ -147,7 +147,7 @@ compose_files:
   - paperless-overwrite.yml
 ```
 
-#### Sub-directories
+### Sub-directories
 
 When docker compose files are located in sub-directories.
 
@@ -164,7 +164,7 @@ compose_files:
 
 Further examples can be found in the examples section below.
 
-## Multiple deployment targets
+# Multiple deployment targets
 
 You can specify multiple deployment target configurations in a mono-repo style setup using the application's dynamic webhook path. 
 This allows you to deploy to different targets/locations from a single repository.

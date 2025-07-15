@@ -1,4 +1,4 @@
-## Available Settings
+# Available Settings
 
 The application can be configured using the following environment variables:
 
@@ -22,7 +22,7 @@ The application can be configured using the following environment variables:
 | `WEBHOOK_SECRET`        | string  | Secret that is used by webhooks for authentication to the application                                                         |                                   |
 | `WEBHOOK_SECRET_FILE`   | string  | Path to the file containing the Git access token (Mutually exclusive with `WEBHOOK_SECRET`).                                  |                                   |
 
-## Docker-specific Settings
+# Docker-specific Settings
 
 Settings to configure the Docker client used by doco-cd to interact with the Docker daemon. 
 By default, the Docker client will use the settings from the host system.
@@ -38,20 +38,20 @@ By default, the Docker client will use the settings from the host system.
 | `DOCKER_QUIET_DEPLOY` | boolean | Disable the status output of Docker Compose deployments (e.g. pull, create, start, healthy) in the application logs                                                               | `true` |
 | `DOCKER_TLS_VERIFY`   | boolean | Enable or disable TLS verification                                                                                                                                                |        |
 
-## Encrypting sensitive data
+# Encrypting sensitive data
 
 Doco-CD supports the encryption of sensitive data in your deployment files with [SOPS](https://getsops.io/).
 
 See the [Encryption](Encryption) wiki page for more information on how to use SOPS with Doco-CD.
 
-## Specifying the settings
+# Specifying the settings
 
 You can set the settings directly in the `docker-compose.yml` file with the `environment` option
 or in a separate `.env` file with the `env_file` option.
 
 Both options can be used at the same time.
 
-### With `env_file`
+## With `env_file`
 
 Example with `env_file` option:
 ```yaml
@@ -69,7 +69,7 @@ GIT_ACCESS_TOKEN: xxx
 WEBHOOK_SECRET: xxx
 ```
 
-### With `environment`
+## With `environment`
 
 Example with `environment` option:
 ```yaml
@@ -80,7 +80,7 @@ services:
       WEBHOOK_SECRET: xxx
 ```
 
-## Usage with Docker Secrets
+# Usage with Docker Secrets
 
 The application can also be configured to use [Docker secrets](https://docs.docker.com/engine/swarm/secrets/) for sensitive information like the Git access token and the webhook secret.
 
@@ -90,7 +90,7 @@ The application can also be configured to use [Docker secrets](https://docs.dock
 
 To use Docker secrets, you need to create the secrets in Docker and then reference them in the `docker-compose.yml` file.
 
-### Create Docker Secrets
+## Create Docker Secrets
 Create Docker secrets (only with Docker Swarm)
 
 ```sh
@@ -98,7 +98,7 @@ echo "<your Git token>" | docker secret create git_access_token -
 echo "<random secret>" | docker secret create webhook_secret -
 ```
 
-### Reference Docker Secrets in `docker-compose.yml`
+## Reference Docker Secrets in `docker-compose.yml`
 ```yaml
 services:
   app:
@@ -130,21 +130,21 @@ secrets:
     external: true
 ```
 
-### Deploy in Docker Swarm mode
+## Deploy in Docker Swarm mode
 To run the application in Docker Swarm mode, you need to use the `docker stack deploy` command instead of `docker compose up`.
 
 ```sh
 docker stack deploy -c docker-compose.yml doco-cd
 ```
 
-### Check the logs
+## Check the logs
 To check the logs of the application, you can use the following command:
 
 ```sh
 docker service logs doco-cd_app
 ```
 
-### Check the status of the service
+## Check the status of the service
 To check the status of the service, you can use the following command:
 
 ```sh
