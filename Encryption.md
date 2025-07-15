@@ -35,21 +35,7 @@ For this, you need to
 
   > [!NOTE]
   > I recommend to use the `SOPS_AGE_KEY_FILE` environment variable and mount the age key as a Docker secret.
-  >  ```yaml
-  >  services:
-  >    app:
-  >      container_name: doco-cd
-  >      ...
-  >      environment:
-  >        SOPS_AGE_KEY_FILE: /secrets/age.key
-  >      secrets:
-  >        - source: age
-  >          target: /secrets/age.key
-  >  
-  >  secrets:
-  >    age:
-  >      file: age.key
-  >  ```
+  > See the [example below](https://github.com/kimdre/doco-cd/wiki/Encryption#doco-cd-configuration) for how to do this.
 
    > More different options like using SOPS with PGP/GPG can be found in the [SOPS documentation](https://getsops.io/docs/).
 
