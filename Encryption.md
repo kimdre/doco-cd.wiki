@@ -59,7 +59,7 @@ Use the [docker-compose.yml](https://github.com/kimdre/doco-cd/blob/main/docker-
 services:
   app:
     environment:
-      SOPS_AGE_KEY_FILE: /run/secrets/sops_age_key # docker secrets are always mounted to /run/secrets/
+      SOPS_AGE_KEY_FILE: /run/secrets/sops_age_key # docker secrets are always mounted to /run/secrets/ if no target is specified
     secrets:
       - sops_age_key
 
