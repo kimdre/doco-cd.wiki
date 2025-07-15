@@ -23,12 +23,33 @@ For this, you need to
    age-keygen -o sops_age_key.txt
    ```
 3. Encrypt your files with SOPS using the age **public** key, see [SOPS: Encrypting using age](https://getsops.io/docs/#encrypting-using-age).
+    ```shell
+    sops encrypt --age <age_public_key> test.yaml > test.enc.yaml
+    ```
 4. Set one of the following environment variables below for doco-cd to use the age key with SOPS:
   
     | Key                 | Type   | Description                                                                                            |
     |---------------------|--------|--------------------------------------------------------------------------------------------------------|
     | `SOPS_AGE_KEY`      | string | The age **secret** key (See the [SOPS docs](https://getsops.io/docs/#encrypting-using-age))            |
     | `SOPS_AGE_KEY_FILE` | string | The path inside the container to the file containing the age **secret** key (e.g. `/sops_age_key.txt`) |
+
+  > [!NOTE]
+  > I recommend to use the `SOPS_AGE_KEY_FILE` environment variable and mount the age key as a Docker secret.
+  >  ```yaml
+  >  services:
+  >    app:
+  >      container_name: doco-cd
+  >      ...
+  >      environment:
+  >        SOPS_AGE_KEY_FILE: /secrets/age.key
+  >      secrets:
+  >        - source: age
+  >          target: /secrets/age.key
+  >  
+  >  secrets:
+  >    age:
+  >      file: age.key
+  >  ```
 
    > More different options like using SOPS with PGP/GPG can be found in the [SOPS documentation](https://getsops.io/docs/).
 
