@@ -1,4 +1,4 @@
-## Polling configuration file
+# Polling configuration file
 
 The application can be configured to poll for changes in the repository and trigger deployments automatically recurrently.
 
@@ -17,11 +17,11 @@ They must be in the format of a YAML list/array (also called YAML Sequence) and 
 | `target`    | string  | Similar to the *custom target* [webhook endpoint](Endpoints#with-custom-target), used to target a specific deployment config, e.g., "test" -> .doco-cd.test.yaml | ` ` (Ignored when not specified) |
 | `private`   | boolean | Set to true if the repository is private and requires authentication using the `GIT_ACCESS_TOKEN` (see [App Settings](App-Settings#available-settings))          | `false`                          |
 
-### Example
+## Example
 
-#### With `POLL_CONFIG`
+### With `POLL_CONFIG`
 
-##### Using a YAML anchor
+#### Using a YAML anchor
 
 With a YAML anchor, you can define the poll configuration outside the service definition.
 
@@ -55,7 +55,7 @@ volumes:
   data:
 ```
 
-##### Inline configuration
+#### Inline configuration
 
 ```yaml
 # docker-compose.yaml 
@@ -84,7 +84,7 @@ volumes:
   data:
 ```
 
-#### With `POLL_CONFIG_FILE`
+### With `POLL_CONFIG_FILE`
 
 ```yaml
 # poll-config.yaml
@@ -118,7 +118,7 @@ volumes:
   data:
 ```
 
-##### Using a docker compose config
+#### Using a docker compose config
 ```yaml
 # docker-compose.yaml
 services:
