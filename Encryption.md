@@ -65,7 +65,7 @@ services:
 
 secrets:
   sops_age_key:
-    file: ./sops_age_key.txt
+    file: sops_age_key.txt
 ```
 
 ## Deployment with a SOPS-encrypted file
