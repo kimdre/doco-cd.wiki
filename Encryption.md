@@ -33,11 +33,11 @@ For this, you need to
     | `SOPS_AGE_KEY`      | string | The age **secret** key (See the [SOPS docs](https://getsops.io/docs/#encrypting-using-age))            |
     | `SOPS_AGE_KEY_FILE` | string | The path inside the container to the file containing the age **secret** key (e.g. `/sops_age_key.txt`) |
 
-  > [!NOTE]
-  > I recommend to use the `SOPS_AGE_KEY_FILE` environment variable and mount the age secret key as a Docker secret.
-  > See the [example below](https://github.com/kimdre/doco-cd/wiki/Encryption#doco-cd-configuration) for how to do this.
+    > [!NOTE]
+    > I recommend to use the `SOPS_AGE_KEY_FILE` environment variable and mount the age secret key as a Docker secret.
+    > See the [example below](https://github.com/kimdre/doco-cd/wiki/Encryption#doco-cd-configuration) for how to do this.
 
-   > More different options like using SOPS with PGP/GPG can be found in the [SOPS documentation](https://getsops.io/docs/).
+    > More different options like using SOPS with PGP/GPG can be found in the [SOPS documentation](https://getsops.io/docs/).
 
 5. When triggering a deployment, doco-cd will automatically detect the SOPS-encrypted files and decrypt them using the provided age key.  
    It is important that you give your files the correct file extension, so that the correct file format is used during the decryption process.
