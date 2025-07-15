@@ -1,6 +1,6 @@
 Doco-CD supports the encryption of sensitive data in your deployment files with [SOPS](https://getsops.io/).
 
-## Supported file formats
+# Supported file formats
 
 SOPS supports files in the following formats:
 
@@ -10,7 +10,7 @@ SOPS supports files in the following formats:
 - Ini files with the `.ini` extension
 - Binary/text files (default format)
 
-## Usage with SOPS and age
+# Usage with SOPS and age
 
 > [!NOTE]
 > I recommend to use [SOPS with age](https://getsops.io/docs/#encrypting-using-age) for encrypting your deployment files.
@@ -39,9 +39,9 @@ For this, you need to
 > You can also encrypt only parts of a file and keep the rest in plaintext.
 > See [Encrypting only parts of a file](https://getsops.io/docs/#encrypting-only-parts-of-a-file) in the SOPS docs for more information.
 
-## Example setup with SOPS and age
+# Example setup with SOPS and age
 
-### Doco-CD configuration
+## Doco-CD configuration
 
 Example of a `docker-compose.yml` file using SOPS with age:
 
@@ -61,7 +61,7 @@ secrets:
     file: ./sops_age_key.txt
 ```
 
-### Deployment with a SOPS-encrypted file
+## Deployment with a SOPS-encrypted file
 
 First, I use my age public key from the previously generated key pair to encrypt my `secrets.env` file:
 
