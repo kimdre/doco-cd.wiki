@@ -150,3 +150,7 @@ To check the status of the service, you can use the following command:
 ```sh
 docker service ps doco-cd_app
 ```
+
+# Pulling images from a private registry
+
+If you want to pull images from a private registry, see [Accessing private container registries](https://github.com/kimdre/doco-cd/wiki/Tips-and-Tricks#accessing-private-container-registries) in the wiki.
