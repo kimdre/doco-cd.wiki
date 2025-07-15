@@ -26,7 +26,7 @@ services:
 
 To access a private container registry, you need to provide the credentials by adding the docker config file `~/.docker/config.json` to the doco-cd container.
 
-1. code your credentials to base64 (here we use `printf` to avoid the trailing newline, you can also use `echo -n`):
+1. Encode your credentials to base64 (here we use `printf` to avoid the trailing newline, you can also use `echo -n`):
 
     ```sh
     printf 'username:password' | base64
