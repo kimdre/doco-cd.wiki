@@ -17,7 +17,7 @@ SOPS supports files in the following formats:
 
 For this, you need to 
 
-1. Install [age](https://age-encryption.org/) on your system 
+1. [Install age](https://github.com/FiloSottile/age?tab=readme-ov-file#installation) on your system 
 2. Create an age key pair.
    ```sh
    age-keygen -o sops_age_key.txt
