@@ -97,8 +97,8 @@ Specify all destroy-settings in a nested `destroy_opts` object (See [example](#e
 
 | Key              | Type    | Description                                                                                                                                                                    | Default value |
 |------------------|---------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|
-| `remove_volumes` | boolean | Remove all volumes used by the deployment                                                                                                                                      | `true`        |
-| `remove_images`  | boolean | Remove all images used by the deployment                                                                                                                                       | `true`        |
+| `remove_volumes` | boolean | Remove all volumes used by the deployment (always `true` in docker swarm mode)                                                                                                 | `true`        |
+| `remove_images`  | boolean | Remove all images used by the deployment (currently not supported in docker swarm mode)                                                                                        | `true`        |
 | `remove_dir`     | boolean | Remove the cloned repository in the data directory after the deployment is removed (Setting this to `false` is useful e.g. when you use bind mounts and want to keep the data) | `true`        |
 
 ### Example
