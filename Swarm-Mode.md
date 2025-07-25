@@ -7,6 +7,8 @@ If the Docker daemon is running in Swarm mode, doco-cd will detect this automati
 
 You can overwrite this to always deploy as Compose projects while running doco-cd in a Swarm environment by setting the `DOCKER_SWARM_FEATURES` environment variable to `false` (See the [Docker-specific App Settings](https://github.com/kimdre/doco-cd/wiki/App-Settings#docker-specific-settings)).
 
+The deployment happens the same way as with Docker Compose projects, see the [Deploy Settings](Deploy-Settings)
+
 # Configs and Secrets
 
 When deploying configs or secrets in Swarm mode, doco-cd will add a suffix to the name of configs and secrets. 
