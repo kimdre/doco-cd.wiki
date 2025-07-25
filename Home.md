@@ -2,8 +2,8 @@
 
 # What is Doco CD?
 
-**Doco CD** stands for ***Do**cker **Co**mpose **C**ontinuous **D**eployment* and is a lightweight GitOps tool 
-that automatically deploys and updates Docker Compose projects via webhooks or polling when a change is pushed to a Git repository.
+**Doco-CD** stands for ***Do**cker **Co**mpose **C**ontinuous **D**eployment* and is a lightweight GitOps tool 
+that automatically deploys and updates Docker Compose projects and Swarm stacks via webhooks or polling when a change is pushed to a Git repository.
 
 You can think of it as a simple Portainer or ArgoCD alternative for Docker.
 
@@ -14,6 +14,8 @@ You can think of it as a simple Portainer or ArgoCD alternative for Docker.
 - **Customizable**: The application can be configured using [environment variables](App-Settings).
 - **Flexible**: The deployments can be configured using a [deployment configuration](Deploy-Settings) file.
 - **Lightweight**: The application is built in Go and has tiny memory and CPU requirements.
+
+Doco-CD supports both Docker Compose projects and Swarm stacks in [Swarm mode](Swarm-Mode).
 
 # Getting Started
 
@@ -30,6 +32,7 @@ You can think of it as a simple Portainer or ArgoCD alternative for Docker.
 - GitHub
 - GitLab
 - Gitea
+- Forgejo
 
 # Releases and Changelog
 
