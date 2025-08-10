@@ -52,7 +52,7 @@ compose_files: # List of docker compose files to use in descending order
   - prod.compose.yml
   - service-overwrite.yml
 profiles:
-  - debug # Deploys debug services in addition to the main services (that have no profiles)
+  - debug # Deploys debug services in addition to the core/main services (that have no profiles)
 ```
 
 ### From remote repository
