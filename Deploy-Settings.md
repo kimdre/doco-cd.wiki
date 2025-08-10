@@ -24,6 +24,7 @@ The docker compose deployment can be configured inside the [deployment configura
 | `repository_url`   | string           | HTTP clone URL of another repository that contains the docker compose files to be deployed. If specified, the deployment runs from there.                                                   | ` ` (Ignored when not specified)                                                                                                                 |
 | `working_dir`      | string           | The working directory for the deployment.                                                                                                                                                   | `.` (Root/base directory of cloned repository)                                                                                                   |
 | `compose_files`    | array of strings | List of docker-compose and overwrite files to use (in descending order, first file gets read first and following files overwrite previous configs). Unknown/Non-existing files get skipped. | `[compose.yaml, compose.yml, docker-compose.yml, docker-compose.yaml]`                                                                           |
+| `profiles`         | array of strings | List of [compose profiles](https://docs.docker.com/compose/how-tos/profiles/) to use for the deployment, e.g., ["prod", "debug"].                                                           | `[]`                                                                                                                                             |
 | `remove_orphans`   | boolean          | Remove/Prune containers/services that are not (or no longer) defined in the Compose file.                                                                                                   | `true`                                                                                                                                           |
 | `force_recreate`   | boolean          | Forces the recreation/redeployment of containers even if the configuration has not changed.                                                                                                 | `false`                                                                                                                                          |
 | `force_image_pull` | boolean          | Always pulls the latest version of the image tags you've specified if a newer version is available.                                                                                         | `false`                                                                                                                                          |
@@ -50,6 +51,8 @@ working_dir: myapp/deployment # move to this sub-directory for deployment
 compose_files: # List of docker compose files to use in descending order
   - prod.compose.yml
   - service-overwrite.yml
+profiles:
+  - debug # Deploys debug services in addition to the main services (that have no profiles)
 ```
 
 ### From remote repository
