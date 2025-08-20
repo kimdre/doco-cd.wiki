@@ -1,9 +1,9 @@
-# Notifications
-
 Doco-CD can be configured to send notifications with [Apprise](https://github.com/caronc/apprise) to various services when a deployment is started, finished, or failed.
 You can find a list of all supported services and platforms in the [Apprise documentation](https://github.com/caronc/apprise/wiki#notification-services).
 
 For that, specify the required settings in the app `environment` section and add an Apprise container to your `docker-compose.yml` file:
+
+# Settings
 
 | Key                        | Type   | Description                                                                                                                                                                                                                              | Default value |
 |----------------------------|--------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|
@@ -12,7 +12,9 @@ For that, specify the required settings in the app `environment` section and add
 | `APPRISE_NOTIFY_URLS_FILE` | string | Path to the file inside the container containing the AppriseNotifyUrls (see `APPRISE_NOTIFY_URLS`)                                                                                                                                       |               |
 | `APPRISE_NOTIFY_LEVEL`     | string | The minimum level of notifications to send. Possible values: `info`, `success`, `warning`, `failure`                                                                                                                                     | `success`     |
 
-## Example `docker-compose.yml` file with Apprise container
+# Example `docker-compose.yml`
+
+Adjust your `docker-compose.yml` file to include the Apprise service and the necessary environment variables for the app:
 
 ```yaml
 # docker-compose.yaml
