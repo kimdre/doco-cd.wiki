@@ -39,6 +39,43 @@ By default, the Docker client will use the settings from the host system.
 | `DOCKER_TLS_VERIFY`     | boolean | Enable or disable TLS verification                                                                                                                                                |               |
 | `DOCKER_SWARM_FEATURES` | boolean | Enable the use Docker Swarm Mode features if the app has detected that it is running in a Docker Swarm environment                                                                | `true`        |
 
+# Notification Settings
+
+The application can be configured to send notifications to various services when a deployment is started, finished, or failed.
+For that, specify the required settings in the app `environment` section and add an Apprise container to your `docker-compose.yml` file:
+
+| Key                        | Type   | Description                                                                                                                                                                                                                     | Default value |
+|----------------------------|--------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|
+| `APPRISE_API_URL`          | string | The URL of the Apprise API to send notifications to (e.g. `http://apprise:8000/notify`)                                                                                                                                         |               |
+| `APPRISE_NOTIFY_URLS`      | string | A comma-separated list of Apprise-URLs to send notifications to the [supported platforms](https://github.com/caronc/apprise/wiki#notification-services) (e.g. `pover://{user_key}@{token},mailto://{user}:{password}@{domain}`) |               |
+| `APPRISE_NOTIFY_URLS_FILE` | string | Path to the file inside the container containing the AppriseNotifyUrls (see `APPRISE_NOTIFY_URLS`)                                                                                                                              |               |
+| `APPRISE_NOTIFY_LEVEL`     | string | The minimum level of notifications to send. Possible values: `info`, `success`, `warning`, `failure`                                                                                                                            | `success`     |
+
+## Example `docker-compose.yml` file with Apprise container
+
+```yaml
+# docker-compose.yaml
+services:
+  app:
+    container_name: doco-cd
+    # add the code below to your existing docker-compose.yml file
+    depends_on:
+      - apprise
+    environment:
+      APPRISE_API_URL: http://apprise:8000/notify
+      APPRISE_NOTIFY_LEVEL: success
+      APPRISE_NOTIFY_URLS: "pover://{user_key}@{token},mailto://{user}:{password}@{domain}"
+
+  apprise:
+    image: caronc/apprise:latest
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      TZ: Europe/Berlin
+      APPRISE_WORKER_COUNT: 1
+```
+
 # Encrypting sensitive data
 
 Doco-CD supports the encryption of sensitive data in your deployment files with [SOPS](https://getsops.io/).
