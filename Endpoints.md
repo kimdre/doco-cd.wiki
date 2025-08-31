@@ -57,7 +57,7 @@ curl -H "x-api-key: your_api_key" http://example.com/v1/api/projects
 ### List all deployed compose projects
 
 ```sh
-curl -H "x-api-key: your_api_key" http://example.com/v1/api/projects?all=true
+curl -H "x-api-key: your_api_key" "http://example.com/v1/api/projects?all=true"
 ```
 
 ### Remove a specific project without removing associated volumes
