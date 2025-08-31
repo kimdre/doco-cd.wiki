@@ -37,14 +37,14 @@ curl -H "x-api-key: your_api_key" http://example.com/v1/api/projects
 
 ## Endpoints
 
-| Endpoint                                 | Method | Description                        | Query Parameters                                                                                                                                |
-|------------------------------------------|--------|------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------|
-| `/v1/api/projects`                       | GET    | List all deployed compose projects | - `all` (boolean, default: `false`): Return all projects including inactive ones.                                                               |
-| `/v1/api/projects/{projectName}`         | GET    | Get details of a specific project  |                                                                                                                                                 |
-| `/v1/api/projects/{projectName}`         | DELETE | Remove a specific project          | - `volumes` (boolean, default: `true`): remove all associated volumes.<br/>- `images` (boolean, default: `true`): remove all associated images. |
-| `/v1/api/projects/{projectName}/start`   | POST   | Start a specific project           |                                                                                                                                                 |
-| `/v1/api/projects/{projectName}/stop`    | POST   | Stop a specific project            |                                                                                                                                                 |
-| `/v1/api/projects/{projectName}/restart` | POST   | Restart a specific project         |                                                                                                                                                 |
+| Endpoint                                | Method | Description                        | Query Parameters                                                                                                                                |
+|-----------------------------------------|--------|------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------|
+| `/v1/api/projects`                      | GET    | List all deployed compose projects | - `all` (boolean, default: `false`): Return all projects including inactive ones.                                                               |
+| `/v1/api/project/{projectName}`         | GET    | Get details of a specific project  |                                                                                                                                                 |
+| `/v1/api/project/{projectName}`         | DELETE | Remove a specific project          | - `volumes` (boolean, default: `true`): remove all associated volumes.<br/>- `images` (boolean, default: `true`): remove all associated images. |
+| `/v1/api/project/{projectName}/start`   | POST   | Start a specific project           |                                                                                                                                                 |
+| `/v1/api/project/{projectName}/stop`    | POST   | Stop a specific project            |                                                                                                                                                 |
+| `/v1/api/project/{projectName}/restart` | POST   | Restart a specific project         |                                                                                                                                                 |
 
 ## Global Query Parameters
 
@@ -63,13 +63,13 @@ curl -H "x-api-key: your_api_key" "http://example.com/v1/api/projects?all=true"
 ### Remove a specific project without removing associated volumes
 
 ```sh
-curl -X DELETE -H "x-api-key: your_api_key" "http://example.com/v1/api/projects/my_project?volumes=false"
+curl -X DELETE -H "x-api-key: your_api_key" "http://example.com/v1/api/project/my_project?volumes=false"
 ```
 
 ### Restart a specific project with a custom timeout
 
 ```sh
-curl -X POST -H "x-api-key: your_api_key" "http://example.com/v1/api/projects/my_project/restart?timeout=60"
+curl -X POST -H "x-api-key: your_api_key" "http://example.com/v1/api/project/my_project/restart?timeout=60"
 ```
 
 # Health Check
