@@ -5,22 +5,24 @@ The application can be configured using the following environment variables:
 > [!NOTE]
 > Settings without a default value are required.
 
-| Key                     | Type    | Description                                                                                                                   | Default value                     |
-|-------------------------|---------|-------------------------------------------------------------------------------------------------------------------------------|-----------------------------------|
-| `AUTH_TYPE`             | string  | AuthType is the type of authentication to use when cloning repositories and is added to the clone url before the access token | `oauth2`                          |
-| `GIT_ACCESS_TOKEN`      | string  | Access token for cloning repositories (required for private repositories), see [Access Token Setup](Setup-Access-Token)       |                                   |
-| `GIT_ACCESS_TOKEN_FILE` | string  | Path to the file containing the webhook secret (Mutually exclusive with `GIT_ACCESS_TOKEN`).                                  |                                   |
-| `HTTP_PORT`             | number  | Port on which the application will listen for incoming webhooks                                                               | `80`                              |
-| `HTTP_PROXY`            | string  | HTTP proxy to use for outgoing requests (e.g. `http://username:password@proxy.com:8080`)                                      | ` ` (Ignored when not specified)  |
-| `LOG_LEVEL`             | string  | Log level of the app. Possible values: `debug`, `info`, `warn`, `error`                                                       | `INFO`                            |
-| `MAX_PAYLOAD_SIZE`      | number  | The maximum size of the webhook payload in bytes that the HTTP server will accept                                             | `1048576` (1MB = 1 * 1024 * 1024) |
-| `METRICS_PORT`          | number  | Port on which the application will expose [Prometheus metrics](Endpoints#prometheus-metrics)                                  | `9120`                            |
-| `POLL_CONFIG`           | list    | A list/array of poll configurations provided in YAML format (see [Poll Settings](Poll-Settings))                              | ` ` (Ignored when not specified)  |
-| `POLL_CONFIG_FILE`      | string  | Path to the file inside the container containing the poll configurations in YAML format (see [Poll Settings](Poll-Settings))  | ` ` (Ignored when not specified)  |
-| `SKIP_TLS_VERIFICATION` | boolean | Skip TLS verification when cloning repositories.                                                                              | `false`                           |
-| `TZ`                    | string  | The timezone used in the container and for timestamps in logs                                                                 | `UTC`                             |
-| `WEBHOOK_SECRET`        | string  | Secret that is used by webhooks for authentication to the application                                                         |                                   |
-| `WEBHOOK_SECRET_FILE`   | string  | Path to the file containing the Git access token (Mutually exclusive with `WEBHOOK_SECRET`).                                  |                                   |
+| Key                     | Type    | Description                                                                                                                  | Default value                                         |
+|-------------------------|---------|------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------|
+| `AUTH_TYPE`             | string  | AuthType is the type of authentication to use when cloning repositories                                                      | `oauth2`                                              |
+| `GIT_ACCESS_TOKEN`      | string  | Access token for cloning repositories (required for private repositories), see [Access Token Setup](Setup-Access-Token)      |                                                       |
+| `GIT_ACCESS_TOKEN_FILE` | string  | Path to the file containing the webhook secret (Mutually exclusive with `GIT_ACCESS_TOKEN`).                                 |                                                       |
+| `HTTP_PORT`             | number  | Port on which the application will listen for incoming webhooks                                                              | `80`                                                  |
+| `HTTP_PROXY`            | string  | HTTP proxy to use for outgoing requests (e.g. `http://username:password@proxy.com:8080`)                                     | ` ` (Ignored when not specified)                      |
+| `LOG_LEVEL`             | string  | Log level of the app. Possible values: `debug`, `info`, `warn`, `error`                                                      | `INFO`                                                |
+| `MAX_PAYLOAD_SIZE`      | number  | The maximum size of the webhook payload in bytes that the HTTP server will accept                                            | `1048576` (1MB = 1 * 1024 * 1024)                     |
+| `METRICS_PORT`          | number  | Port on which the application will expose [Prometheus metrics](Endpoints#prometheus-metrics)                                 | `9120`                                                |
+| `POLL_CONFIG`           | list    | A list/array of poll configurations provided in YAML format (see [Poll Settings](Poll-Settings))                             | ` ` (Ignored when not specified)                      |
+| `POLL_CONFIG_FILE`      | string  | Path to the file inside the container containing the poll configurations in YAML format (see [Poll Settings](Poll-Settings)) | ` ` (Ignored when not specified)                      |
+| `SKIP_TLS_VERIFICATION` | boolean | Skip TLS verification when cloning repositories.                                                                             | `false`                                               |
+| `TZ`                    | string  | The timezone used in the container and for timestamps in logs                                                                | `UTC`                                                 |
+| `API_SECRET`            | string  | Secret that is used to authenticate requests to the REST API (see [REST API](Endpoints#REST-API))                            | ` ` (Rest API is disabled when not specified)         |
+| `API_SECRET_FILE`       | string  | Path to the file containing the API secret (Mutually exclusive with `API_SECRET`).                                           | ` `                                                   |
+| `WEBHOOK_SECRET`        | string  | Secret that is used by webhooks for authentication to the application                                                        | ` ` (Webhook endpoint is disabled when not specified) |
+| `WEBHOOK_SECRET_FILE`   | string  | Path to the file containing the Git access token (Mutually exclusive with `WEBHOOK_SECRET`).                                 | ` `                                                   |
 
 # Docker-specific Settings
 
