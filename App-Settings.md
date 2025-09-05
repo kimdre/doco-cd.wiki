@@ -2,9 +2,6 @@
 
 The application can be configured using the following environment variables:
 
-> [!NOTE]
-> Settings without a default value are required.
-
 | Key                     | Type    | Description                                                                                                                  | Default value                                          |
 |-------------------------|---------|------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------|
 | `AUTH_TYPE`             | string  | AuthType is the type of authentication to use when cloning repositories                                                      | `oauth2`                                               |
