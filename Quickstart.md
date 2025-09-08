@@ -30,9 +30,9 @@ Polling is a time-based trigger that checks the repositories for changes at regu
 
 If you want to use polling, you need to set a poll configuration for each repository you want to use for deployments. See [Poll Settings](Poll-Settings) for more information.
 
-## Running the application
+## Run doco-cd
 
-After you have created the `docker-compose.yml` file, you can run the application with the following command:
+After you have created the `docker-compose.yml` file, you can run doco-cd with the following command:
 
 ```sh
 docker compose up -d
