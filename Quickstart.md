@@ -61,7 +61,7 @@ services:
     ...
 ```
 
-### Deploy your first application
+## Deploy your first application
 
 To deploy your first application, you need to configure the deployment settings in your Git repository. These settings are defined in a `doco-cd.yml` file in the root of your repository and specify how the deployment should be performed.
 See [Deploy Settings](Deploy-Settings) for more information on how to configure the deployment of your applications.
