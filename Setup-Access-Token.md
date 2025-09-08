@@ -1,11 +1,15 @@
 This page shows how to set up an access token for your deployments.
 
-> The access token is used to authenticate to the Git provider and clone your repository during a deployment.
+> The Git access token is used to authenticate with your Git provider (GitHub, GitLab, Bitbucket, etc.) and to clone or fetch your repositories.
+> 
+> You can use doco-cd without a Git access token if the repositories you want to use for your deployments are publicly accessible. However, it is still recommended to use one in that case to for example avoid rate limits.
+> 
+> If you set a Git access token, doco-cd will always use it to authenticate with your Git provider.
 
 # Git Providers
 
 - [GitHub](#github)
-- [Gitea](#gitea)
+- [Gitea and Forgejo](#gitea-and-forgejo)
 - [Gitlab](#gitlab)
 
 # GitHub
@@ -33,7 +37,7 @@ See the GitHub docs for
   - `Contents` -> `Read-only`
   - `Metadata` -> `Read-only`
 
-# Gitea
+# Gitea and Forgejo
 
 - Go to your user settings.
 - Click on `Applications`.
@@ -42,18 +46,6 @@ See the GitHub docs for
   - Set `Repository and Organization Access` to `All`
   - Open `Select Permissions` and set `repository` to `Read`
   - Click on `Generate Token` and save the token that is shown on the top of the page.
-
-## Allow access to the webhook endpoint
-
-If you have issues reaching the app endpoint from Gitea, you may need to allow the domain or ip address of the app endpoint in the Gitea configuration:
-
-- Open the **app.ini** for Gitea, typically found at `/etc/gitea/conf/app.ini`, and add the environment of the app endpoint to the allowed webhooks list:
-  ```ini
-  [webhook]
-  ALLOWED_HOST_LIST = webhook.example.com
-  ```
-  Replace `webhook.example.com` with the domain or ip address of the app endpoint. You can also use wildcards like `*.example.com`
-- Restart Gitea to apply the changes to the configuration.
 
 # Gitlab
 

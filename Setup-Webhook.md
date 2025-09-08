@@ -1,17 +1,29 @@
 This page shows how to set up a webhook for your deployments.
 
-> A webhook is an http request that is sent to a URL when a specific event occurs.
+> Webhooks are event-based triggers that notify doco-cd when there are changes in the repositories to deploy. This is the recommended way to trigger deployments as it is more efficient and faster than polling but requires doco-cd to be reachable from the internet (or local network if you self-host your Git provider) and some setup on your Git provider.
 
 # Table of Contents
 
 - [Webhook Endpoint](#webhook-endpoint)
 - [GitHub](#github)
-- [Gitea](#gitea)
+- [Gitea and Forgejo](#gitea-and-forgejo)
 - [Gitlab](#gitlab)
 
 # Webhook Endpoint
 
-Doco-CD listens on the URL path `/v1/webhook` for incoming webhooks (http requests).
+To enable the webhook endpoint, you need to set the `WEBHOOK_SECRET` [environment variable](https://github.com/kimdre/doco-cd/wiki/App-Settings#available-settings) to a secure secret value and publish the webhook port  (default is `80`, see the `HTTP_PORT` [environment variable](https://github.com/kimdre/doco-cd/wiki/App-Settings#available-settings)) in the doco-cd `docker-compose.yml` file.
+
+You can use tools like [pwgen](https://linux.die.net/man/1/pwgen) or [openssl](https://www.openssl.org/) to generate a random secret for the `WEBHOOK_SECRET`.
+  ```sh
+  # Generate a random password with pwgen
+  pwgen -s 40 1
+  ```
+  ```sh
+  # Generate a random password with openssl
+  openssl rand -base64 40
+  ```
+
+Doco-CD then listens on the URL path `/v1/webhook` for incoming webhooks (http requests).
 The full url would look like this for example: `https://your-server.com/v1/webhook`
 I recommend that you use HTTPS so that your secret key is transmitted in encrypted form.
 
@@ -33,7 +45,7 @@ I recommend that you use HTTPS so that your secret key is transmitted in encrypt
 > If your deployment takes longer than this (e.g., when pulling big images), the webhook will appear as failed in the GitHub UI, but the deployment will still continue.
 > You can check the status of the deployment in the doco-cd logs.
 
-# Gitea
+# Gitea and Forgejo
 
 1. Go to your repository settings.
 2. Click on `Webhooks`.
@@ -51,7 +63,19 @@ I recommend that you use HTTPS so that your secret key is transmitted in encrypt
 > You may need to extend the webhook delivery timeout in the Gitea config file `app.ini` to allow for longer running deployments (e.g., when pulling big images) 
 > This can be done by setting the `DELIVER_TIMEOUT` variable in the `[webhook]` section of the config file. You may want to increase this to 30 seconds or more depending on your deployment time.
 > 
-> In addition, you may need to set the `ALLOWED_HOST_LIST` variable in the `[webhook]` section of the config file to allow the webhook to be delivered to the app endpoint.
+> In addition, you may need to set the `ALLOWED_HOST_LIST` variable in the `[webhook]` section of the config file to allow the webhook to be delivered to the doco-cd webhook endpoint.
+
+## Allow access to the webhook endpoint
+
+If you have issues reaching the app endpoint from Gitea, you may need to allow the domain or ip address of the app endpoint in the Gitea configuration:
+
+- Open the **app.ini** for Gitea, typically found at `/etc/gitea/conf/app.ini`, and add the environment of the app endpoint to the allowed webhooks list:
+  ```ini
+  [webhook]
+  ALLOWED_HOST_LIST = doco-cd.example.com
+  ```
+  Replace `doco-cd.example.com` with the domain or ip address of the app endpoint. You can also use wildcards like `*.example.com`
+- Restart Gitea to apply the changes to the configuration.
 
 # Gitlab
 

@@ -1,53 +1,36 @@
-# Prepare and deploy the application
+# Preparing and running Doco-CD
 
 Use this example [docker-compose.yml](https://github.com/kimdre/doco-cd/blob/main/docker-compose.yml) as your starting point.
 
+You can find all available app settings on the [App Settings](App-Settings) wiki page.
+
+If you run the application with Docker Swarm, see the [Swarm Mode](Swarm-Mode) wiki page for more information.
+
 ##  Create a Git Access Token
 
-You need to create an access token that doco-cd will use to authenticate with your Git provider (`GIT_ACCESS_TOKEN`).
-See [Setup Access Token](Setup-Access-Token) to create this access token.
+The Git access token is used to authenticate with your Git provider (GitHub, GitLab, Bitbucket, etc.) and to clone or fetch your repositories.
 
-## Adjust the app settings
+You can use doco-cd without a Git access token if the repositories you want to use for your deployments are publicly accessible. However, it is still recommended to use one in that case to for example avoid rate limits. 
 
-In the `environment` section of the `docker-compose.yml`:
-- Set the `GIT_ACCESS_TOKEN` to the access token you just created.
-- Set the `WEBHOOK_SECRET` to a random password, that will be used to authenticate webhooks.
-  You can use tools like [pwgen](https://linux.die.net/man/1/pwgen) or [openssl](https://www.openssl.org/) to generate a random password.
-  ```sh
-  # Generate a random password with pwgen
-  pwgen -s 40 1
-  ```
-  ```sh
-  # Generate a random password with openssl
-  openssl rand -base64 40
-  ```
+If you set a Git access token, doco-cd will always use it to authenticate with your Git provider. See [Setup Access Token](Setup-Access-Token) to create this access token and set the `GIT_ACCESS_TOKEN` environment variable to the access token value.
 
-You can find all available settings on the [app settings](App-Settings) page.
+## Deployment triggers
 
-### Usage with a `.env` file
+Doco-CD can be triggered to check for changes to deploy via webhooks or by polling the Git repositories at regular intervals. You can use either method or both methods together.
 
-Alternatively, you can create a `.env` file with the settings and use the `env_file` option instead of `environment` in the `docker-compose.yml` file.
+### Webhooks
 
-```diff
-services:
-  app:
-    ...
--    environment:
--      GIT_ACCESS_TOKEN: ${GIT_ACCESS_TOKEN}
--      WEBHOOK_SECRET: ${WEBHOOK_SECRET}
-+    env_file:
-+      - .env
-...
-```
+Webhooks are event-based triggers that notify doco-cd when there are changes in the repositories. This is the recommended way to trigger deployments as it is more efficient and faster than polling but requires doco-cd to be reachable from the internet (or local network if you self-host your Git provider) and some setup on your Git provider.
 
-Write the [app settings](App-Settings) in the `.env` file in the format `KEY=VALUE`:
+If you want to use webhooks, you need to set the `WEBHOOK_SECRET` environment variable to a secure secret and publish the webhook port. This secret is used to verify the authenticity of the webhook requests from your Git provider. See [Setup Webhook](Setup-Webhook) for more information.
 
-```yaml
-GIT_ACCESS_TOKEN=xxx
-WEBHOOK_SECRET=xxx
-```
+### Polling
 
-# Running the application
+Polling is a time-based trigger that checks the repositories for changes at regular intervals. This method does not require doco-cd to be reachable from the internet but is less efficient and slower than webhooks.
+
+If you want to use polling, you need to set a poll configuration for each repository you want to use for deployments. See [Poll Settings](Poll-Settings) for more information.
+
+## Running the application
 
 After you have created the `docker-compose.yml` file, you can run the application with the following command:
 
@@ -61,10 +44,10 @@ You can check the logs of the application with the following command:
 docker compose logs -f
 ```
 
-To be able to reach the application via SaaS products like Github or Gitlab, you need to expose the http endpoint of the application to the internet.
+To be able to reach the application from external Git providers like Github or Gitlab, you need to expose the http endpoint of the application to the internet.
 You can use a reverse proxy like [NGINX](https://www.nginx.com/), [Traefik](https://traefik.io) or [Caddy](https://caddyserver.com) for this purpose.
 
-## Notes for Podman users
+### Notes for Podman users
 
 If you are using Podman instead of Docker, you may need to adjust the `docker-compose.yml` file to use the Podman socket instead of the Docker socket:
 
@@ -78,7 +61,25 @@ services:
     ...
 ```
 
-## Notes about encrypted secrets
+### Deploy your first application
+
+To deploy your first application, you need to configure the deployment settings in your Git repository. These settings are defined in a `doco-cd.yml` file in the root of your repository and specify how the deployment should be performed.
+See [Deploy Settings](Deploy-Settings) for more information on how to configure the deployment of your applications.
+
+#### Example
+
+A simple example of a `doco-cd.yml` file that deploys a Docker Compose application:
+
+```yaml
+name: my-app
+working_dir: my-app/
+compose_files: 
+  - docker-compose.yml
+```
+
+# More information
+
+## Using encrypted secrets
 
 Doco-CD supports the encryption of sensitive data in your deployment files with [SOPS](https://getsops.io/).
 
@@ -88,9 +89,14 @@ See the [Encryption](Encryption) wiki page for more information on how to use SO
 
 If you want to pull images from a private registry, see [Accessing private container registries](https://github.com/kimdre/doco-cd/wiki/Tips-and-Tricks#accessing-private-container-registries) in the wiki.
 
-# Next steps
+## Sending Notifications
 
-After you have set up the application, you can proceed with the following steps:
+Doco-CD supports sending notifications about deployment events to various services. See the [Notifications](Notifications) wiki page for more information on how to set up notifications.
 
-1. [Deploy Settings](Deploy-Settings) - Configure the Docker Compose deployment in your repositories.
-2. [Webhook Setup](Setup-Webhook) - Set up a webhook for your deployments.
+## Rest API
+
+Doco-CD provides a REST API that allows you to interact with the application programmatically. See the [Endpoints -> Rest API](Endpoints#rest-api) wiki page.
+
+## Prometheus Metrics
+
+Doco-CD exposes Prometheus metrics that can be used to monitor the application. See the [Endpoints -> Prometheus Metrics](Endpoints#prometheus-metrics) wiki page.

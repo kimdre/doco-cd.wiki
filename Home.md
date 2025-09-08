@@ -9,23 +9,25 @@ You can think of it as a simple Portainer or ArgoCD alternative for Docker.
 
 # Features
 
-- **Simple setup**: Doco CD is easy to set up and use.
-- **Secure**: The application runs with a minimal (distroless) image and supports webhook authentication and data encryption with [SOPS](https://getsops.io/).
-- **Customizable**: The application can be configured using [environment variables](App-Settings).
-- **Flexible**: The deployments can be configured using a [deployment configuration](Deploy-Settings) file.
-- **Lightweight**: The application is built in Go and has tiny memory and CPU requirements.
-
-Doco-CD supports both Docker Compose projects and Swarm stacks in [Swarm mode](Swarm-Mode).
+- Easy to set up and use.
+- Runs with a minimal (distroless) image and supports data encryption with [SOPS](https://getsops.io/).
+- Built in Go with tiny RAM and CPU requirements.
+- Can deploy applications via webhooks and/or polling.
+- Supports various Git providers 
+- Supports both Docker Compose projects and Swarm stacks in [Swarm mode](Swarm-Mode).
+- Provides notifications and Prometheus metrics for monitoring.
 
 # Getting Started
 
-1. [Quickstart](Quickstart) - Learn how to run the application.
-2. [App Settings](App-Settings) - Configure the application settings.
-3. [Deploy Settings](Deploy-Settings) - Configure the Docker Compose deployment in your repositories.
-4. [Setup Access Token](Setup-Access-Token) - Create an access token for the application.
-5. [Setup Webhook](Setup-Webhook) - Set up a webhook for your deployments.
-6. [Tips and Tricks](Tips-and-Tricks) - Some tips and tricks for using the application.
-7. [Known Limitations](Known-Limitations) - Learn about the limitations of the application.
+Follow the [Quickstart Guide](Quickstart) to get started with Doco CD. 
+
+More resources:
+
+1. [Tips and Tricks](Tips-and-Tricks) - Some tips and tricks for using the application.
+2. [Known Limitations](Known-Limitations) - Learn about the limitations of the application.
+
+See the right sidebar for links to the wiki pages with more detailed information.
+
 
 # Supported Git Providers
 
