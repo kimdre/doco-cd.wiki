@@ -22,7 +22,7 @@ Doco-CD can be triggered to check for changes to deploy via webhooks or by polli
 
 Webhooks are event-based triggers that notify doco-cd when there are changes in the repositories. This is the recommended way to trigger deployments as it is more efficient and faster than polling but requires doco-cd to be reachable from the internet (or local network if you self-host your Git provider) and some setup on your Git provider.
 
-If you want to use webhooks, you need to set the `WEBHOOK_SECRET` environment variable to a secure secret and publish the webhook port. This secret is used to verify the authenticity of the webhook requests from your Git provider. See [Setup Webhook](Setup-Webhook) for more information.
+If you want to use webhooks, you need to set the `WEBHOOK_SECRET` environment variable to a secure secret and publish the webhook port. See [Setup Webhook](Setup-Webhook) for more information.
 
 ### Polling
 
