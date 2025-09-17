@@ -91,6 +91,11 @@ Then you can use the variable in your Compose file like this:
 > External secrets have a higher priority than variables set in a `.env` file or in the environment.
 > If a variable is set in both an external secret and in a `.env` file, the value from the external secret will be used.
 
+```dotenv
+#.env
+DOMAIN=example.com
+```
+
 ```yaml
 #docker-compose.yml
 services:
@@ -108,4 +113,25 @@ services:
     environment:
       POSTGRES_USER: ${$DB_USER:-postgres}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
+```
+
+This will result in the following docker-compose configuration being used during deployment:
+
+```yaml
+#docker-compose.yml
+services:
+  app:
+    image: myapp:latest
+    environment:
+      DATABASE_HOST: db
+      DATABASE_USER: postgres
+      DATABASE_PASSWORD: supersecretpassword123 # Value of external secret fetched from Bitwarden Secrets Manager
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.myapp.rule=Host(`myapp.example.com`)"  # Value from .env file
+  db:
+    image: postgres:latest
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: supersecretpassword123 # Value of external secret fetched from Bitwarden Secrets Manager
 ```
