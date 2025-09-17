@@ -24,7 +24,7 @@ To use Bitwarden Secrets Manager, you need to set the following environment vari
 | `SECRET_PROVIDER_ACCESS_TOKEN`      | Access token of a machine account, see the docs for [machine accounts](https://bitwarden.com/help/machine-accounts/) and [access-tokens](https://bitwarden.com/help/access-tokens/) |                                        |
 | `SECRET_PROVIDER_ACCESS_TOKEN_FILE` | Path to the file containing the access token inside the container                                                                                                                   |                                        |
 
-### Deployment configuration
+**Deployment configuration**
 
 Add a mapping/reference between the environment variable you want to set in the docker compose project/stack and the ID of the secret in Bitwarden Secrets Manager.
 
@@ -49,7 +49,7 @@ To use 1Password, you need to set the following environment variables:
 > [!NOTE]  
 > The start time and memory usage of the doco-cd container, as well as the runtime of a job, can increase significantly when using this secret provider.
 
-### Deployment configuration
+**Deployment configuration**
 
 Add a mapping/reference between the environment variable you want to set in the docker compose project/stack and the URI to the secret in 1Password.
 
