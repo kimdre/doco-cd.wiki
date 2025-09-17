@@ -8,7 +8,7 @@ This allows you to keep your secrets out of your version control system and mana
 
 Additional external secret providers may be supported in the future. If you have a specific provider in mind, please open an issue or submit a pull request.
 
-# Using External Secret Providers
+# Setting up an External Secret Provider
 
 To use an external secret provider, you need to configure the environment variables for the provider you want to use.
 
@@ -72,7 +72,7 @@ external_secrets:
   DB_PASSWORD: "op://vault/item/field"
 ```
 
-## Using External Secrets in Deployments
+# Using External Secrets in Deployments
 
 Doco-CD uses variable interpolation to replace variables in your Compose files with the values fetched from the external secret provider, see the [Compose file reference](https://docs.docker.com/reference/compose-file/interpolation/) for more information and examples.
 For example with [Bitwarden Secrets Manager](#bitwarden-secrets-manager), if you want to use secrets named `DB_PASSWORD` and `LABEL_SECRET` in your Compose file, you can reference it like this:
