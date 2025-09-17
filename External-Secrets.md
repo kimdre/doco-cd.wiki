@@ -93,6 +93,7 @@ Then you can use the variable in your Compose file like this:
 
 ```dotenv
 #.env
+DB_PASSWORD=testpassword # This will be overridden by the external secret
 DOMAIN=example.com
 ```
 
