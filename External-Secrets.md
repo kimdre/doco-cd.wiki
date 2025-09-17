@@ -1,0 +1,109 @@
+External secrets are secrets that are stored in an external secret management service and fetched during a deployment by Doco-CD.
+This allows you to keep your secrets out of your version control system and manage them in a secure way.
+
+# Supported External Secret Providers
+
+- [Bitwarden Secrets Manager](#bitwarden-secrets-manager): https://bitwarden.com/products/secrets-manager/
+- [1Password](#1password): https://1password.com
+
+Additional external secret providers may be supported in the future. If you have a specific provider in mind, please open an issue or submit a pull request.
+
+# Using External Secret Providers
+
+To use an external secret provider, you need to configure the environment variables for the provider you want to use.
+
+## Bitwarden Secrets Manager
+
+To use Bitwarden Secrets Manager, you need to set the following environment variables:
+
+| Key                                 | Value                                                                                                                                                                               | Default                                |
+|-------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:---------------------------------------|
+| `SECRET_PROVIDER`                   | `bitwarden_sm`                                                                                                                                                                      |                                        |
+| `SECRET_PROVIDER_API_URL`           | US: `https://vault.bitwarden.com/api`</br> EU: `https://vault.bitwarden.eu/api`                                                                                                     | `https://vault.bitwarden.com/api`      |
+| `SECRET_PROVIDER_IDENTITY_URL`      | US: `https://vault.bitwarden.com/identity`</br> EU: `https://vault.bitwarden.eu/identity`                                                                                           | `https://vault.bitwarden.com/identity` |
+| `SECRET_PROVIDER_ACCESS_TOKEN`      | Access token of a machine account, see the docs for [machine accounts](https://bitwarden.com/help/machine-accounts/) and [access-tokens](https://bitwarden.com/help/access-tokens/) |                                        |
+| `SECRET_PROVIDER_ACCESS_TOKEN_FILE` | Path to the file containing the access token inside the container                                                                                                                   |                                        |
+
+### Deployment configuration
+
+Add a mapping/reference between the environment variable you want to set in the docker compose project/stack and the ID of the secret in Bitwarden Secrets Manager.
+
+For example in your `.doco-cd.yml`:
+
+```yaml
+name: myapp
+external_secrets:
+  DB_PASSWORD: 138e3a97-ed58-431c-b366-b35500663411
+```
+
+## 1Password
+
+To use 1Password, you need to set the following environment variables:
+
+| Key                                 | Value                                                                                                                                                                                                                              |
+|-------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `SECRET_PROVIDER`                   | `1password`                                                                                                                                                                                                                        |
+| `SECRET_PROVIDER_ACCESS_TOKEN`      | Access token of a service account, see [the docs](https://developer.1password.com/docs/service-accounts/security/) and [here](https://developer.1password.com/docs/sdks/setup-tutorial/#part-1-set-up-a-1password-service-account) |
+| `SECRET_PROVIDER_ACCESS_TOKEN_FILE` | Path to the file containing the access token inside the container                                                                                                                                                                  |
+
+> [!NOTE]  
+> The start time and memory usage of the doco-cd container, as well as the runtime of a job, can increase significantly when using this secret provider.
+
+### Deployment configuration
+
+Add a mapping/reference between the environment variable you want to set in the docker compose project/stack and the URI to the secret in 1Password.
+
+See their docs for the correct syntax and how to get a secret reference of your secret: https://developer.1password.com/docs/cli/secret-reference-syntax/
+
+A valid secret reference should use the syntax:
+`op://<vault>/<item>/[section/]<field>`
+
+To get a one-time password, append the `?attribute=otp` query parameter to a secret reference that points to a one-time password field in 1Password:
+`op://<vault>/<item>/[section/]one-time password?attribute=otp`
+
+> [!NOTE]  
+> Machine accounts can only access vaults for which you have granted read permissions during creation. The default `Personal` vault can't be access by machine accounts!
+
+For example in your `.doco-cd.yml`:
+
+```yaml
+name: myapp
+external_secrets:
+  DB_PASSWORD: "op://vault/item/field"
+```
+
+## Using External Secrets in Deployments
+
+Doco-CD uses variable interpolation to replace variables in your Compose files with the values fetched from the external secret provider, see the [Compose file reference](https://docs.docker.com/reference/compose-file/interpolation/) for more information and examples.
+For example with [Bitwarden Secrets Manager](#bitwarden-secrets-manager), if you want to use secrets named `DB_PASSWORD` and `LABEL_SECRET` in your Compose file, you can reference it like this:
+
+```yaml
+name: myapp
+external_secrets:
+  DB_PASSWORD: a8f1e4eb-d76d-47b4-aa3c-103733e77fce
+  LABEL_SECRET: cfd0c4a9-16d4-44c8-9a80-c6143a7c7b71
+```
+
+Then you can use the variable in your Compose file like this:
+
+> [!NOTE]
+> External secrets have a higher priority than variables set in a `.env` file or in the environment.
+> If a variable is set in both an external secret and in a `.env` file, the value from the external secret will be used.
+
+```yaml
+services:
+  app:
+    image: myapp:latest
+    environment:
+      DATABASE_HOST: db
+      DATABASE_USER: ${$DB_USER:-postgres} # You can also set a default value if the secret is missing
+      DATABASE_PASSWORD: $DB_PASSWORD
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.myapp.rule=Host(`myapp.${DOMAIN}`)"  # Note that DOMAIN is set in a local .env file and not fetched from the secret provider
+  db:
+    image: postgres:latest
+    environment:
+      POSTGRES_USER: ${$DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+```
