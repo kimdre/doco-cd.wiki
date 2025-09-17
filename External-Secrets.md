@@ -61,7 +61,7 @@ A valid secret reference should use the syntax:
 To get a one-time password, append the `?attribute=otp` query parameter to a secret reference that points to a one-time password field in 1Password:
 `op://<vault>/<item>/[section/]one-time password?attribute=otp`
 
-> [!NOTE]  
+> [!Important]  
 > Machine accounts can only access vaults for which you have granted read permissions during creation. The default `Personal` vault can't be access by machine accounts!
 
 For example in your `.doco-cd.yml`:
@@ -86,7 +86,7 @@ external_secrets:
 
 Then you can use the variable in your Compose file like this:
 
-> [!NOTE]
+> [!Important]
 > External secrets have a higher priority than variables set in a `.env` file or in the environment.
 > If a variable is set in both an external secret and in a `.env` file, the value from the external secret will be used.
 
