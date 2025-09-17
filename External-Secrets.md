@@ -78,6 +78,7 @@ Doco-CD uses variable interpolation to replace variables in your Compose files w
 For example with [Bitwarden Secrets Manager](#bitwarden-secrets-manager), if you want to use secrets named `DB_PASSWORD` and `LABEL_SECRET` in your Compose file, you can reference it like this:
 
 ```yaml
+#.doco-cd.yml
 name: myapp
 external_secrets:
   DB_PASSWORD: a8f1e4eb-d76d-47b4-aa3c-103733e77fce
@@ -91,6 +92,7 @@ Then you can use the variable in your Compose file like this:
 > If a variable is set in both an external secret and in a `.env` file, the value from the external secret will be used.
 
 ```yaml
+#docker-compose.yml
 services:
   app:
     image: myapp:latest
