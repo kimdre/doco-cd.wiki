@@ -3,8 +3,10 @@ This allows you to keep your secrets out of your version control system and mana
 
 # Supported External Secret Providers
 
-- [Bitwarden Secrets Manager](#bitwarden-secrets-manager): https://bitwarden.com/products/secrets-manager/
-- [1Password](#1password): https://1password.com
+| Provider                                                | URL                                             |
+|---------------------------------------------------------|-------------------------------------------------|
+| [Bitwarden Secrets Manager](#bitwarden-secrets-manager) | https://bitwarden.com/products/secrets-manager/ |
+| [1Password](#1password)                                 | https://1password.com                           |
 
 Additional external secret providers may be supported in the future. If you have a specific provider in mind, please open an issue or submit a pull request.
 
