@@ -3,16 +3,54 @@ This allows you to keep your secrets out of your version control system and mana
 
 # Supported External Secret Providers
 
-| Provider                                                | URL                                             |
-|---------------------------------------------------------|-------------------------------------------------|
-| [Bitwarden Secrets Manager](#bitwarden-secrets-manager) | https://bitwarden.com/products/secrets-manager/ |
-| [1Password](#1password)                                 | https://1password.com                           |
+| Provider                                                | URL                                                                     |
+|---------------------------------------------------------|-------------------------------------------------------------------------|
+| [AWS Secrets Manager](#aws-secrets-manager)             | https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html  |
+| [Bitwarden Secrets Manager](#bitwarden-secrets-manager) | https://bitwarden.com/products/secrets-manager/                         |
+| [1Password](#1password)                                 | https://1password.com                                                   |
 
 Additional external secret providers may be supported in the future. If you have a specific provider in mind, please open an issue or submit a pull request.
 
 # Setting up an External Secret Provider
 
 To use an external secret provider, you need to configure the environment variables for the provider you want to use.
+
+## AWS Secrets Manager
+
+To use AWS Secrets Manager, you need to set the following environment variables:
+
+Create an access token via IAM, see https://repost.aws/knowledge-center/create-access-key
+
+| Key                                      | Value                                                                    |
+|------------------------------------------|--------------------------------------------------------------------------|
+| `SECRET_PROVIDER`                        | `aws_sm`                                                                 |
+| `SECRET_PROVIDER_REGION`                 | AWS Region to use, e.g. `eu-west-1`                                      |
+| `SECRET_PROVIDER_ACCESS_KEY_ID`          | Access key ID of an IAM user with access to AWS Secrets Manager          |
+| `SECRET_PROVIDER_SECRET_ACCESS_KEY`      | Secret access key of an IAM user with access to AWS Secrets Manager      |
+| `SECRET_PROVIDER_SECRET_ACCESS_KEY_FILE` | Path to the file containing the secret access token inside the container |
+
+**Deployment configuration**
+
+Add a mapping/reference between the environment variable you want to set in the docker compose project/stack and the ARN of the secret in AWS Secrets Manager.
+
+Secrets can be retrieved in two ways:
+- As clear text/plain string: `arn:aws:secretsmanager:region:account-id:secret:secret-name`
+- With a path to the value (Used if the secret contains a JSON): `arn:aws:secretsmanager:region:account-id:secret:secret-name/item`
+
+For example in your account `1234567890`, the secret `myapp` in the region `eu-west-1` contains this JSON value: `{"username":"foo","password":"bar"}`
+
+If you want to get the secret value of the `password` field, use the ARN in addition with a slash (`/`) and the field name/key as the path: `arn:aws:secretsmanager:eu-west-1:1234567890:secret:myapp/password`.
+
+> [!NOTE]  
+> Without specifying a path, the entire JSON gets returned as a single string (see example below).
+
+For example in your `.doco-cd.yml`:
+
+```yaml
+external_secrets:
+  JSON_STRING: "arn:aws:secretsmanager:eu-west-1:1234567890:secret:myapp"  # '{"username":"foo","password":"bar"}'
+  APP_PASSWORD: "arn:aws:secretsmanager:eu-west-1:1234567890:secret:myapp/password" # bar
+```
 
 ## Bitwarden Secrets Manager
 
