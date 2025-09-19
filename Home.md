@@ -16,7 +16,7 @@ You can think of it as a simple Portainer or ArgoCD alternative for Docker.
 - Can deploy applications via webhooks and/or polling.
 - Supports various Git providers 
 - Supports both Docker Compose projects and Swarm stacks in [Swarm mode](Swarm-Mode).
-- Provides notifications and Prometheus metrics for monitoring.
+- Provides [notifications](Notifications) and [Prometheus metrics](Endpoints#prometheus-metrics) for monitoring.
 
 # Getting Started
 
