@@ -7,7 +7,7 @@ The application can be configured using the following environment variables:
 | `AUTH_TYPE`             | string  | AuthType is the type of authentication to use when cloning repositories                                                      | `oauth2`                                               |
 | `GIT_ACCESS_TOKEN`      | string  | Access token for cloning repositories (required for private repositories), see [Access Token Setup](Setup-Access-Token)      | ` ` (Optional for public repositories but recommended) |
 | `GIT_ACCESS_TOKEN_FILE` | string  | Path to the file containing the webhook secret (Mutually exclusive with `GIT_ACCESS_TOKEN`).                                 | ` `                                                    |
-| `HTTP_PORT`             | number  | Port on which the application will listen for incoming webhooks                                                              | `80`                                                   |
+| `HTTP_PORT`             | number  | Port on which the application will listen for incoming webhooks, API requests and [healthchecks](#Healthcheck)               | `80`                                                   |
 | `HTTP_PROXY`            | string  | HTTP proxy to use for outgoing requests (e.g. `http://username:password@proxy.com:8080`)                                     | ` ` (Ignored when not specified)                       |
 | `LOG_LEVEL`             | string  | Log level of the app. Possible values: `debug`, `info`, `warn`, `error`                                                      | `INFO`                                                 |
 | `MAX_PAYLOAD_SIZE`      | number  | The maximum size of the webhook payload in bytes that the HTTP server will accept                                            | `1048576` (1MB = 1 * 1024 * 1024)                      |
@@ -49,6 +49,29 @@ See the [Notifications](Notifications) wiki page for more information on how to 
 Doco-CD supports the encryption of sensitive data in your deployment files with [SOPS](https://getsops.io/).
 
 See the [Encryption](Encryption) wiki page for more information on how to use SOPS with Doco-CD.
+
+# Healthcheck
+
+The doco-cd image contains a docker healthcheck that by default checks against `http://localhost:80/v1/health` inside the container.
+If you change the `HTTP_PORT` environment variable, you also need to change healthcheck test command.
+You can do this by adding a `healthcheck`section to your `docker-compose.yml`:
+
+```yaml
+---
+services:
+  doco-cd:
+    image: ghcr.io/kimdre/doco-cd:latest
+...
+    environment:
+      HTTP_PORT: 8080  # Port changed to 8080
+...
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8080/v1/health"]  # <- Also set/change the port here to 8080
+      start_period: 15s
+      interval: 30s
+      timeout: 5s
+      retries: 3
+```
 
 # Specifying the settings
 
