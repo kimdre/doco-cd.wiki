@@ -129,14 +129,14 @@ Depending on the event, the reference in a webhook payload has a pattern of
 > If the `reference` setting value is unset/empty, the reference of the webhook payload will be used for deployments. 
 > If `reference` is set, deployments for all events that pass the `webhook_filter`, will always run from that branch or tag.
 
-You can specify the filter explicitly or in a loose form. Explicit regular expressions are recommended.
-(See [Go Regular Expressions](https://pkg.go.dev/regexp/syntax) for more information on the syntax)
+You can specify the filter explicitly or in a loose form. Explicit regular expressions are recommended.  
+See [Go Regular Expressions](https://pkg.go.dev/regexp/syntax) for more information on the syntax.
 
-Explicit examples:
+### Explicit examples
 - Only on events on the main branch: `^refs/heads/main$`
 - Only on tag events with semantic versioning: `^refs/tags/v[0-9]+\.[0-9]+\.[0-9]+$`)
 
-Loose examples:
+### Loose examples
 - Must contain `stable` somewhere in the reference: `stable`
 
 > [!WARNING]
