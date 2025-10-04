@@ -25,6 +25,7 @@ The docker compose deployment can be configured inside the [deployment configura
 | `working_dir`      | string           | The working directory for the deployment.                                                                                                                                                   | `.` (Root/base directory of cloned repository)                                                                      |
 | `compose_files`    | array of strings | List of docker-compose and overwrite files to use (in descending order, first file gets read first and following files overwrite previous configs). Unknown/Non-existing files get skipped. | `[compose.yaml, compose.yml, docker-compose.yml, docker-compose.yaml]`                                              |
 | `profiles`         | array of strings | List of [compose profiles](https://docs.docker.com/compose/how-tos/profiles/) to use for the deployment, e.g., ["prod", "debug"].                                                           | `[]`                                                                                                                |
+| `webhook_filter`   | string           | A regular expression to whitelist deployment triggers based on the webhook event payload. See the [Webhook Filter](#webhook-filter) Section below.                                          | ` `                                                                                                                 |
 | `remove_orphans`   | boolean          | Remove/Prune containers/services that are not (or no longer) defined in the Compose file.                                                                                                   | `true`                                                                                                              |
 | `force_recreate`   | boolean          | Forces the recreation/redeployment of containers even if the configuration has not changed.                                                                                                 | `false`                                                                                                             |
 | `force_image_pull` | boolean          | Always pulls the latest version of the image tags you've specified if a newer version is available.                                                                                         | `false`                                                                                                             |
@@ -114,6 +115,33 @@ destroy_opts:
   remove_images: false
   remove_dir: false
 ```
+
+## Webhook Filter
+
+Set `webhook_filter` to a regular expression to whitelist deployment triggers based on the webhook event payload.
+
+Depending on the event, the reference in a webhook payload has a pattern of 
+- `refs/heads/<branch>` for branches 
+- `refs/tags/<tag>` for tags
+- Or no reference at all if the event is not associated with a tag or a branch event
+
+> [!NOTE]
+> If the `reference` setting value is unset/empty, the reference of the webhook payload will be used for deployments. 
+> If `reference` is set, deployments for all events that pass the `webhook_filter`, will always run from that branch or tag.
+
+You can specify the filter explicitly or in a loose form. Explicit regular expressions are recommended.
+(See [Go Regular Expressions](https://pkg.go.dev/regexp/syntax) for more information on the syntax)
+
+Explicit examples:
+- Only on events on the main branch: `^refs/heads/main$`
+- Only on tag events with semantic versioning: `^refs/tags/v[0-9]+\.[0-9]+\.[0-9]+$`)
+
+Loose examples:
+- Must contain `stable` somewhere in the reference: `stable`
+
+> [!WARNING]
+> Loose expressions can allow references that might not be wanted.
+E.g. `refs/heads/main` (without `^` and `$`) also allows `refs/heads/main-something`
 
 # Multiple service deployments
 
