@@ -37,14 +37,26 @@ curl -H "x-api-key: your_api_key" http://example.com/v1/api/projects
 
 ## Endpoints
 
-| Endpoint                                | Method | Description                        | Query Parameters                                                                                                                                |
-|-----------------------------------------|--------|------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------|
-| `/v1/api/projects`                      | GET    | List all deployed compose projects | - `all` (boolean, default: `false`): Return all projects including inactive ones.                                                               |
-| `/v1/api/project/{projectName}`         | GET    | Get details of a specific project  |                                                                                                                                                 |
-| `/v1/api/project/{projectName}`         | DELETE | Remove a specific project          | - `volumes` (boolean, default: `true`): remove all associated volumes.<br/>- `images` (boolean, default: `true`): remove all associated images. |
-| `/v1/api/project/{projectName}/start`   | POST   | Start a specific project           |                                                                                                                                                 |
-| `/v1/api/project/{projectName}/stop`    | POST   | Stop a specific project            |                                                                                                                                                 |
-| `/v1/api/project/{projectName}/restart` | POST   | Restart a specific project         |                                                                                                                                                 |
+### Compose Projects
+
+| Endpoint                                | Method | Description                               | Query Parameters                                                                                                                                                                           |
+|-----------------------------------------|--------|-------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `/v1/api/projects`                      | GET    | List all deployed compose projects        | - `all` (boolean, default: `false`): Return all projects including inactive ones.                                                                                                          |
+| `/v1/api/project/{projectName}`         | GET    | Get details of a project                  |                                                                                                                                                                                            |
+| `/v1/api/project/{projectName}`         | DELETE | Remove a project                          | - `volumes` (boolean, default: `true`): remove all associated volumes.<br/>- `images` (boolean, default: `true`): remove all associated images.                                            |
+| `/v1/api/project/{projectName}/start`   | POST   | Start a project                           |                                                                                                                                                                                            |
+| `/v1/api/project/{projectName}/stop`    | POST   | Stop a project                            |                                                                                                                                                                                            |
+| `/v1/api/project/{projectName}/restart` | POST   | Restart a project                         |                                                                                                                                                                                            |
+
+### Swarm Stacks
+
+| Endpoint                                | Method | Description                               | Query Parameters                                                                                                                                                                           |
+|-----------------------------------------|--------|-------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `/v1/api/stacks`                        | GET    | List all deployed Swarm stacks            |                                                                                                                                                                                            |
+| `/v1/api/stack/{stackName}`             | GET    | Get details of a Swarm stack              |                                                                                                                                                                                            |
+| `/v1/api/stack/{stackName}`             | DELETE | Remove a Swarm stack                      |                                                                                                                                                                                            |
+| `/v1/api/stack/{stackName}/scale`       | POST   | Rescale a Swarm stack or service          | - `replicas` (integer): Scale to n replicas.<br/>- `service` (string, optional): Name of service to scale.<br/>- `wait` (boolean, default: `true`): Wait for service to be running/healthy | 
+| `/v1/api/stack/{stackName}/restart`     | POST   | Restart/Redeploy a Swarm stack or service | - `service` (string, optional): Name of service to restart.                                                                                                                                | 
 
 ## Global Query Parameters
 
