@@ -189,8 +189,6 @@ compose_files:
   - docker-compose.overwrite.yml
 ```
 
-Further examples can be found in the examples section below.
-
 # Multiple deployment targets
 
 You can specify multiple deployment target configurations in a mono-repo style setup using the application's dynamic webhook path. 
