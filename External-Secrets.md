@@ -9,6 +9,7 @@ This allows you to keep your secrets out of your version control system and mana
 | [Bitwarden Secrets Manager](#bitwarden-secrets-manager) | https://bitwarden.com/products/secrets-manager/                        |
 | [1Password](#1password)                                 | https://1password.com                                                  |
 | [Infisical](#infisical)                                 | https://infisical.com/                                                 |
+| [OpenBao](#openbao)                                     | https://openbao.org/                                                   |
 
 Additional external secret providers may be supported in the future. If you have a specific provider in mind, please open an issue or submit a pull request.
 
@@ -143,6 +144,33 @@ external_secrets:
   TEST_PASSWORD: 0db45926-c97c-40d4-a3aa-fefd5d5fb492:dev:DATABASE_URL
   OTHER_PASSWORD: "0db45926-c97c-40d4-a3aa-fefd5d5fb492:dev:/Test/Sub/TEST_SECRET"
   USERNAME: 0db45926-c97c-40d4-a3aa-fefd5d5fb492:dev:Test/Sub/TEST_SECRET
+```
+
+## OpenBao
+
+To use OpenBao, you need to set the following environment variables:
+
+| Key                                 | Value                                                           |
+|-------------------------------------|-----------------------------------------------------------------|
+| `SECRET_PROVIDER`                   | `openbao`                                                       |
+| `SECRET_PROVIDER_SITE_URL`          | The URL of the OpenBao instance                                 |
+| `SECRET_PROVIDER_ACCESS_TOKEN`      | Access token for authenticating with the secret provider        |
+| `SECRET_PROVIDER_ACCESS_TOKEN_FILE` | Path to a file containing the access token inside the container |
+
+**Deployment configuration**
+
+Add a mapping/reference between the environment variable you want to set in the docker compose project/stack and the reference to the key-value secret in OpenBao.
+
+A valid secret reference should use the syntax:
+`secretEngine:secretName:key`
+
+For example in your `.doco-cd.yml`:
+
+```yaml
+name: myapp
+external_secrets:
+  DB_USERNAME: secret:db-prod:username
+  DB_PASSWORD: secret:db-prod:password
 ```
 
 # Using External Secrets in Deployments
