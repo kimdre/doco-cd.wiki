@@ -148,7 +148,7 @@ external_secrets:
 
 ## OpenBao
 
-> ![CAUTION] 
+> [!CAUTION]
 > Work in progress: https://github.com/kimdre/doco-cd/pull/752
 
 To use OpenBao, you need to set the following environment variables:
