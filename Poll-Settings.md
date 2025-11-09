@@ -9,13 +9,14 @@ They must be in the format of a YAML list/array (also called YAML Sequence) and 
 > [!NOTE]
 > Settings without a default value are required.
 
-| Key         | Type    | Description                                                                                                                                                      | Default value                    |
-|-------------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------|
-| `url`       | string  | The HTTP clone URL of the repository to poll for changes (e.g. `https://github.com/kimdre/doco-cd.git`                                                           |                                  |
-| `reference` | string  | The Git branch or tag to use for the deployment (e.g. `main` or `refs/heads/main`) or tag (e.g. `v1.0.0.` or `refs/tags/v1.0.0`)                                 | `refs/heads/main`                |
-| `interval`  | integer | The interval in seconds at which the repository will be polled for changes (set to `0` to disable polling this Git repository)                                   | `180`                            |
-| `target`    | string  | Similar to the *custom target* [webhook endpoint](Endpoints#with-custom-target), used to target a specific deployment config, e.g., "test" -> .doco-cd.test.yaml | ` ` (Ignored when not specified) |
-| `run_once`  | boolean | Stop the poll job after the first run. Useful if you only want to do the first initial deployment via the poll job but do all future deployments via webhooks    | `false`                          |
+| Key           | Type                                       | Description                                                                                                                                                                                                                            | Default value                    |
+|---------------|--------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------|
+| `url`         | string                                     | The HTTP clone URL of the repository to poll for changes (e.g. `https://github.com/kimdre/doco-cd.git`                                                                                                                                 |                                  |
+| `reference`   | string                                     | The Git branch or tag to use for the deployment (e.g. `main` or `refs/heads/main`) or tag (e.g. `v1.0.0.` or `refs/tags/v1.0.0`)                                                                                                       | `refs/heads/main`                |
+| `interval`    | integer                                    | The interval in seconds at which the repository will be polled for changes (set to `0` to disable polling this Git repository)                                                                                                         | `180`                            |
+| `target`      | string                                     | Similar to the *custom target* [webhook endpoint](Endpoints#with-custom-target), used to target a specific deployment config, e.g., "test" -> .doco-cd.test.yaml                                                                       | ` ` (Ignored when not specified) |
+| `run_once`    | boolean                                    | Stop the poll job after the first run. Useful if you only want to do the first initial deployment via the poll job but do all future deployments via webhooks                                                                          | `false`                          |
+| `deployments` | array of [Deploy Configs](Deploy-Settings) | In-line configuration for [deployment settings](Deploy-Settings) specific to this poll configuration. Overrides the `doco-cd.yml` file in the target repository (`url`) if exists.<br>See the [example below](#inline-deploy-configs). | `[]`                             |
 
 ## Example
 
@@ -149,4 +150,23 @@ configs:
         interval: 120
       - url: https://yet-another-example.com
         branch: dev
+```
+
+### Inline Deploy Configs
+
+Inline deployments reuse the same fields as `.doco-cd.yml` files (See [Deploy Settings](Deploy-Settings)), including support for external secrets and destroy workflows. The poll job `url` is always used as the deployment source.
+
+If the poll config has an inline deploy config and the target repository also contains a `.doco-cd.yml` file, the file will be ignored in favor of the inline deploy config.
+
+```yaml
+- url: https://github.com/example/app.git
+  reference: refs/heads/main
+  interval: 300
+  deployments:
+    - name: example-app
+      working_dir: services/app
+      compose_files:
+        - compose.yaml
+      env_files:
+        - .env.production
 ```

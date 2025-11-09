@@ -5,6 +5,9 @@ The deployment configuration file must be placed in the root/base directory of y
 - `.doco-cd.yaml`
 - `.doco-cd.yml`
 
+If you use polling, you can also specify inline deployment configurations in the poll configuration file.
+See [Poll Settings](Poll-Settings) and this [example](Poll-Settings#inline-deploy-configs) for more information.
+
 # Deployment Settings
 
 The docker compose deployment can be configured inside the [deployment configuration file](#deployment-configuration-file) using the following settings:
