@@ -164,8 +164,8 @@ To use OpenBao, you need to set the following environment variables:
 
 Add a mapping/reference between the environment variable you want to set in the docker compose project/stack and the reference to the key-value secret in OpenBao.
 
-- A valid secret reference should use the syntax: `kv:<secretEngine>:<secretName>:<key>`
-- A valid certificate reference should use the syntax: `pki:<secretEngine>:<commonName>`
+- A valid key-value secret reference should use the syntax: `kv:<secretEngine>:<secretName>:<key>`
+- A valid PKI certificate reference should use the syntax: `pki:<secretEngine>:<commonName>`
 
 For example in your `.doco-cd.yml`:
 
