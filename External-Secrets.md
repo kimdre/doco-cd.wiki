@@ -164,8 +164,8 @@ To use OpenBao, you need to set the following environment variables:
 
 Add a mapping/reference between the environment variable you want to set in the docker compose project/stack and the reference to the key-value secret in OpenBao.
 
-A valid secret reference should use the syntax:
-`secretEngine:secretName:key`
+- A valid secret reference should use the syntax: `<secretEngine>:<secretName>:<key>`
+- A valid PKI certificate reference should use the syntax: `<secretEngine>:cert:<commonName>`
 
 For example in your `.doco-cd.yml`:
 
@@ -174,6 +174,27 @@ name: myapp
 external_secrets:
   DB_USERNAME: secret:db-prod:username
   DB_PASSWORD: secret:db-prod:password
+  CERT: pki:cert:myapp.example.com
+```
+
+To use the certificate in your compose file, you can pass the value to a compose config:
+
+```yaml
+# docker-compose.yml
+configs:
+  myapp-example-com.crt:
+    #environment: CERT  # Either pass the variable via the environment like this (without a $ sign)
+    content: $CERT  # Or use the content field to directly inject the value certificate to the config content
+
+services:
+  app:
+    image: myapp:latest
+    environment:
+      DB_USERNAME: $DB_USERNAME
+      DB_PASSWORD: $DB_PASSWORD
+    configs:
+      - source: myapp-example-com.crt
+        target: /etc/ssl/certs/example.crt
 ```
 
 # Using External Secrets in Deployments
