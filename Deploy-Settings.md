@@ -64,8 +64,6 @@ You can use the `env_files` setting to define which dotenv files will be loaded 
 To specify, that a dotenv file should be loaded from the remote repository, use the `remote:<filepath>` syntax.
 Entries/Keys, that appear in multiple files, get overwritten by the next occurrence and remote dotenv files have higher priority than local ones.
 
-#### Example
-
 ```yaml
 name: some-project # name of the deployed stack/project
 repository_url: https://github.com/my-org/myapp.git # use this repository for deployment
