@@ -126,6 +126,8 @@ and a `.doco-cd.yml` with the following content:
 ```yaml
 working_dir: apps/
 auto_discover: true
+auto_discover_opts:
+  depth: 1
 ```
 
 doco-cd would deploy 2 stacks to the docker host:
