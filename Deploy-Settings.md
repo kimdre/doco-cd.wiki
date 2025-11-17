@@ -60,11 +60,38 @@ profiles:
 When deploying your docker compose stack from a different repository, the `repository_url` setting must be specified. 
 The `reference` and `working_dir` are used in this case to specify the branch/tag and sub-directory of the other repository that contains the docker compose files.
 
+You can use the `env_files` setting to define which dotenv files will be loaded from the local and which from the remote repository.
+To specify, that a dotenv file should be loaded from the remote repository, use the `remote:<filepath>` syntax.
+Entries/Keys, that appear in multiple files, get overwritten by the next occurrence and remote dotenv files have higher priority than local ones.
+
+#### Example
+
 ```yaml
 name: some-project # name of the deployed stack/project
 repository_url: https://github.com/my-org/myapp.git # use this repository for deployment
-reference: other-branch # use this branch in the my-org/myapp repository for deployment
+reference: main # use this branch in the my-org/myapp repository for deployment
 working_dir: myapp/docker # move to this sub-directory in the my-org/myapp repository for deployment
+env_files: # List of dotenv files to use
+  - base.env # from local repository
+  - remote:test.env # from other/remote repository
+```
+
+```dotenv
+# base.env
+TEST=base
+HELLO=world
+```
+
+```dotenv
+# test.env in remote repository
+TEST=changed
+```
+
+This will result in the following environment variables being set for the deployment in the remote repository:
+
+```dotenv
+TEST=changed
+HELLO=world
 ```
 
 ## Build settings
