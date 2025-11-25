@@ -161,8 +161,17 @@ To use OpenBao, you need to set the following environment variables:
 
 Add a mapping/reference between the environment variable you want to set in the docker compose project/stack and the reference to the key-value secret in OpenBao.
 
-- A valid key-value secret reference should use the syntax: `kv:<secretEngine>:<secretName>:<key>`
-- A valid PKI certificate reference should use the syntax: `pki:<secretEngine>:<commonName>`
+By default, the root namespace is used (`root` or `/`), but you can specify a different namespace by adding it as the first part of the reference.
+
+- A valid key-value secret reference should use the syntax: `kv:<namespace(optional)>:<secretEngine>:<secretName>:<key>`
+- A valid PKI certificate reference should use the syntax: `pki:<namespace(optional)>:<secretEngine>:<commonName>`
+
+Examples of valid references:
+- `kv:prod-secrets:db-prod:username` &rarr; Fetches the `username` key from the `db-prod` key-value secret in the `prod-secrets` secret engine in the `root` namespace.
+- `kv:root:prod-secrets:db-prod:username` &rarr; Same as above, explicitly specifying the `root` namespace.
+- `kv:my-namespace:secret:api-keys:stripe` &rarr; Fetches the `stripe` key from the `api-keys` secret in the `secret` key-value secret engine in the `my-namespace` namespace.
+- `pki:certs:myapp.example.com` &rarr; Fetches the certificate for the common name `myapp.example.com` from the `certs` pki secret engine in the `root` namespace.
+- `pki:my-namespace:certs:myapp.example.com` &rarr; Fetches the certificate for the common name `myapp.example.com` from the `certs` pki secret engine in the `my-namespace` namespace.
 
 For example in your `.doco-cd.yml`:
 
