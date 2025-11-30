@@ -36,6 +36,7 @@ See the right sidebar for links to the wiki pages with more detailed information
 - GitLab
 - Gitea
 - Forgejo
+- Gogs
 
 # Releases and Changelog
 
