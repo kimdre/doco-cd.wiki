@@ -108,3 +108,7 @@ If the application is not healthy, the endpoint returns a `503` status code and 
 The application exposes Prometheus metrics at the `/metrics` endpoint. This endpoint provides various metrics about the application's performance and health, which can be scraped by a Prometheus server for monitoring purposes.
 
 By default, this endpoint is available on Port `9120`, but can be configured using the `METRICS_PORT` environment variable, see [App Settings](App-Settings#available-settings).
+
+## Grafana Dashboard
+
+An example for a Grafana Dashboard can be found at [Grafana Dashboard #583](https://github.com/kimdre/doco-cd/discussions/583).
