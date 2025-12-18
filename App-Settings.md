@@ -54,26 +54,27 @@ See the [Encryption](Encryption) wiki page for more information on how to use SO
 
 # Healthcheck
 
-The doco-cd image contains a docker healthcheck that by default checks against `http://localhost:80/v1/health` inside the container.
-If you change the `HTTP_PORT` environment variable, you also need to change healthcheck test command.
-You can do this by adding a `healthcheck`section to your `docker-compose.yml`:
+The doco-cd image contains a docker health check checks against `http://localhost:${HTTP_PORT}/v1/health` inside the container.
+
+You can adjust the health check settings in your `docker-compose.yml` file like this:
 
 ```yaml
----
 services:
-  doco-cd:
-    image: ghcr.io/kimdre/doco-cd:latest
-...
-    environment:
-      HTTP_PORT: 8080  # Port changed to 8080
-...
+  app:
+    container_name: doco-cd
     healthcheck:
-      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8080/v1/health"]  # <- Also set/change the port here to 8080
       start_period: 15s
       interval: 30s
       timeout: 5s
       retries: 3
 ```
+
+You can see the health status of the container with the following command:
+
+```sh
+docker inspect --format='{{json .State.Health}}' doco-cd
+```
+
 
 # Specifying the settings
 
