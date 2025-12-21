@@ -8,7 +8,11 @@ If you run the application with Docker Swarm, see the [Swarm Mode](Swarm-Mode) w
 
 ##  Create a Git Access Token
 
-The Git access token is used to authenticate with your Git provider (GitHub, GitLab, Gitea, etc.) and to clone or fetch your repositories.
+The Git access token is used to authenticate with your Git provider (GitHub, GitLab, Gitea, etc.) and to clone or fetch your repositories via HTTP.
+
+> [!NOTE]
+> If you use a SSH URL for your Git repositories, the Git access token is not required.
+> Instead, you need to generate a SSH key pair, see [Setup SSH Key](Setup-SSH-Key) for more information.
 
 You can use doco-cd without a Git access token if the repositories you want to use for your deployments are publicly accessible. However, it is still recommended to use one in that case to for example avoid rate limits. 
 
