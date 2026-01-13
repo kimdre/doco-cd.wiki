@@ -56,6 +56,9 @@ external_secrets:
 
 ## Bitwarden Secrets Manager
 
+>  [!IMPORTANT]  
+> Bitwarden Secrets Manager is not available in images for ARMv7 architectures (e.g. Raspberry Pi OS 32-bit).
+
 To use Bitwarden Secrets Manager, you need to set the following environment variables:
 
 | Key                                 | Value                                                                                                                                                                               | Default                                |
