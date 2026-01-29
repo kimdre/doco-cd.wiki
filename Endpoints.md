@@ -15,6 +15,7 @@ a deployment configuration file with the same pattern in its name `.doco-cd.<cus
 
 | Webhook Target              | Deployment Config File        |
 |-----------------------------|-------------------------------|
+| `/v1/webhook`               | `.doco-cd.yaml`               |
 | `/v1/webhook/gitea`         | `.doco-cd.gitea.yaml`         |
 | `/v1/webhook/paperless-ngx` | `.doco-cd.paperless-ngx.yaml` |
 | `/v1/webhook/my.server.com` | `.doco-cd.my.server.com.yaml` |
