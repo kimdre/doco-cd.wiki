@@ -27,6 +27,8 @@ Doco-CD then listens on the URL path `/v1/webhook` for incoming webhooks (http r
 The full url would look like this for example: `https://your-server.com/v1/webhook`
 I recommend that you use HTTPS so that your secret key is transmitted in encrypted form.
 
+To find more information about the webhook endpoint, see the [Webhook Listener Endpoint](Endpoints#webhook-listener).
+
 # GitHub
 
 1. Go to your repository settings.
