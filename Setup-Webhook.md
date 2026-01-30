@@ -6,8 +6,10 @@ This page shows how to set up a webhook for your deployments.
 
 - [Webhook Endpoint](#webhook-endpoint)
 - [GitHub](#github)
+  - [Custom webhook using Github actions](#custom-webhook-using-github-actions)
 - [Gitea and Forgejo](#gitea-and-forgejo)
 - [Gitlab](#gitlab)
+- [Azure DevOps](#azure-devops)
 
 # Webhook Endpoint
 
@@ -46,6 +48,12 @@ To find more information about the webhook endpoint, see the [Webhook Listener E
 > GitHub webhooks are [limited to 10 seconds](https://docs.github.com/en/webhooks/testing-and-troubleshooting-webhooks/troubleshooting-webhooks#timed-out) for the delivery timeout. 
 > If your deployment takes longer than this (e.g., when pulling big images), the webhook will appear as failed in the GitHub UI, but the deployment will still continue.
 > You can check the status of the deployment in the doco-cd logs.
+
+## Custom webhook using Github actions
+
+If you need more control over the webhook delivery (e.g., to set a longer timeout or to add retries), you can use a custom GitHub Action to send the webhook.
+
+Here is an example of a GitHub Action workflow that sends a webhook to the doco-cd endpoint: https://github.com/kimdre/doco-cd/discussions/798#discussioncomment-15048816
 
 # Gitea and Forgejo
 
@@ -94,3 +102,81 @@ If you have issues reaching the app endpoint from Gitea, you may need to allow t
 > [!NOTE]
 > You may need to extend the webhook delivery timeout in the Gitlab config file `gitlab.rb` to allow for longer running deployments (e.g., when pulling big images)
 > This can be done by setting the `webhook_timeout` variable in the `gitlab.rb` file. You may want to increase this to 30 seconds or more depending on your deployment time.
+
+# Azure DevOps
+
+> [!IMPORTANT]
+> Azure Devops-native webhooks (_Service Hooks_) are not supported because they lack important data in the payload and security best practices (no HMAC signature, no token header, only simple basic auth). 
+> If users want to send webhooks from Azure DevOps, they need to build and send the webhook payload themselves using something like curl a CI pipeline.
+
+See here for a working example for GitHub actions: https://github.com/kimdre/doco-cd/discussions/798#discussioncomment-15048816
+
+Azure Devops users need to adjust this so that it works with their CI pipelines.
+
+A possible pipeline config could look like this (not tested, please leave me feedback if this works for you):
+
+1. Create a new pipeline in your Azure DevOps project.
+2. Add the following pipeline variables (mark them as secret):
+   - `WEBHOOK_URL`: The URL to the app endpoint, e.g. `https://example.com/v1/webhook`.
+   - `WEBHOOK_SECRET`: The `WEBHOOK_SECRET` you have set in your app configuration (See [App Settings](App-Settings)).
+3. Add the following YAML configuration to the pipeline:
+    ```yaml
+    trigger:
+    - main
+    
+    pool:
+      vmImage: ubuntu-latest
+    
+    #variables:
+      # Define these in the pipeline UI or variable group and mark as secret
+      # WEBHOOK_URL: (secret)
+      # WEBHOOK_SECRET: (secret)
+    
+    steps:
+      - script: |
+          set -e
+    
+          CLONE_URL="$(Build.Repository.Uri)"
+          REPO_FULLNAME="$(Build.Repository.Name)"
+          REPO_NAME="$(basename "$REPO_FULLNAME")"
+    
+          PAYLOAD=$(jq -n \
+            --arg ref "$(Build.SourceBranch)" \
+            --arg before "$(Build.SourceVersion)" \
+            --arg after "$(Build.SourceVersion)" \
+            --arg clone_url "$CLONE_URL" \
+            --arg reponame "$REPO_NAME" \
+            --arg repo_fullname "$REPO_FULLNAME" \
+            --arg pusher_name "$(Build.RequestedFor)" \
+            --arg pusher_email "noreply@azuredevops.com" \
+            '{
+              ref: $ref,
+              before: $before,
+              after: $after,
+              repository: {
+                name: $reponame,
+                full_name: $repo_fullname,
+                clone_url: $clone_url
+              },
+              pusher: {
+                name: $pusher_name,
+                email: $pusher_email
+              }
+            }'
+          )
+    
+          SIGNATURE="sha256=$(echo -n "$PAYLOAD" | openssl dgst -sha256 -hmac "$WEBHOOK_SECRET" | sed 's/^.* //')"
+    
+          echo $PAYLOAD | jq
+          echo $SIGNATURE
+    
+          curl -v -X POST "$WEBHOOK_URL" \
+            -H "X-GitHub-Event: push" \
+            -H "Content-Type: application/json" \
+            -H "X-Hub-Signature-256: $SIGNATURE" \
+            -d "$PAYLOAD"
+        displayName: Send push event webhook
+        env:
+          WEBHOOK_URL: $(WEBHOOK_URL)
+          WEBHOOK_SECRET: $(WEBHOOK_SECRET)
+    ```

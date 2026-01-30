@@ -37,6 +37,7 @@ See the right sidebar for links to the wiki pages with more detailed information
 - Gitea
 - Forgejo
 - Gogs
+- Azure DevOps* ([_Service Hooks_ not supported](Setup-Webhook#azure-devops))
 
 # Releases and Changelog
 
