@@ -53,7 +53,75 @@ To find more information about the webhook endpoint, see the [Webhook Listener E
 
 If you need more control over the webhook delivery (e.g., to set a longer timeout or to add retries), you can use a custom GitHub Action to send the webhook.
 
-Here is an example of a GitHub Action workflow that sends a webhook to the doco-cd endpoint: https://github.com/kimdre/doco-cd/discussions/798#discussioncomment-15048816
+Here is an example of a GitHub Action workflow that sends a webhook to the doco-cd endpoint: 
+
+```yaml
+name: Send Dynamic Push Event Webhook
+
+on:
+  repository_dispatch: # replace with your desired trigger event
+    types: [docker_publish_done]
+
+jobs:
+  send-push-event:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send push event to webhook (with HMAC SHA256 signature)
+        env:
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+          WEBHOOK_SECRET: ${{ secrets.WEBHOOK_SECRET }}
+        run: |
+          CLONE_URL="https://github.com/${GITHUB_REPOSITORY}.git"
+          PAYLOAD=$(jq -n \
+            --arg ref "${GITHUB_REF}" \
+            --arg before "${GITHUB_SHA}" \
+            --arg after "${GITHUB_SHA}" \
+            --arg clone_url "$CLONE_URL" \
+            --arg reponame "${GITHUB_REPOSITORY##*/}" \
+            --arg repo_fullname "${GITHUB_REPOSITORY}" \
+            --arg pusher_name "${GITHUB_ACTOR}" \
+            --arg pusher_email "noreply@github.com" \
+            '{
+              ref: $ref,
+              before: $before,
+              after: $after,
+              repository: {
+                name: $reponame,
+                full_name: $repo_fullname,
+                clone_url: $clone_url
+              },
+              pusher: {
+                name: $pusher_name,
+                email: $pusher_email
+              }
+            }'
+          )
+
+          SIGNATURE="sha256=$(echo -n "$PAYLOAD" | openssl dgst -sha256 -hmac "$WEBHOOK_SECRET" | sed 's/^.* //')"
+
+          curl -v -X POST "$WEBHOOK_URL" \
+            -H "X-GitHub-Event: push" \
+            -H "Content-Type: application/json" \
+            -H "X-Hub-Signature-256: $SIGNATURE" \
+            -d "$PAYLOAD"
+```
+
+Trigger this workflow by sending a `repository_dispatch` event with the type `docker_publish_done` (or your desired event type).
+For example in your main workflow job add this step:
+
+```yaml
+- name: Notify by repository dispatch
+  env:
+    GH_TOKEN: ${{ secrets.REPO_GITHUB_TOKEN }}
+  run: |
+    curl -X POST \
+      -H "Authorization: Bearer $GH_TOKEN" \
+      -H "Accept: application/vnd.github+json" \
+      https://api.github.com/repos/${{ github.repository }}/dispatches \
+      -d '{"event_type":"docker_publish_done"}'
+```
+
+Original post: https://github.com/kimdre/doco-cd/discussions/798#discussioncomment-15048816
 
 # Gitea and Forgejo
 
@@ -109,7 +177,7 @@ If you have issues reaching the app endpoint from Gitea, you may need to allow t
 > Azure Devops-native webhooks (_Service Hooks_) are not supported because they lack important data in the payload and security best practices (no HMAC signature, no token header, only simple basic auth). 
 > If users want to send webhooks from Azure DevOps, they need to build and send the webhook payload themselves using something like curl in a CI pipeline.
 
-See here for a working example for GitHub actions: https://github.com/kimdre/doco-cd/discussions/798#discussioncomment-15048816
+See the [Custom webhook using Github actions](#custom-webhook-using-github-actions) section for an example of how to build and send the webhook payload with HMAC SHA256 signature.
 
 Azure Devops users need to adjust this so that it works with their CI pipelines.
 
