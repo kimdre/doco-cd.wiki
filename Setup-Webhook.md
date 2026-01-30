@@ -107,7 +107,7 @@ If you have issues reaching the app endpoint from Gitea, you may need to allow t
 
 > [!IMPORTANT]
 > Azure Devops-native webhooks (_Service Hooks_) are not supported because they lack important data in the payload and security best practices (no HMAC signature, no token header, only simple basic auth). 
-> If users want to send webhooks from Azure DevOps, they need to build and send the webhook payload themselves using something like curl a CI pipeline.
+> If users want to send webhooks from Azure DevOps, they need to build and send the webhook payload themselves using something like curl in a CI pipeline.
 
 See here for a working example for GitHub actions: https://github.com/kimdre/doco-cd/discussions/798#discussioncomment-15048816
 
