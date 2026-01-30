@@ -11,6 +11,7 @@ This page shows how to set up an access token for your deployments.
 - [GitHub](#github)
 - [Gitea and Forgejo](#gitea-and-forgejo)
 - [Gitlab](#gitlab)
+- [Azure DevOps](#azure-devops)
 
 # GitHub
 
@@ -65,3 +66,7 @@ See the Gitlab docs for
 - [Group access tokens](https://docs.gitlab.com/ee/user/group/settings/group_access_tokens.html).
 - [Project access tokens](https://docs.gitlab.com/ee/user/project/settings/project_access_tokens.html).
 
+
+# Azure DevOps
+
+- Follow the [official Microsoft documentation](https://learn.microsoft.com/en-us/azure/devops/organizations/accounts/use-personal-access-tokens-to-authenticate?view=azure-devops&tabs=Windows) to create a Personal Access Token (PAT).
