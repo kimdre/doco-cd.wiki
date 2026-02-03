@@ -4,7 +4,7 @@ In this documentation, we will cover how to run scripts or commands during the d
 
 For security reasons doco-cd itself does not provide a shell environment for executing scripts. Instead, it relies on the underlying container runtime (e.g., Docker) to execute these scripts within the context of the deployed containers/compose services.
 
-Available options to run pre- and post-deployment commands/scripts:
+Available options to run scripts/commands during deployment or container lifecycle include:
 - [Init Containers](#init-containers)
 - [Sidecar Containers](#sidecar-containers)
 - [Compose Lifecycle Hooks](#compose-lifecycle-hooks)
