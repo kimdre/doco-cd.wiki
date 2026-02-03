@@ -1,6 +1,6 @@
 # Pre- and Post-Deployment Scripts
 
-In this documentation, we will cover how to create and use pre-deployment and post-deployment scripts in your deployment process. These scripts can help automate tasks that need to be performed before or after the deployment of your application.
+In this documentation, we will cover how to run scripts or commands during the deployment and container lifecycle of your Docker Compose services.
 
 For security reasons doco-cd itself does not provide a shell environment for executing scripts. Instead, it relies on the underlying container runtime (e.g., Docker) to execute these scripts within the context of the deployed containers/compose services.
 
