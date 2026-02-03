@@ -60,12 +60,12 @@ services:
 - If you need commands from the app container, try to use the same image as your app container. Many app images also come with a shell (sh, ash, bash) 
 
 ## Sidecar Containers
-Sidecar containers are additional containers that run alongside your main application containers. They can be used to provide auxiliary services, such as logging, monitoring, or background tasks.
+Sidecar containers are additional containers that run alongside your main application containers. They can be used to provide auxiliary services, such as background tasks, metrics collection, or log forwarding.
 
 Some common use cases for sidecar containers include:
-- Log collection and forwarding, e.g. with promtail or fluentd
-- Monitoring agents, e.g. with prometheus node exporter
 - Background tasks, e.g. cron jobs or scheduled tasks
+- Metrics collection for monitoring tools like Prometheus
+- Log forwarding to external systems
 
 ### Example
 
