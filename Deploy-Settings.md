@@ -270,4 +270,4 @@ See [Webhook Listener with custom Target](https://github.com/kimdre/doco-cd/wiki
 
 Doco-CD does not provide a shell environment for security reasons. Therefore, running shell scripts inside the Doco-CD container is not supported.
 Instead, you can use init containers, sidecar containers, or compose lifecycle hooks to run scripts in the context of the deployed containers.
-See the [Pre- and Post-Deployment Scripts](Pre-Post-Deployment-Scripts) documentation for more information on how to set this up.
+See the [Pre- and Post-Deployment Scripts](Pre-Post-Deployment-Scripts) page for more information on how to set this up.
