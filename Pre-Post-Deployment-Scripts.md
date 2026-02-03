@@ -70,22 +70,30 @@ Some common use cases for sidecar containers include:
 ### Example
 
 ```yaml
+volumes:
+  webdata:
+
 services:
   app:
     image: nginx
     ports:
       - 8080:80
+    volumes:
+      - webdata:/usr/share/nginx/html:ro
   sidecar:
     image: busybox
+    volumes:
+      - webdata:/webdata
     depends_on:
       - app
     entrypoint: "sh -c"
     command:
       - |
         while true; do
-          echo "The current time is $(date)"
+          echo "Updating web content..."
+          echo "The current time is $(date)" > /webdata/index.html 
           sleep 60
-        }
+        done
 ```
 
 ## Compose Lifecycle Hooks
