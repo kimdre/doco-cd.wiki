@@ -122,7 +122,7 @@ This example demonstrates how to use the `post_start` hook to set up the correct
 services:
   app:
     image: backend
-    user: 1001
+    user: "1001"
     volumes:
       - data:/data
     post_start:
@@ -161,5 +161,6 @@ services:
 
 # Further Reading
 - More examples can be found in this guide: [Managing Container Lifecycles with Docker Compose Lifecycle Hooks](https://dev.to/idsulik/managing-container-lifecycles-with-docker-compose-lifecycle-hooks-mjg)
+- [Using lifecycle hooks with Compose](https://docs.docker.com/compose/how-tos/lifecycle/)
 - [Docker Compose Post Start Hook Documentation](https://docs.docker.com/reference/compose-file/services/#post_start)
 - [Docker Compose Pre Stop Hook Documentation](https://docs.docker.com/reference/compose-file/services/#pre_stop)
