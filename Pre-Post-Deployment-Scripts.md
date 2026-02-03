@@ -1,5 +1,3 @@
-# Pre- and Post-Deployment Scripts
-
 In this documentation, we will cover how to run scripts or commands during the deployment and container lifecycle of your Docker Compose services.
 
 For security reasons doco-cd itself does not provide a shell environment for executing scripts. Instead, it relies on the underlying container runtime (e.g., Docker) to execute these scripts within the context of the deployed containers/compose services.
