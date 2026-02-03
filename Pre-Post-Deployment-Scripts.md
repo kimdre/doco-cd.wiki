@@ -7,7 +7,7 @@ Available options to run scripts/commands during deployment or container lifecyc
 - [Sidecar Containers](#sidecar-containers)
 - [Compose Lifecycle Hooks](#compose-lifecycle-hooks)
 
-## Init Containers
+# Init Containers
 
 Init containers are containers that run before the main application containers in your Docker Compose setup and complete their tasks before the main containers start. They are useful for performing setup tasks, such as initializing databases, running migrations, or preparing configuration files.
 
@@ -16,7 +16,7 @@ Some common use cases for init containers include:
 - Running shell scripts to generate configuration files or perform setup tasks.
 - Preloading data into databases or caches.
 
-### Example
+## Example
 
 ```yaml
 x-common-env: &common-env
@@ -59,7 +59,7 @@ services:
   ```
 - If you need commands from the app container, try to use the same image as your app container. Many app images also come with a shell (sh, ash, bash) 
 
-## Sidecar Containers
+# Sidecar Containers
 Sidecar containers are additional containers that run alongside your main application containers. They can be used to provide auxiliary services, such as background tasks, metrics collection, or log forwarding.
 
 Some common use cases for sidecar containers include:
@@ -67,7 +67,7 @@ Some common use cases for sidecar containers include:
 - Metrics collection for monitoring tools like Prometheus
 - Log forwarding to external systems
 
-### Example
+## Example
 
 ```yaml
 volumes:
@@ -96,16 +96,16 @@ services:
         done
 ```
 
-## Compose Lifecycle Hooks
+# Compose Lifecycle Hooks
 
 > [!NOTE]
 > Requires Docker Compose [2.30.0](https://github.com/docker/compose/releases/tag/v2.30.0) or later
 
 Docker Compose provides lifecycle hooks allow you to run commands/scripts at specific points in the container lifecycle, such as after starting ([`post_start`](https://docs.docker.com/reference/compose-file/services/#post_start)) or before stopping [`pre_stop`](https://docs.docker.com/reference/compose-file/services/#pre_stop) a container.
 
-### Example
+## Example
 
-#### Post Start Hook
+### Post Start Hook
 
 This example demonstrates how to use the `post_start` hook to set up the correct volume permissions that the application needs.
 
@@ -136,7 +136,7 @@ volumes:
     driver: local
 ```
 
-#### Pre Stop Hook
+### Pre Stop Hook
 
 This example demonstrates how to use the `pre_stop` hook to run cleanup tasks before the container stops.
 
@@ -159,7 +159,7 @@ services:
       - command: ["curl", "-X", "POST", "http://monitoring.example.com/notify_shutdown"]
 ```
 
-### Further Reading
+# Further Reading
 - More examples can be found in this guide: [Managing Container Lifecycles with Docker Compose Lifecycle Hooks](https://dev.to/idsulik/managing-container-lifecycles-with-docker-compose-lifecycle-hooks-mjg)
 - [Docker Compose Post Start Hook Documentation](https://docs.docker.com/reference/compose-file/services/#post_start)
 - [Docker Compose Pre Stop Hook Documentation](https://docs.docker.com/reference/compose-file/services/#pre_stop)
