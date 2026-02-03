@@ -265,3 +265,9 @@ compose_files:
 You can specify multiple deployment target configurations in a mono-repo style setup using the application's dynamic webhook path. 
 This allows you to deploy to different targets/locations from a single repository.
 See [Webhook Listener with custom Target](https://github.com/kimdre/doco-cd/wiki/Endpoints#with-custom-target) for more information.
+
+# Running pre- and post-deployment scripts
+
+Doco-CD does not provide a shell environment for security reasons. Therefore, running shell scripts inside the Doco-CD container is not supported.
+Instead, you can use init containers, sidecar containers, or compose lifecycle hooks to run scripts in the context of the deployed containers.
+See the [Pre- and Post-Deployment Scripts](Pre-Post-Deployment-Scripts) documentation for more information on how to set this up.
