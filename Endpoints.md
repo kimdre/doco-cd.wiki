@@ -29,6 +29,8 @@ Use the `wait=true` query parameter to make the application wait for the deploym
 This may increase response time, and some Git/SCM providers might time out if the deployment takes too long.
 Even if the request times out, the deployment will still continue.
 
+**Example:** `/v1/webhook?wait=true`
+
 # REST API 
 
 The application exposes a RESTful API at the `/v1/api` endpoint.
