@@ -11,11 +11,6 @@ This allows you to deploy to different targets/locations from a single repositor
 If a webhook payload gets sent to a custom path suffix `/v1/webhook/<custom_name>`, the application will look for
 a deployment configuration file with the same pattern in its name `.doco-cd.<custom_name>.yaml`.
 
-Webhooks trigger deployments asynchronously by default, meaning the application will respond immediately to the webhook request and process the deployment in the background.
-Use the `wait=true` query parameter to make the application wait for the deployment to finish before responding.
-This may increase response time, and some Git/SCM providers might time out if the deployment takes too long.
-Even if the request times out, the deployment will still continue.
-
 ### Examples
 
 | Webhook Target              | Deployment Config File        |
@@ -24,6 +19,15 @@ Even if the request times out, the deployment will still continue.
 | `/v1/webhook/gitea`         | `.doco-cd.gitea.yaml`         |
 | `/v1/webhook/paperless-ngx` | `.doco-cd.paperless-ngx.yaml` |
 | `/v1/webhook/my.server.com` | `.doco-cd.my.server.com.yaml` |
+
+## Query Parameters
+
+### `wait`
+
+Webhooks trigger deployments asynchronously by default, meaning the application will respond immediately to the webhook request and process the deployment in the background.
+Use the `wait=true` query parameter to make the application wait for the deployment to finish before responding.
+This may increase response time, and some Git/SCM providers might time out if the deployment takes too long.
+Even if the request times out, the deployment will still continue.
 
 # REST API 
 
