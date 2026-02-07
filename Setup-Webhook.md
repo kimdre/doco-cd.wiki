@@ -13,7 +13,7 @@ This page shows how to set up a webhook for your deployments.
 
 # Webhook Endpoint
 
-To enable the webhook endpoint, you need to set the `WEBHOOK_SECRET` [environment variable](https://github.com/kimdre/doco-cd/wiki/App-Settings#available-settings) to a secure secret value and publish the webhook port  (default is `80`, see the `HTTP_PORT` [environment variable](https://github.com/kimdre/doco-cd/wiki/App-Settings#available-settings)) in the doco-cd `docker-compose.yml` file.
+To enable the webhook endpoint, you need to set the `WEBHOOK_SECRET` [environment variable](App-Settings#available-settings) to a secure secret value and publish the webhook port  (default is `80`, see the `HTTP_PORT` [environment variable](App-Settings#available-settings)) in the doco-cd `docker-compose.yml` file.
 
 You can use tools like [pwgen](https://linux.die.net/man/1/pwgen) or [openssl](https://www.openssl.org/) to generate a random secret for the `WEBHOOK_SECRET`.
   ```sh
@@ -46,12 +46,12 @@ To find more information about the webhook endpoint, see the [Webhook Listener E
 
 > [!NOTE]
 > GitHub webhooks are [limited to 10 seconds](https://docs.github.com/en/webhooks/testing-and-troubleshooting-webhooks/troubleshooting-webhooks#timed-out) for the delivery timeout. 
-> If your deployment takes longer than this (e.g., when pulling big images), the webhook will appear as failed in the GitHub UI, but the deployment will still continue.
+> If you use the [`wait=true`](Endpoints#wait) query parameter and your deployment takes longer than this (e.g., when pulling big images), the webhook will appear as failed in the GitHub UI, but the deployment will still continue.
 > You can check the status of the deployment in the doco-cd logs.
 
 ## Custom webhook using Github actions
 
-If you need more control over the webhook delivery (e.g., to set a longer timeout or to add retries), you can use a custom GitHub Action to send the webhook.
+If you need more control over the webhook delivery, you can use a custom GitHub Action to send the webhook.
 
 Here is an example of a GitHub Action workflow that sends a webhook to the doco-cd endpoint: 
 
@@ -138,7 +138,7 @@ Original post: https://github.com/kimdre/doco-cd/discussions/798#discussioncomme
    - **Active**: Enable this to activate the webhook.
 
 > [!NOTE]
-> You may need to extend the webhook delivery timeout in the Gitea config file `app.ini` to allow for longer running deployments (e.g., when pulling big images) 
+> If you use the [`wait=true`](Endpoints#wait) query parameter, you may need to extend the webhook delivery timeout in the Gitea config file `app.ini` to allow for longer running deployments (e.g., when pulling big images) 
 > This can be done by setting the `DELIVER_TIMEOUT` variable in the `[webhook]` section of the config file. You may want to increase this to 30 seconds or more depending on your deployment time.
 > 
 > In addition, you may need to set the `ALLOWED_HOST_LIST` variable in the `[webhook]` section of the config file to allow the webhook to be delivered to the doco-cd webhook endpoint.
@@ -168,7 +168,7 @@ If you have issues reaching the app endpoint from Gitea, you may need to allow t
 5. Click on the `Test` button and then `Push events` to test the webhook.
 
 > [!NOTE]
-> You may need to extend the webhook delivery timeout in the Gitlab config file `gitlab.rb` to allow for longer running deployments (e.g., when pulling big images)
+> If you use the [`wait=true`](Endpoints#wait) query parameter, you may need to extend the webhook delivery timeout in the Gitlab config file `gitlab.rb` to allow for longer running deployments (e.g., when pulling big images)
 > This can be done by setting the `webhook_timeout` variable in the `gitlab.rb` file. You may want to increase this to 30 seconds or more depending on your deployment time.
 
 # Azure DevOps
