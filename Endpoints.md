@@ -26,7 +26,7 @@ a deployment configuration file with the same pattern in its name `.doco-cd.<cus
 
 Webhooks trigger deployments asynchronously by default, meaning the application will respond immediately to the webhook request and process the deployment in the background.
 Use the `wait=true` query parameter to make the application wait for the deployment to finish before responding.
-This may increase response time, and some Git/SCM providers might time out if the deployment takes too long.
+This may increase response time, and some Git/SCM providers might time out the request if the deployment takes too long.
 Even if the request times out, the deployment will still continue.
 
 **Example:** `/v1/webhook?wait=true`
