@@ -209,7 +209,7 @@ services:
 
 ## Webhook
 
-To use fetch secrets via the generic webhook provider, you need to set the following environment variables:
+To fetch secrets via the generic webhook provider, you need to set the following environment variables:
 
 | Key                                   | Value                                                                                                                |
 |---------------------------------------|----------------------------------------------------------------------------------------------------------------------|
