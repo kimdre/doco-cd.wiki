@@ -217,6 +217,7 @@ To use fetch secrets via the generic webhook provider, you need to set the follo
 | `SECRET_PROVIDER_SITE_URL`            | URL [template][Golang Text Template] to query for secrets (required)                                                 |
 | `SECRET_PROVIDER_RESULT_JMES_PATH`    | [JMESPath][] query to run against the webhook response (required)                                                    |
 | `SECRET_PROVIDER_REQUEST_BODY`        | HTTP Body JSON [template][Golang Text Template] to send with requests                                                |
+| `SECRET_PROVIDER_CUSTOM_HEADERS`      | JSON-encoded map of custom HTTP headers to include in requests (e.g. `{"X-Api-Key":"secret","Accept":"text/plain"}`) |
 | `SECRET_PROVIDER_BEARER_TOKEN`        | Bearer token to send with the request in the Authorization header                                                    |
 | `SECRET_PROVIDER_BEARER_TOKEN_FILE`   | Path to the file containing the authentication bearer token                                                          |
 | `SECRET_PROVIDER_BASIC_USERNAME`      | Username for the Basic Auth scheme to send with the request in the *Authorization* header                            |
