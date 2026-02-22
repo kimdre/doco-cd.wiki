@@ -3,13 +3,14 @@ This allows you to keep your secrets out of your version control system and mana
 
 # Supported External Secret Providers
 
-| Provider                                                | URL                                                                    |
-|---------------------------------------------------------|------------------------------------------------------------------------|
-| [AWS Secrets Manager](#aws-secrets-manager)             | https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html |
-| [Bitwarden Secrets Manager](#bitwarden-secrets-manager) | https://bitwarden.com/products/secrets-manager/                        |
-| [1Password](#1password)                                 | https://1password.com                                                  |
-| [Infisical](#infisical)                                 | https://infisical.com/                                                 |
-| [OpenBao](#openbao)                                     | https://openbao.org/                                                   |
+| Provider                                                | More Information                                                                      |
+|---------------------------------------------------------|---------------------------------------------------------------------------------------|
+| [AWS Secrets Manager](#aws-secrets-manager)             | https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html                |
+| [Bitwarden Secrets Manager](#bitwarden-secrets-manager) | https://bitwarden.com/products/secrets-manager/                                       |
+| [1Password](#1password)                                 | https://1password.com                                                                 |
+| [Infisical](#infisical)                                 | https://infisical.com/                                                                |
+| [OpenBao](#openbao)                                     | https://openbao.org/                                                                  |
+| [Webhook](#webhook)                                     | Fetch secrets from any remote service via HTTP requests with a flexible configuration |
 
 Additional external secret providers may be supported in the future. If you have a specific provider in mind, please open an issue or submit a pull request.
 
@@ -205,6 +206,82 @@ services:
       - source: myapp-example-com.crt
         target: /etc/ssl/certs/example.crt
 ```
+
+## Webhook
+
+To use fetch secrets via the generic webhook provider, you need to set the following environment variables:
+
+| Key                                   | Value                                                                                                                |
+|---------------------------------------|----------------------------------------------------------------------------------------------------------------------|
+| `SECRET_PROVIDER`                     | `webhook`                                                                                                            |
+| `SECRET_PROVIDER_SITE_URL`            | URL [template][Golang Text Template] to query for secrets (required)                                                 |
+| `SECRET_PROVIDER_RESULT_JMES_PATH`    | [JMESPath][] query to run against the webhook response (required)                                                    |
+| `SECRET_PROVIDER_REQUEST_BODY`        | HTTP Body JSON [template][Golang Text Template] to send with requests                                                |
+| `SECRET_PROVIDER_BEARER_TOKEN`        | Bearer token to send with the request in the Authorization header                                                    |
+| `SECRET_PROVIDER_BEARER_TOKEN_FILE`   | Path to the file containing the authentication bearer token                                                          |
+| `SECRET_PROVIDER_BASIC_USERNAME`      | Username for the Basic Auth scheme to send with the request in the *Authorization* header                            |
+| `SECRET_PROVIDER_BASIC_USERNAME_FILE` | Path to the file containing the authentication username                                                              |
+| `SECRET_PROVIDER_BASIC_PASSWORD`      | Password for the Basic Auth scheme to send with the request in the *Authorization* header                            |
+| `SECRET_PROVIDER_BASIC_PASSWORD_FILE` | Path to the file containing the authentication password                                                              |
+
+**Deployment configuration**
+
+Add a mapping/reference between the environment variable you want to set in the docker compose project/stack and the ID of the secret the remote webhook provides.
+
+For example in your `.doco-cd.yml`:
+
+```yaml
+name: myapp
+external_secrets:
+  DB_PASSWORD: this-can-be-included-in-the-request-as-remoteRef
+```
+
+Both the webhook URL and request body will be rendered as [Golang Text Template][], with the following template parameters:
+
+| Key                   | Description                                                                                                                          |
+|-----------------------|--------------------------------------------------------------------------------------------------------------------------------------|
+| `remoteRef`           | The secret ID as specified in the project definition                                                                                 |
+
+If no request body template (`SECRET_PROVIDER_REQUEST_BODY`) has been defined, the webhook service will receive a *HTTP GET* request;
+otherwise a *POST* request is issued with the `Content-Type` header set to `application/json; charset=utf-8`. An `Accept` header with
+the value `application/json` is included in either case.
+
+An example setup for a webhook service providing secrets via HTTP GET requests:
+
+```bash
+SECRET_PROVIDER_SITE_URL="https://secrets.example.com/api/v1/secrets?ref={{ urlquery .remoteRef }}"
+```
+
+Alernatively if the service provides secrets for requests with the secret ID in the URL path:
+
+```bash
+SECRET_PROVIDER_SITE_URL="https://secrets.example.com/api/v1/secrets/{{.remoteRef}}.json"
+```
+
+An example setup for a webhook service providing secrets via HTTP POST requests:
+
+```bash
+SECRET_PROVIDER_SITE_URL="https://secrets.example.com/api/v1/secrets"
+SECRET_PROVIDER_REQUEST_BODY="{\"secret\":\"{{.remoteRef}}\"}"
+```
+
+The response is parsed as *JSON* and the secret value is extracted from the data using a [JMESPath][] query.
+
+Assuming the remote service responds with secret values using the following example, the desired
+secret value can be extracted with the [JMESPath][] query `history[-1].value`:
+
+```json
+{
+  "history": [
+    {"changed": "1970-01-01T00:00:00Z", "value": "ChangeMe!", "comment": "initial password"},
+    {"changed": "1980-01-01T00:00:00Z", "value": "example", "comment": "changed after leak"},
+    {"changed": "1990-01-01T00:00:00Z", "value": "Example123!", "comment": "new and secure"}
+  ]
+}
+```
+
+[JMESPath]: https://jmespath.org/
+[Golang Text Template]: https://pkg.go.dev/text/template
 
 # Using External Secrets in Deployments
 
