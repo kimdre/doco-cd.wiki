@@ -253,7 +253,7 @@ An example setup for a webhook service providing secrets via HTTP GET requests:
 SECRET_PROVIDER_SITE_URL="https://secrets.example.com/api/v1/secrets?ref={{ urlquery .remoteRef }}"
 ```
 
-Alernatively if the service provides secrets for requests with the secret ID in the URL path:
+Alternatively if the service provides secrets for requests with the secret ID in the URL path:
 
 ```bash
 SECRET_PROVIDER_SITE_URL="https://secrets.example.com/api/v1/secrets/{{.remoteRef}}.json"
