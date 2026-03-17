@@ -54,6 +54,14 @@ You can find the Docker image in the [GitHub Container Registry](https://github.
 docker pull ghcr.io/kimdre/doco-cd:latest
 ```
 
+To use a specific version, replace `latest` with the desired release version without the leading `v` (e.g. `0.1.0`):
+
+```sh
+ghcr.io/kimdre/doco-cd:0.1.0
+```
+
+```sh
+
 # Community
 
 - Ask questions on [GitHub Discussions](https://github.com/kimdre/doco-cd/discussions)
