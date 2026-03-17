@@ -60,8 +60,6 @@ To use a specific version, replace `latest` with the desired release version wit
 ghcr.io/kimdre/doco-cd:0.1.0
 ```
 
-```sh
-
 # Community
 
 - Ask questions on [GitHub Discussions](https://github.com/kimdre/doco-cd/discussions)
