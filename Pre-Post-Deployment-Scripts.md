@@ -73,6 +73,8 @@ entrypoint: ["/bin/sh", "-c"]
 command: ["<your-commands-here> && sleep 3"]  # Depending on the complexity of your init commands, you may need to adjust the sleep duration.
 ```
 
+Related issue: [#1115](https://github.com/kimdre/doco-cd/issues/1115)
+
 # Sidecar Containers
 Sidecar containers are additional containers that run alongside your main application containers. They can be used to provide auxiliary services, such as background tasks, metrics collection, or log forwarding.
 
