@@ -16,6 +16,8 @@ Some common use cases for init containers include:
 - Running shell scripts to generate configuration files or perform setup tasks.
 - Preloading data into databases or caches.
 
+We use the `depends_on` option with the `condition: service_completed_successfully` condition to ensure that the main application container waits for the init container to complete successfully before starting. The init container will run its specified commands and exit with a status code of 0 to indicate success, allowing the main application container to start afterward.
+
 ## Example
 
 ```yaml
@@ -58,6 +60,18 @@ services:
   command: /init/initproject.sh
   ```
 - If you need commands from the app container, try to use the same image as your app container. Many app images also come with a shell (sh, ash, bash) 
+
+## Troubleshooting
+
+### container exited (0)
+
+If the deployment fails with an error containing a message like `container <init-container-name> exited (0)`, try to add a short sleep at the end of the init container commands. This is a workaround for a known issue where the init container may exit before the main container starts waiting for it, causing the main container to miss the successful completion of the init container. Adding a short sleep ensures that the init container has time to exit properly before the main container checks its status.
+
+**Example**:
+```yaml
+entrypoint: ["/bin/sh", "-c"]
+command: ["<your-commands-here> && sleep 3"]  # Depending on the complexity of your init commands, you may need to adjust the sleep duration.
+```
 
 # Sidecar Containers
 Sidecar containers are additional containers that run alongside your main application containers. They can be used to provide auxiliary services, such as background tasks, metrics collection, or log forwarding.
