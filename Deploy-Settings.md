@@ -214,6 +214,75 @@ See [Go Regular Expressions](https://pkg.go.dev/regexp/syntax) for more informat
 > Loose expressions can allow references that might not be wanted.
 E.g. `refs/heads/main` (without `^` and `$`) also allows `refs/heads/main-something`
 
+
+## Service Labels
+
+### Avoid service recreation when configs, secrets or bind mounts change
+
+When using docker compose with configs, secrets or bind mounts, changes to these resources will trigger a recreation of the service containers by default.
+To avoid this, you can set the `cd.doco.deployment.recreate.ignore` service label to a YAML list of scopes that should be ignored for recreation.
+
+It's a map of scope → items to ignore; `null` or an empty value tells doco-cd to ignore all items in that scope.
+It accepts one or more of the following scopes: `configs`, `secrets`, `bindMounts`.
+
+1. `configs` and `secrets` items refer to names defined in the top-level `configs` and `secrets` sections.
+2. `bindMounts` items refer to the **target paths** of bind mounts (not the source paths).
+
+#### Example
+
+```yaml
+# Quotes are required to prevent YAML parsing errors due to the colons and brackets in the value
+cd.doco.deployment.recreate.ignore: "{configs: [app, nginx], secrets: [db], bindMounts: [/etc/caddy]}"
+```
+
+Or as a multiline YAML for better readability:
+
+```yaml
+cd.doco.deployment.recreate.ignore: >-
+  {
+    configs: [app, nginx],
+    secrets: [db],
+    bindMounts: [/etc/caddy]
+  }
+```
+
+Add the `cd.doco.deployment.recreate.ignore.signal` label to send a signal to a service when it is ignored. By default, no signal is sent. This requires `cd.doco.deployment.recreate.ignore` to be set.
+
+Both labels must not be empty if they are present.
+
+```diff
+services:
+  caddy:
+    image: caddy:2.11.2@sha256:1e40b251ca9639ead7b5cd2cedcc8765adfbabb99450fe23f130eefabf50f4bc
+    container_name: caddy
+    restart: always
+    user: "1000:1000"
+    environment: {}
+    labels:
++      cd.doco.deployment.recreate.ignore: "{bindMounts: [/etc/caddy]}"
++      cd.doco.deployment.recreate.ignore.signal: "SIGHUP"
+    ports:
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - "./conf:/etc/caddy"
+      - "/data/certs:/certs:ro"
+    command:
+      [
+        "caddy",
+        "run",
+        "--watch",
+        "--config",
+        "/etc/caddy/Caddyfile",
+        "--adapter",
+        "caddyfile",
+      ]
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+```
+
 # Multiple service deployments
 
 Multiple service deployments can be configured in a single deployment config file by specifying multiple YAML documents (separated by `---`).
