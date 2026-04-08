@@ -239,10 +239,10 @@ external_secrets:
 
 Both the webhook URL and request body will be rendered as [Golang Text Template][], with the following template parameters:
 
-| Key                   | Description                                                                                                                          |
-|-----------------------|--------------------------------------------------------------------------------------------------------------------------------------|
-| `remoteRef`           | The secret ID as specified in the project definition                                                                                 |
-| `bearerToken`         | The bearer token from the `SECRET_PROVIDER_BEARER_TOKEN` or `SECRET_PROVIDER_BEARER_TOKEN_FILE` configuration (empty string if not set) |
+| Key           | Description                                                                                                                             |
+|---------------|-----------------------------------------------------------------------------------------------------------------------------------------|
+| `remoteRef`   | The secret ID as specified in the project definition                                                                                    |
+| `bearerToken` | The bearer token from the `SECRET_PROVIDER_BEARER_TOKEN` or `SECRET_PROVIDER_BEARER_TOKEN_FILE` configuration (empty string if not set) |
 
 If no request body template (`SECRET_PROVIDER_REQUEST_BODY`) has been defined, the webhook service will receive a *HTTP GET* request;
 otherwise a *POST* request is issued with the `Content-Type` header set to `application/json; charset=utf-8`. An `Accept` header with
