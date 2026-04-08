@@ -242,6 +242,7 @@ Both the webhook URL and request body will be rendered as [Golang Text Template]
 | Key                   | Description                                                                                                                          |
 |-----------------------|--------------------------------------------------------------------------------------------------------------------------------------|
 | `remoteRef`           | The secret ID as specified in the project definition                                                                                 |
+| `bearerToken`         | The bearer token from the `SECRET_PROVIDER_BEARER_TOKEN` or `SECRET_PROVIDER_BEARER_TOKEN_FILE` configuration (empty string if not set) |
 
 If no request body template (`SECRET_PROVIDER_REQUEST_BODY`) has been defined, the webhook service will receive a *HTTP GET* request;
 otherwise a *POST* request is issued with the `Content-Type` header set to `application/json; charset=utf-8`. An `Accept` header with
@@ -265,6 +266,20 @@ An example setup for a webhook service providing secrets via HTTP POST requests:
 SECRET_PROVIDER_SITE_URL="https://secrets.example.com/api/v1/secrets"
 SECRET_PROVIDER_REQUEST_BODY="{\"secret\":\"{{.remoteRef}}\"}"
 ```
+
+#### Bearer Token in Request Body
+
+Some APIs require the bearer token to be included in the request body instead of in the `Authorization` header.
+In such cases, you can use the `bearerToken` template parameter to include the token value in the request body:
+
+```bash
+SECRET_PROVIDER_SITE_URL="https://api.akeyless.io/v2/get-secret-value"
+SECRET_PROVIDER_BEARER_TOKEN="your-token-here"
+SECRET_PROVIDER_REQUEST_BODY="{\"secret_name\":\"{{.remoteRef}}\",\"auth_method_access_token\":\"{{.bearerToken}}\"}"
+SECRET_PROVIDER_RESULT_JMES_PATH="value"
+```
+
+This allows you to securely pass the authentication token directly in the request payload to the secret provider service.
 
 The response is parsed as *JSON* and the secret value is extracted from the data using a [JMESPath][] query.
 
