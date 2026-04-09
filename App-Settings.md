@@ -56,7 +56,9 @@ See the [Notifications](Notifications) wiki page for more information on how to 
 
 # Encrypting sensitive data
 
-Doco-CD supports the encryption of sensitive data in your deployment files with [SOPS](https://getsops.io/).
+Doco-CD supports the encryption of sensitive data in your doco-cd app config and deployment files with [SOPS](https://getsops.io/).
+To pass encrypted values for the doco-cd app configuration settings, use encrypted text files together with `*_FILE` environment variables 
+(e.g. `GIT_ACCESS_TOKEN_FILE`) and provide the path to the encrypted file inside the container.
 
 See the [Encryption](Encryption) wiki page for more information on how to use SOPS with Doco-CD.
 
