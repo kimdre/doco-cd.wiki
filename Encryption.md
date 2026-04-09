@@ -1,4 +1,4 @@
-Doco-CD supports the encryption of sensitive data in your deployment files with [SOPS](https://getsops.io/).
+Doco-CD supports the encryption of sensitive data in your doco-cd app config and deployment files with [SOPS](https://getsops.io/).
 
 # Supported file formats
 
@@ -65,6 +65,34 @@ services:
 secrets:
   sops_age_key:
     file: sops_age_key.txt
+```
+
+## App configuration with SOPS-encrypted values
+
+To use encrypted values in the doco-cd app configuration, store secrets in encrypted text files and reference them with
+`*_FILE` environment variables (for example, `GIT_ACCESS_TOKEN_FILE`).
+Each variable should point to the encrypted file path inside the container.
+
+For example, to use an encrypted Git access token, create a text file with the token and encrypt it with SOPS:
+```bash
+printf "my-git-access-token" > git-access-token.txt
+sops encrypt --age age1g3lcl... git-access-token.txt > git-access-token.enc.txt
+```
+
+Then set the `GIT_ACCESS_TOKEN_FILE` environment variable in your `docker-compose.yml` file to the encrypted file path:
+
+```yaml
+# docker-compose.yml
+services:
+  app:
+    environment:
+      GIT_ACCESS_TOKEN_FILE: /path/to/git-access-token
+    secrets:
+      - git_access_token
+ 
+secrets:
+  git_access_token:
+    file: git-access-token.enc.txt
 ```
 
 ## Deployment with a SOPS-encrypted file
