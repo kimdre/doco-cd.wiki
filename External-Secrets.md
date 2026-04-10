@@ -267,20 +267,6 @@ SECRET_PROVIDER_SITE_URL="https://secrets.example.com/api/v1/secrets"
 SECRET_PROVIDER_REQUEST_BODY="{\"secret\":\"{{.remoteRef}}\"}"
 ```
 
-#### Bearer Token in Request Body
-
-Some APIs require the bearer token to be included in the request body instead of in the `Authorization` header.
-In such cases, you can use the `bearerToken` template parameter to include the token value in the request body:
-
-```bash
-SECRET_PROVIDER_SITE_URL="https://api.akeyless.io/v2/get-secret-value"
-SECRET_PROVIDER_BEARER_TOKEN="your-token-here"
-SECRET_PROVIDER_REQUEST_BODY="{\"secret_name\":\"{{.remoteRef}}\",\"auth_method_access_token\":\"{{.bearerToken}}\"}"
-SECRET_PROVIDER_RESULT_JMES_PATH="value"
-```
-
-This allows you to securely pass the authentication token directly in the request payload to the secret provider service.
-
 The response is parsed as *JSON* and the secret value is extracted from the data using a [JMESPath][] query.
 
 Assuming the remote service responds with secret values using the following example, the desired
@@ -295,6 +281,21 @@ secret value can be extracted with the [JMESPath][] query `history[-1].value`:
   ]
 }
 ```
+
+#### Bearer Token in Request Body
+
+Some APIs require the bearer token to be included in the request body instead of in the `Authorization` header.
+In such cases, you can use the `bearerToken` template parameter to include the token value in the request body:
+
+```bash
+SECRET_PROVIDER_SITE_URL="https://api.akeyless.io/v2/get-secret-value"
+SECRET_PROVIDER_BEARER_TOKEN="your-token-here"
+SECRET_PROVIDER_REQUEST_BODY="{\"secret_name\":\"{{.remoteRef}}\",\"auth_method_access_token\":\"{{.bearerToken}}\"}"
+SECRET_PROVIDER_RESULT_JMES_PATH="value"
+```
+
+This allows you to securely pass the authentication token directly in the request payload to the secret provider service.
+
 
 [JMESPath]: https://jmespath.org/
 [Golang Text Template]: https://pkg.go.dev/text/template
