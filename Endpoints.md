@@ -99,6 +99,22 @@ curl --request POST \
 ]'
 ```
 
+### Application
+
+| Endpoint             | Method | Description                                                              | Query Parameters |
+|----------------------|--------|--------------------------------------------------------------------------|------------------|
+| `/v1/api/app/update` | POST   | Trigger an asynchronous self-update check for the running doco-cd container. Requires `SELF_UPDATE_ENABLED=true`. |                  |
+
+The endpoint returns `202 Accepted` when the update check starts. If an update check is already running, the endpoint returns `409 Conflict`.
+
+#### Example Request
+
+```sh
+curl --request POST \
+  --url 'https://cd.example.com/v1/api/app/update' \
+  --header 'x-api-key: your-api-key'
+```
+
 ### Compose Projects
 
 | Endpoint                                | Method | Description                               | Query Parameters                                                                                                                                                                           |
