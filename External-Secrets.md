@@ -118,6 +118,130 @@ external_secrets:
   DB_PASSWORD: "op://vault/item/field"
 ```
 
+## Bitwarden Vault / Vaultwarden
+
+You can use the [webhook provider](#webhook) together with a Bitwarden Vault sidecar container that exposes Bitwarden items over HTTP.
+This setup also works with Vaultwarden, as long as the sidecar container is able to talk to your Vaultwarden instance.
+I recommend using [`ghcr.io/kimdre/bitwarden-rest-api-server`](https://github.com/kimdre/bitwarden-rest-api-server).
+
+The basic idea is:
+- run the Bitwarden sidecar next to Doco-CD
+- point `SECRET_PROVIDER_WEBHOOK_STORES_FILE` to a webhook store definition file
+- reference Bitwarden items from `.doco-cd.yml` via `store_ref` and `remote_ref`
+
+> [!NOTE]  
+> The compose example below is not meant to replace your full Doco-CD compose file.
+Instead, treat it as the additional services, environment variables, volumes, and dependencies you need to add to your existing basic Doco-CD compose setup.
+>
+> You can for example do this by creating a separate `bitwarden-vault.compose.yml` file and then use it together with your main compose file during deployment:
+>
+> ```bash
+> docker compose -f docker-compose.yml -f bitwarden-vault.compose.yml up -d
+> ```
+
+#### Example compose setup
+
+```yaml
+services:
+  bitwarden-api:
+    image: ghcr.io/kimdre/bitwarden-rest-api-server:latest
+    environment:
+      # Set these environment variables or use a .env file, see the image docs for more configuration options
+      # Refer to the image documentation for the configuration options: https://github.com/kimdre/bitwarden-rest-api-server#getting-started
+      - BW_HOST=${BW_HOST:-https://vault.bitwarden.com}
+      - BW_CLIENTID=${BW_CLIENTID:?error}
+      - BW_CLIENTSECRET=${BW_CLIENTSECRET:?error}
+      - BW_PASSWORD=${BW_PASSWORD:?error}
+    expose:
+      - "8087"
+    restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop:
+      - ALL
+    volumes:
+      - bw-data:/data
+
+  app:
+    environment:
+      SECRET_PROVIDER: webhook
+      SECRET_PROVIDER_WEBHOOK_STORES_FILE: /secret-store.yml
+    volumes:
+      - ./secret-store.yml:/secret-store.yml:ro
+    depends_on:
+      bitwarden-api:
+        condition: service_healthy
+
+volumes:
+  bw-data:
+```
+
+Refer to the image documentation for the configuration: https://github.com/kimdre/bitwarden-rest-api-server
+
+#### Example webhook store file for Bitwarden Vault
+
+```yaml
+stores:
+  bitwarden-login:
+    version: v1
+    url: "http://bitwarden-api:8087/object/item/{{ .remote_ref.key }}"
+    method: GET
+    headers:
+      Content-Type: application/json
+    json_path: "data.login.{{ .remote_ref.property }}"
+
+  bitwarden-fields:
+    version: v1
+    url: "http://bitwarden-api:8087/object/item/{{ .remote_ref.key }}"
+    method: GET
+    json_path: "data.fields[?name=='{{ .remote_ref.property }}'].value"
+```
+
+In this example:
+- `bitwarden-login` fetches built-in login fields such as `username` and `password`
+- `bitwarden-fields` fetches custom fields by name
+
+#### Minimal `.doco-cd.yml` example
+
+```yaml
+name: myapp
+external_secrets:
+  DB_PASSWORD:
+    store_ref: bitwarden-login
+    remote_ref:
+      key: 12345678-aaaa-bbbb-cccc-123456789abc
+      property: password
+```
+
+#### Extended `.doco-cd.yml` example
+
+```yaml
+name: myapp
+external_secrets:
+  DB_USERNAME:
+    store_ref: bitwarden-login
+    remote_ref:
+      key: 12345678-aaaa-bbbb-cccc-123456789abc
+      property: username
+
+  DB_PASSWORD:
+    store_ref: bitwarden-login
+    remote_ref:
+      key: 12345678-aaaa-bbbb-cccc-123456789abc
+      property: password
+
+  API_KEY:
+    store_ref: bitwarden-fields
+    remote_ref:
+      key: dddddddd-1111-2222-3333-eeeeeeeeeeee
+      property: api_key
+```
+
+With this setup, Doco-CD resolves the secret value by:
+1. rendering the configured store templates using `remote_ref`
+2. calling the Bitwarden sidecar over HTTP
+3. extracting the value from the JSON response with `json_path`
+
 ## Infisical
 
 To use Infisical, you need to set the following environment variables:
