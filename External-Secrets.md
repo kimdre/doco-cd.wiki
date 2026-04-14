@@ -214,15 +214,15 @@ Each secret reference in `.doco-cd.yml` points to one store via `storeRef` and p
 
 To use it, set the following environment variables:
 
-| Key                                   | Value                                                                                         |
-|---------------------------------------|-----------------------------------------------------------------------------------------------|
-| `SECRET_PROVIDER`                     | `webhook`                                                                                     |
-| `SECRET_PROVIDER_WEBHOOK_STORES`      | YAML content defining webhook stores (mutually exclusive with `..._FILE`)                    |
-| `SECRET_PROVIDER_WEBHOOK_STORES_FILE` | Path to a YAML file containing the store definitions (mutually exclusive with `...STORES`)   |
-| `SECRET_PROVIDER_AUTH_USERNAME`       | Optional auth value exposed in templates as `{{ .auth.username }}`                           |
-| `SECRET_PROVIDER_AUTH_PASSWORD`       | Optional auth value exposed in templates as `{{ .auth.password }}`                           |
-| `SECRET_PROVIDER_AUTH_TOKEN`          | Optional auth value exposed in templates as `{{ .auth.token }}`                              |
-| `SECRET_PROVIDER_AUTH_APIKEY`         | Optional auth value exposed in templates as `{{ .auth.apiKey }}`                             |
+| Key                                   | Value                                                                                      |
+|---------------------------------------|--------------------------------------------------------------------------------------------|
+| `SECRET_PROVIDER`                     | `webhook`                                                                                  |
+| `SECRET_PROVIDER_WEBHOOK_STORES`      | YAML content defining webhook stores (mutually exclusive with `..._FILE`)                  |
+| `SECRET_PROVIDER_WEBHOOK_STORES_FILE` | Path to a YAML file containing the store definitions (mutually exclusive with `...STORES`) |
+| `SECRET_PROVIDER_AUTH_USERNAME`       | Optional auth value exposed in templates as `{{ .auth.username }}`                         |
+| `SECRET_PROVIDER_AUTH_PASSWORD`       | Optional auth value exposed in templates as `{{ .auth.password }}`                         |
+| `SECRET_PROVIDER_AUTH_TOKEN`          | Optional auth value exposed in templates as `{{ .auth.token }}`                            |
+| `SECRET_PROVIDER_AUTH_APIKEY`         | Optional auth value exposed in templates as `{{ .auth.apiKey }}`                           |
 
 ### Store File Format
 
@@ -297,9 +297,9 @@ external_secrets:
 
 All store templates (`url`, `headers`, `body`, `jsonPath`) can use:
 
-| Key         | Description |
-|-------------|-------------|
-| `remoteRef` | The object provided for that secret in `.doco-cd.yml` |
+| Key         | Description                                                 |
+|-------------|-------------------------------------------------------------|
+| `remoteRef` | The object provided for that secret in `.doco-cd.yml`       |
 | `auth`      | Provider auth values from `SECRET_PROVIDER_AUTH_*` env vars |
 
 Examples:
