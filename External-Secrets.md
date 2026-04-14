@@ -134,7 +134,7 @@ Doco-CD uses the [webhook provider](#webhook) together with a lightweight Bitwar
 The integration follows this workflow:
 
 1. **Sidecar Service**: Run the [`ghcr.io/kimdre/bitwarden-rest-api-server`](https://github.com/kimdre/bitwarden-rest-api-server) container alongside Doco-CD
-2. **Store Configuration**: Define webhook stores in a YAML file (`SECRET_PROVIDER_WEBHOOK_STORES_FILE`) that specify how to query items from the [Bitwarden Vault Management API](https://bitwarden.com/help/vault-management-api/)
+2. **Store Configuration**: Define webhook [secret stores](#secret-store) in a YAML file (`SECRET_PROVIDER_WEBHOOK_STORES_FILE`) that specify how to query items from the [Bitwarden Vault Management API](https://bitwarden.com/help/vault-management-api/)
 3. **Secret References**: In your `.doco-cd.yml`, reference vault items using `store_ref` and `remote_ref` to retrieve specific secrets
 
 ### Prerequisites
@@ -417,7 +417,7 @@ services:
 
 ## Webhook
 
-The webhook provider now uses **global secret stores** defined in YAML.
+The webhook provider uses global [secret stores](#secret-store) defined in YAML.
 Each secret reference in `.doco-cd.yml` points to one store via `store_ref` and passes input values via `remote_ref`.
 
 To use it, set the following environment variables:
@@ -430,9 +430,11 @@ To use it, set the following environment variables:
 | `SECRET_PROVIDER_AUTH_USERNAME`       | Optional auth value exposed in templates as `{{ .auth.username }}`                         |
 | `SECRET_PROVIDER_AUTH_PASSWORD`       | Optional auth value exposed in templates as `{{ .auth.password }}`                         |
 | `SECRET_PROVIDER_AUTH_TOKEN`          | Optional auth value exposed in templates as `{{ .auth.token }}`                            |
-| `SECRET_PROVIDER_AUTH_APIKEY`         | Optional auth value exposed in templates as `{{ .auth.api_key }}`                           |
+| `SECRET_PROVIDER_AUTH_APIKEY`         | Optional auth value exposed in templates as `{{ .auth.api_key }}`                          |
 
-### Store File Format
+### Secret Store
+
+#### Format
 
 A store must define:
 - `name`
@@ -447,7 +449,7 @@ And can optionally define:
 
 `json_path` expressions use [JMESPath](https://jmespath.org/) syntax (for example `data.login.password` and `data.fields[?name=='password'].value`).
 
-#### Example: map/list schema (`stores:`) and multi-document support
+##### Example: map/list schema (`stores:`) and multi-document support
 
 ```yaml
 stores:
@@ -507,10 +509,10 @@ external_secrets:
 
 All store templates (`url`, `headers`, `body`, `json_path`) can use:
 
-| Key         | Description                                                 |
-|-------------|-------------------------------------------------------------|
+| Key          | Description                                                 |
+|--------------|-------------------------------------------------------------|
 | `remote_ref` | The object provided for that secret in `.doco-cd.yml`       |
-| `auth`      | Provider auth values from `SECRET_PROVIDER_AUTH_*` env vars |
+| `auth`       | Provider auth values from `SECRET_PROVIDER_AUTH_*` env vars |
 
 #### Available Template Functions
 
@@ -522,7 +524,7 @@ The following functions are available for use in all template fields:
 | `b64dec`    | Decode base64 input          | `c2VjcmV0MTIz`   | `{{ "c2VjcmV0MTIz" \| b64dec }}`   | `secret123`       |
 | `urlencode` | URL encode input             | `hello world`    | `{{ "hello world" \| urlencode }}` | `hello+world`     |
 | `urldecode` | URL decode input             | `hello+world`    | `{{ "hello+world" \| urldecode }}` | `hello world`     |
-| `json`      | Convert input to JSON string | `map[key:value]` | `{{ .remote_ref.data \| json }}`    | `{"key":"value"}` |
+| `json`      | Convert input to JSON string | `map[key:value]` | `{{ .remote_ref.data \| json }}`   | `{"key":"value"}` |
 | `toUpper`   | Convert input to uppercase   | `hello`          | `{{ "hello" \| toUpper }}`         | `HELLO`           |
 | `toLower`   | Convert input to lowercase   | `HELLO`          | `{{ "HELLO" \| toLower }}`         | `hello`           |
 | `trim`      | Trim whitespace from input   | `  hello  `      | `{{ "  hello  " \| trim }}`        | `hello`           |
