@@ -237,23 +237,25 @@ And can optionally define:
 - `headers`
 - `body`
 
+`json_path` expressions use [JMESPath](https://jmespath.org/) syntax (for example `data.login.password` and `data.fields[?name=='password'].value`).
+
 #### Example: map/list schema (`stores:`) and multi-document support
 
 ```yaml
 stores:
   bitwarden-login:
     version: v1
-    url: "http://bitwarden-cli:8087/object/item/{{ .remote_ref.key }}"
+    url: "http://bitwarden-api:8087/object/item/{{ .remote_ref.key }}"
     method: GET
     headers:
       Content-Type: application/json
-    json_path: "$.data.login.{{ .remote_ref.property }}"
+    json_path: "data.login.{{ .remote_ref.property }}"
 
   bitwarden-fields:
     version: v1
-    url: "http://bitwarden-cli:8087/object/item/{{ .remote_ref.key }}"
+    url: "http://bitwarden-api:8087/object/item/{{ .remote_ref.key }}"
     method: GET
-    json_path: "$.data.fields[?@.name==\"{{ .remote_ref.property }}\"].value"
+    json_path: "data.fields[?name=='{{ .remote_ref.property }}'].value"
 ---
 name: akeyless
 version: v1
@@ -351,10 +353,10 @@ With `remote_ref.api_key=  my-secret-key  `:
 
 **Example 5: Decoded and Trimmed Secret**
 ```yaml
-json_path: "$.secret[?key=='{{ .remote_ref.encoded_id | b64dec | trim }}']"
+json_path: "secret[?key=='{{ .remote_ref.encoded_id | b64dec | trim }}']"
 ```
 With `remote_ref.encoded_id=c2VjcmV0LWtleQ==`:
-- Result: `$.secret[?key=='secret-key']`
+- Result: `secret[?key=='secret-key']`
 
 > [!Important]
 > The provider fails fast when:
