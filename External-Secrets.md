@@ -120,14 +120,22 @@ external_secrets:
 
 ## Bitwarden Vault / Vaultwarden
 
-You can use the [webhook provider](#webhook) together with a Bitwarden Vault sidecar container that exposes Bitwarden items over HTTP.
-This setup also works with Vaultwarden, as long as the sidecar container is able to talk to your Vaultwarden instance.
-I recommend using [`ghcr.io/kimdre/bitwarden-rest-api-server`](https://github.com/kimdre/bitwarden-rest-api-server).
+This section describes how to integrate Doco-CD with Bitwarden Vault or self-hosted Vaultwarden to securely manage and inject secrets during deployments.
 
-The basic idea is:
-- run the Bitwarden sidecar next to Doco-CD
-- point `SECRET_PROVIDER_WEBHOOK_STORES_FILE` to a webhook store definition file
-- reference Bitwarden items from `.doco-cd.yml` via `store_ref` and `remote_ref`
+### How It Works
+
+Doco-CD uses the [webhook provider](#webhook) together with a lightweight Bitwarden REST API sidecar container that exposes your vault items over HTTP. The sidecar securely fetches secrets from Bitwarden/Vaultwarden and makes them available to Doco-CD for injection into your Docker Compose configurations.
+
+> [!TIP]
+> This approach is fully compatible with both cloud-hosted Bitwarden Vault and self-hosted Vaultwarden instances.
+
+### Architecture Overview
+
+The integration follows this workflow:
+
+1. **Sidecar Service**: Run the [`ghcr.io/kimdre/bitwarden-rest-api-server`](https://github.com/kimdre/bitwarden-rest-api-server) container alongside Doco-CD
+2. **Store Configuration**: Define webhook stores in a YAML file (`SECRET_PROVIDER_WEBHOOK_STORES_FILE`) that specify how to query items from the [Bitwarden Vault Management API](https://bitwarden.com/help/vault-management-api/)
+3. **Secret References**: In your `.doco-cd.yml`, reference vault items using `store_ref` and `remote_ref` to retrieve specific secrets
 
 ### Prerequisites
 
@@ -306,35 +314,12 @@ external_secrets:
       key: 12345678-aaaa-bbbb-cccc-123456789abc
       property: password
 
-|   API_KEY:
-|     store_ref: bitwarden-fields
-|     remote_ref:
-|       key: dddddddd-1111-2222-3333-eeeeeeeeeeee
-|       property: api_key
-| ```
-|
-| #### Troubleshooting
-|
-| **Connection refused to sidecar:**
-| - Ensure `bitwarden-api` service is running and healthy: `docker compose ps`
-| - Check that the `app` service depends on `bitwarden-api` with `condition: service_healthy`
-| - Verify the sidecar is listening on port `8087`
-|
-| **Invalid item UUID error:**
-| - Double-check the UUID is correct (use `bw list items` to verify)
-| - Ensure your Bitwarden account has access to the item in the vault
-| - The UUID format should be: `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`
-|
-| **Permission denied when fetching secret:**
-| - Verify your Bitwarden account has access to the item in the vault
-| - Check that the API Key credentials (`BW_CLIENTID`, `BW_CLIENTSECRET`) are correct
-| - Ensure your master password (`BW_PASSWORD`) is correct
-| - For Vaultwarden, ensure `BW_HOST` points to your instance
-|
-| **JSON path extraction fails:**
-| - Verify the `json_path` uses valid [JMESPath](https://jmespath.org/) syntax
-| - Check the sidecar response by manually calling the endpoint: `curl http://bitwarden-api:8087/object/item/ITEM_UUID`
-| - Common issues: using JSONPath (`$.data.field`) instead of JMESPath (`data.field`)
+  API_KEY:
+    store_ref: bitwarden-fields
+    remote_ref:
+      key: dddddddd-1111-2222-3333-eeeeeeeeeeee
+      property: api_key
+```
 
 With this setup, Doco-CD resolves the secret value by:
 1. rendering the configured store templates using `remote_ref`
