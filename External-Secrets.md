@@ -3,14 +3,15 @@ This allows you to keep your secrets out of your version control system and mana
 
 # Supported External Secret Providers
 
-| Provider                                                | More Information                                                                      |
-|---------------------------------------------------------|---------------------------------------------------------------------------------------|
-| [AWS Secrets Manager](#aws-secrets-manager)             | https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html                |
-| [Bitwarden Secrets Manager](#bitwarden-secrets-manager) | https://bitwarden.com/products/secrets-manager/                                       |
-| [1Password](#1password)                                 | https://1password.com                                                                 |
-| [Infisical](#infisical)                                 | https://infisical.com/                                                                |
-| [OpenBao](#openbao)                                     | https://openbao.org/                                                                  |
-| [Webhook](#webhook)                                     | Fetch secrets from any remote service via HTTP requests with a flexible configuration |
+| Provider                                                       | More Information                                                                                |
+|----------------------------------------------------------------|-------------------------------------------------------------------------------------------------|
+| [AWS Secrets Manager](#aws-secrets-manager)                    | https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html                          |
+| [Bitwarden Secrets Manager](#bitwarden-secrets-manager)        | https://bitwarden.com/products/secrets-manager/                                                 |
+| [Bitwarden Vault / Vaultwarden](#bitwarden-vault--vaultwarden) | https://bitwarden.com/help/vault-management-api/ and https://github.com/dani-garcia/vaultwarden |
+| [1Password](#1password)                                        | https://1password.com                                                                           |
+| [Infisical](#infisical)                                        | https://infisical.com/                                                                          |
+| [OpenBao](#openbao)                                            | https://openbao.org/                                                                            |
+| [Webhook](#webhook)                                            | Fetch secrets from any remote service via HTTP requests with a flexible configuration           |
 
 Additional external secret providers may be supported in the future. If you have a specific provider in mind, please open an issue or submit a pull request.
 
