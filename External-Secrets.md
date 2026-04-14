@@ -129,9 +129,15 @@ The basic idea is:
 - point `SECRET_PROVIDER_WEBHOOK_STORES_FILE` to a webhook store definition file
 - reference Bitwarden items from `.doco-cd.yml` via `store_ref` and `remote_ref`
 
+### Prerequisites
+
+- A Bitwarden Vault account or self-hosted Vaultwarden instance
+- Personal API Key (OAuth2 credentials) from your Bitwarden account or organization (see [Bitwarden Personal API Key](https://bitwarden.com/help/personal-api-key/))
+- Access to your Bitwarden item UUIDs (see [Finding Item UUIDs](#finding-item-uuids) below)
+
 > [!NOTE]  
 > The compose example below is not meant to replace your full Doco-CD compose file.
-Instead, treat it as the additional services, environment variables, volumes, and dependencies you need to add to your existing basic Doco-CD compose setup.
+> Instead, treat it as the additional services, environment variables, volumes, and dependencies you need to add to your existing basic Doco-CD compose setup.
 >
 > You can for example do this by creating a separate `bitwarden-vault.compose.yml` file and then use it together with your main compose file during deployment:
 >
@@ -139,30 +145,13 @@ Instead, treat it as the additional services, environment variables, volumes, an
 > docker compose -f docker-compose.yml -f bitwarden-vault.compose.yml up -d
 > ```
 
+### Setup Steps
+
 #### Example compose setup
 
 ```yaml
 services:
-  bitwarden-api:
-    image: ghcr.io/kimdre/bitwarden-rest-api-server:latest
-    environment:
-      # Set these environment variables or use a .env file, see the image docs for more configuration options
-      # Refer to the image documentation for the configuration options: https://github.com/kimdre/bitwarden-rest-api-server#getting-started
-      - BW_HOST=${BW_HOST:-https://vault.bitwarden.com}
-      - BW_CLIENTID=${BW_CLIENTID:?error}
-      - BW_CLIENTSECRET=${BW_CLIENTSECRET:?error}
-      - BW_PASSWORD=${BW_PASSWORD:?error}
-    expose:
-      - "8087"
-    restart: unless-stopped
-    init: true
-    read_only: true
-    cap_drop:
-      - ALL
-    volumes:
-      - bw-data:/data
-
-  app:
+  app: # doco-cd
     environment:
       SECRET_PROVIDER: webhook
       SECRET_PROVIDER_WEBHOOK_STORES_FILE: /secret-store.yml
@@ -171,12 +160,99 @@ services:
     depends_on:
       bitwarden-api:
         condition: service_healthy
+  
+  bitwarden-api: # sidecar that provides the Bitwarden Vault Management API
+    image: ghcr.io/kimdre/bitwarden-rest-api-server:latest
+    environment:
+      # Set these environment variables or use a .env file, see the image docs for more configuration options
+      # Refer to the image documentation for the configuration options: https://github.com/kimdre/bitwarden-rest-api-server#getting-started
+      - BW_HOST=${BW_HOST:-https://vault.bitwarden.com}
+      - BW_CLIENTID=${BW_CLIENTID:?error}
+      - BW_CLIENTSECRET=${BW_CLIENTSECRET:?error}
+      - BW_PASSWORD=${BW_PASSWORD:?error}
+    expose: # this makes the port only available inside the doco-cd compose project instead of on the entire host
+      - "8087"
+    restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop:
+      - ALL
+    volumes:
+      - bw-data:/data
+    depends_on:
+      set_permissions:
+        condition: "service_completed_successfully"
+        
+  set_permissions: # required for correct bitwarden-api volume permissions 
+    image: busybox:latest
+    command: sh -c "chown -R 65532:65532 /data"
+    volumes:
+      - bw-data:/data
+    restart: "no"
 
 volumes:
   bw-data:
 ```
 
-Refer to the image documentation for the configuration: https://github.com/kimdre/bitwarden-rest-api-server
+**Environment variables:**
+
+> [!Note]
+> For all configuration options, refer to the image documentation at https://github.com/kimdre/bitwarden-rest-api-server#getting-started.
+
+- `BW_HOST` (optional) - Bitwarden or Vaultwarden API host. Defaults to `https://vault.bitwarden.com`.  
+  For Vaultwarden, use your self-hosted instance URL (e.g., `https://vault.example.com`)
+- `BW_CLIENTID` (required) - Client ID from your personal API Key credentials
+- `BW_CLIENTSECRET` (required) - Client Secret from your personal API Key credentials
+- `BW_PASSWORD` (required) - Master password for your Bitwarden account
+
+Store these values in a `.env` file or set them inside the compose file.
+
+For detailed information on setting up your personal API Key, see: https://bitwarden.com/help/personal-api-key/
+
+#### Finding Item UUIDs
+
+To reference secrets from Bitwarden in your `.doco-cd.yml`, you need the UUID of the Bitwarden item (vault entry).
+
+**Using Bitwarden CLI:**
+
+```bash
+# Login to Bitwarden (if not already logged in)
+bw login your-email@example.com
+
+# List all items in your vault
+bw list items
+
+# The output will show each item with its id (UUID)
+```
+
+Example CLI output:
+
+```json
+[
+  {
+    "object": "item",
+    "id": "12345678-aaaa-bbbb-cccc-123456789abc",
+    "name": "Database Credentials",
+    "login": {
+      "username": "dbuser",
+      "password": "mysecretpassword"
+    },
+    "fields": [
+      {
+        "type": 0,
+        "name": "api_key",
+        "value": "sk-1234567890"
+      }
+    ]
+  }
+]
+```
+
+**Using Bitwarden Web Vault:**
+
+1. Open your Bitwarden vault at https://vault.bitwarden.com (or your Vaultwarden URL)
+2. Click on an item to view its details
+3. The UUID can be found in the URL (`itemId=<UUID>`)
 
 #### Example webhook store file for Bitwarden Vault
 
@@ -230,12 +306,35 @@ external_secrets:
       key: 12345678-aaaa-bbbb-cccc-123456789abc
       property: password
 
-  API_KEY:
-    store_ref: bitwarden-fields
-    remote_ref:
-      key: dddddddd-1111-2222-3333-eeeeeeeeeeee
-      property: api_key
-```
+|   API_KEY:
+|     store_ref: bitwarden-fields
+|     remote_ref:
+|       key: dddddddd-1111-2222-3333-eeeeeeeeeeee
+|       property: api_key
+| ```
+|
+| #### Troubleshooting
+|
+| **Connection refused to sidecar:**
+| - Ensure `bitwarden-api` service is running and healthy: `docker compose ps`
+| - Check that the `app` service depends on `bitwarden-api` with `condition: service_healthy`
+| - Verify the sidecar is listening on port `8087`
+|
+| **Invalid item UUID error:**
+| - Double-check the UUID is correct (use `bw list items` to verify)
+| - Ensure your Bitwarden account has access to the item in the vault
+| - The UUID format should be: `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`
+|
+| **Permission denied when fetching secret:**
+| - Verify your Bitwarden account has access to the item in the vault
+| - Check that the API Key credentials (`BW_CLIENTID`, `BW_CLIENTSECRET`) are correct
+| - Ensure your master password (`BW_PASSWORD`) is correct
+| - For Vaultwarden, ensure `BW_HOST` points to your instance
+|
+| **JSON path extraction fails:**
+| - Verify the `json_path` uses valid [JMESPath](https://jmespath.org/) syntax
+| - Check the sidecar response by manually calling the endpoint: `curl http://bitwarden-api:8087/object/item/ITEM_UUID`
+| - Common issues: using JSONPath (`$.data.field`) instead of JMESPath (`data.field`)
 
 With this setup, Doco-CD resolves the secret value by:
 1. rendering the configured store templates using `remote_ref`
