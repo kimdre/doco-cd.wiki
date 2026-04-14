@@ -302,11 +302,59 @@ All store templates (`url`, `headers`, `body`, `jsonPath`) can use:
 | `remoteRef` | The object provided for that secret in `.doco-cd.yml`       |
 | `auth`      | Provider auth values from `SECRET_PROVIDER_AUTH_*` env vars |
 
-Examples:
-- `{{ .remoteRef.key }}`
-- `{{ .remoteRef.property }}`
-- `{{ .auth.token }}`
-- `{{ print .auth.username ":" .auth.password | b64enc }}`
+#### Available Template Functions
+
+The following functions are available for use in all template fields:
+
+| Function    | Description                  | Input            | Template                           | Result            |
+|-------------|------------------------------|------------------|------------------------------------|-------------------|
+| `b64enc`    | Encode input to base64       | `secret123`      | `{{ "secret123" \| b64enc }}`      | `c2VjcmV0MTIz`    |
+| `b64dec`    | Decode base64 input          | `c2VjcmV0MTIz`   | `{{ "c2VjcmV0MTIz" \| b64dec }}`   | `secret123`       |
+| `urlencode` | URL encode input             | `hello world`    | `{{ "hello world" \| urlencode }}` | `hello+world`     |
+| `urldecode` | URL decode input             | `hello+world`    | `{{ "hello+world" \| urldecode }}` | `hello world`     |
+| `json`      | Convert input to JSON string | `map[key:value]` | `{{ .remoteRef.data \| json }}`    | `{"key":"value"}` |
+| `toUpper`   | Convert input to uppercase   | `hello`          | `{{ "hello" \| toUpper }}`         | `HELLO`           |
+| `toLower`   | Convert input to lowercase   | `HELLO`          | `{{ "HELLO" \| toLower }}`         | `hello`           |
+| `trim`      | Trim whitespace from input   | `  hello  `      | `{{ "  hello  " \| trim }}`        | `hello`           |
+
+#### Real-World Examples
+
+**Example 1: Basic Authentication Header**
+```yaml
+headers:
+  Authorization: "Basic {{ print .auth.username \":\" .auth.password | b64enc }}"
+```
+With `auth.username=admin` and `auth.password=secret123`:
+- Result: `Authorization: Basic YWRtaW46c2VjcmV0MTIz`
+
+**Example 2: URL-encoded Query Parameter**
+```yaml
+url: "https://api.example.com/search?q={{ .remoteRef.query | urlencode }}"
+```
+With `remoteRef.query=hello world`:
+- Result: `https://api.example.com/search?q=hello+world`
+
+**Example 3: JSON Request Body**
+```yaml
+body: '{"filters":{{ .remoteRef.filters | json }}}'
+```
+With `remoteRef.filters=map[status:active type:user]`:
+- Result: `{"filters":{"status":"active","type":"user"}}`
+
+**Example 4: Trimmed and Uppercase API Key Header**
+```yaml
+headers:
+  X-API-Key: "{{ .remoteRef.apiKey | trim | toUpper }}"
+```
+With `remoteRef.apiKey=  my-secret-key  `:
+- Result: `X-API-Key: MY-SECRET-KEY`
+
+**Example 5: Decoded and Trimmed Secret**
+```yaml
+jsonPath: "$.secret[?key=='{{ .remoteRef.encodedId | b64dec | trim }}']"
+```
+With `remoteRef.encodedId=c2VjcmV0LWtleQ==`:
+- Result: `$.secret[?key=='secret-key']`
 
 > [!Important]
 > The provider fails fast when:
