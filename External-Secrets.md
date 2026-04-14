@@ -209,96 +209,110 @@ services:
 
 ## Webhook
 
-To fetch secrets via the generic webhook provider, you need to set the following environment variables:
+The webhook provider now uses **global secret stores** defined in YAML.
+Each secret reference in `.doco-cd.yml` points to one store via `storeRef` and passes input values via `remoteRef`.
 
-| Key                                   | Value                                                                                                                |
-|---------------------------------------|----------------------------------------------------------------------------------------------------------------------|
-| `SECRET_PROVIDER`                     | `webhook`                                                                                                            |
-| `SECRET_PROVIDER_SITE_URL`            | URL [template][Golang Text Template] to query for secrets (required)                                                 |
-| `SECRET_PROVIDER_RESULT_JMES_PATH`    | [JMESPath][] query to run against the webhook response (required)                                                    |
-| `SECRET_PROVIDER_REQUEST_BODY`        | HTTP Body JSON [template][Golang Text Template] to send with requests                                                |
-| `SECRET_PROVIDER_CUSTOM_HEADERS`      | JSON-encoded map of custom HTTP headers to include in requests (e.g. `{"X-Api-Key":"secret","Accept":"text/plain"}`) |
-| `SECRET_PROVIDER_BEARER_TOKEN`        | Bearer token to send with the request in the Authorization header                                                    |
-| `SECRET_PROVIDER_BEARER_TOKEN_FILE`   | Path to the file containing the authentication bearer token                                                          |
-| `SECRET_PROVIDER_BASIC_USERNAME`      | Username for the Basic Auth scheme to send with the request in the *Authorization* header                            |
-| `SECRET_PROVIDER_BASIC_USERNAME_FILE` | Path to the file containing the authentication username                                                              |
-| `SECRET_PROVIDER_BASIC_PASSWORD`      | Password for the Basic Auth scheme to send with the request in the *Authorization* header                            |
-| `SECRET_PROVIDER_BASIC_PASSWORD_FILE` | Path to the file containing the authentication password                                                              |
+To use it, set the following environment variables:
 
-**Deployment configuration**
+| Key                                   | Value                                                                                         |
+|---------------------------------------|-----------------------------------------------------------------------------------------------|
+| `SECRET_PROVIDER`                     | `webhook`                                                                                     |
+| `SECRET_PROVIDER_WEBHOOK_STORES`      | YAML content defining webhook stores (mutually exclusive with `..._FILE`)                    |
+| `SECRET_PROVIDER_WEBHOOK_STORES_FILE` | Path to a YAML file containing the store definitions (mutually exclusive with `...STORES`)   |
+| `SECRET_PROVIDER_AUTH_USERNAME`       | Optional auth value exposed in templates as `{{ .auth.username }}`                           |
+| `SECRET_PROVIDER_AUTH_PASSWORD`       | Optional auth value exposed in templates as `{{ .auth.password }}`                           |
+| `SECRET_PROVIDER_AUTH_TOKEN`          | Optional auth value exposed in templates as `{{ .auth.token }}`                              |
+| `SECRET_PROVIDER_AUTH_APIKEY`         | Optional auth value exposed in templates as `{{ .auth.apiKey }}`                             |
 
-Add a mapping/reference between the environment variable you want to set in the docker compose project/stack and the ID of the secret the remote webhook provides.
+### Store File Format
 
-For example in your `.doco-cd.yml`:
+A store must define:
+- `name`
+- `version` (currently `v1`)
+- `url`
+- `jsonPath`
+
+And can optionally define:
+- `method` (defaults to `GET`)
+- `headers`
+- `body`
+
+#### Example: map/list schema (`stores:`) and multi-document support
+
+```yaml
+stores:
+  bitwarden-login:
+    version: v1
+    url: "http://bitwarden-cli:8087/object/item/{{ .remoteRef.key }}"
+    method: GET
+    headers:
+      Content-Type: application/json
+    jsonPath: "$.data.login.{{ .remoteRef.property }}"
+
+  bitwarden-fields:
+    version: v1
+    url: "http://bitwarden-cli:8087/object/item/{{ .remoteRef.key }}"
+    method: GET
+    jsonPath: "$.data.fields[?@.name==\"{{ .remoteRef.property }}\"].value"
+---
+name: akeyless
+version: v1
+url: "https://api.akeyless.io/v2/get-secret-value"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: "Basic {{ print .auth.username \":\" .auth.password | b64enc }}"
+body: '{"secret_name":"{{ .remoteRef.key }}","auth_method_access_token":"{{ .auth.token }}"}'
+jsonPath: "value"
+```
+
+### Deployment Configuration
+
+For webhook, `external_secrets` entries must use object references.
+Legacy string refs (e.g. `DB_PASSWORD: some-id`) are rejected with a clear error.
 
 ```yaml
 name: myapp
 external_secrets:
-  DB_PASSWORD: this-can-be-included-in-the-request-as-remoteRef
+  DB_USERNAME:
+    storeRef: bitwarden-login
+    remoteRef:
+      key: 12345678-aaaa-bbbb-cccc-123456789abc
+      property: username
+
+  DB_PASSWORD:
+    storeRef: bitwarden-login
+    remoteRef:
+      key: 12345678-aaaa-bbbb-cccc-123456789abc
+      property: password
+
+  API_KEY:
+    storeRef: bitwarden-fields
+    remoteRef:
+      key: dddddddd-1111-2222-3333-eeeeeeeeeeee
+      property: api_key
 ```
 
-Both the webhook URL and request body will be rendered as [Golang Text Template][], with the following template parameters:
+### Template Parameters
 
-| Key           | Description                                                                                                                             |
-|---------------|-----------------------------------------------------------------------------------------------------------------------------------------|
-| `remoteRef`   | The secret ID as specified in the project definition                                                                                    |
-| `bearerToken` | The bearer token from the `SECRET_PROVIDER_BEARER_TOKEN` or `SECRET_PROVIDER_BEARER_TOKEN_FILE` configuration (empty string if not set) |
+All store templates (`url`, `headers`, `body`, `jsonPath`) can use:
 
-If no request body template (`SECRET_PROVIDER_REQUEST_BODY`) has been defined, the webhook service will receive a *HTTP GET* request;
-otherwise a *POST* request is issued with the `Content-Type` header set to `application/json; charset=utf-8`. An `Accept` header with
-the value `application/json` is included in either case.
+| Key         | Description |
+|-------------|-------------|
+| `remoteRef` | The object provided for that secret in `.doco-cd.yml` |
+| `auth`      | Provider auth values from `SECRET_PROVIDER_AUTH_*` env vars |
 
-An example setup for a webhook service providing secrets via HTTP GET requests:
+Examples:
+- `{{ .remoteRef.key }}`
+- `{{ .remoteRef.property }}`
+- `{{ .auth.token }}`
+- `{{ print .auth.username ":" .auth.password | b64enc }}`
 
-```bash
-SECRET_PROVIDER_SITE_URL="https://secrets.example.com/api/v1/secrets?ref={{ urlquery .remoteRef }}"
-```
-
-Alternatively if the service provides secrets for requests with the secret ID in the URL path:
-
-```bash
-SECRET_PROVIDER_SITE_URL="https://secrets.example.com/api/v1/secrets/{{.remoteRef}}.json"
-```
-
-An example setup for a webhook service providing secrets via HTTP POST requests:
-
-```bash
-SECRET_PROVIDER_SITE_URL="https://secrets.example.com/api/v1/secrets"
-SECRET_PROVIDER_REQUEST_BODY="{\"secret\":\"{{.remoteRef}}\"}"
-```
-
-The response is parsed as *JSON* and the secret value is extracted from the data using a [JMESPath][] query.
-
-Assuming the remote service responds with secret values using the following example, the desired
-secret value can be extracted with the [JMESPath][] query `history[-1].value`:
-
-```json
-{
-  "history": [
-    {"changed": "1970-01-01T00:00:00Z", "value": "ChangeMe!", "comment": "initial password"},
-    {"changed": "1980-01-01T00:00:00Z", "value": "example", "comment": "changed after leak"},
-    {"changed": "1990-01-01T00:00:00Z", "value": "Example123!", "comment": "new and secure"}
-  ]
-}
-```
-
-#### Bearer Token in Request Body
-
-Some APIs require the bearer token to be included in the request body instead of in the `Authorization` header.
-In such cases, you can use the `bearerToken` template parameter to include the token value in the request body:
-
-```bash
-SECRET_PROVIDER_SITE_URL="https://api.akeyless.io/v2/get-secret-value"
-SECRET_PROVIDER_BEARER_TOKEN="your-token-here"
-SECRET_PROVIDER_REQUEST_BODY="{\"secret_name\":\"{{.remoteRef}}\",\"auth_method_access_token\":\"{{.bearerToken}}\"}"
-SECRET_PROVIDER_RESULT_JMES_PATH="value"
-```
-
-This allows you to securely pass the authentication token directly in the request payload to the secret provider service.
-
-
-[JMESPath]: https://jmespath.org/
-[Golang Text Template]: https://pkg.go.dev/text/template
+> [!Important]
+> The provider fails fast when:
+> - `storeRef` does not exist
+> - a referenced `remoteRef` field is missing
+> - `jsonPath` is missing or renders empty
 
 # Using External Secrets in Deployments
 
